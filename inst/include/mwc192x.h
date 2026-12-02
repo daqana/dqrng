@@ -99,9 +99,13 @@ private:
 #endif
   }
 
-  // Minimal modular arithmetic on little-endian 192-bit numbers smaller than
-  // m, used only by the jump functions. Multiplication is shift-and-add, which
-  // needs no wide multiplication: it is slow, but jumps are rare.
+  // Minimal modular arithmetic on little-endian 192-bit numbers, used only by
+  // the jump functions. Multiplication modulo m uses Montgomery's method on
+  // 32-bit limbs, so that 64-bit products suffice: mont_mul() computes
+  // a * b / 2^192 mod m, and a number is in Montgomery form when it is
+  // multiplied by 2^192 modulo m. This code was inspired by the CUDA
+  // implementation of the generators of this family in NVIDIA's CCCL, for
+  // which Rory Mitchell suggested the method.
 
   static words modulus() {
     return words{{0xffffffffffffffffULL, 0xffffffffffffffffULL, MWC_A2 - 1}};
@@ -113,66 +117,77 @@ private:
     return true;
   }
 
-  // a = (a + b) mod m
-  static void add_mod(words& a, const words& b) {
+  // Returns the 32-bit limb of index i of a
+  static uint64_t limb(const words& a, const int i) {
+    return static_cast<uint32_t>(a[i / 2] >> (i % 2 * 32));
+  }
+
+  // Returns a * b / 2^192 mod m, for b < m (Montgomery multiplication)
+  static words mont_mul(const words& a, const words& b) {
     const words m = modulus();
-    uint64_t carry = 0;
-    for (int i = 0; i < 3; ++i) {
-      const uint64_t s = a[i] + b[i];
-      const uint64_t c0 = s < a[i];
-      a[i] = s + carry;
-      carry = c0 | (a[i] < s);
+    uint32_t t[7] = {0};
+    for (int i = 0; i < 6; ++i) {
+      // t = (t + a_i * b + u * m) / 2^32, where u makes the division exact:
+      // as m = -1 mod 2^32, u is the lowest limb of t + a_i * b
+      const uint64_t ai = limb(a, i);
+      const uint64_t u = static_cast<uint32_t>(t[0] + ai * limb(b, 0));
+      uint64_t cb = 0, cm = 0;
+      for (int j = 0; j < 6; ++j) {
+        cb += t[j] + ai * limb(b, j);
+        cm += static_cast<uint32_t>(cb) + u * limb(m, j);
+        if (j != 0) t[j - 1] = static_cast<uint32_t>(cm);
+        cb >>= 32;
+        cm >>= 32;
+      }
+      cb += t[6] + cm;
+      t[5] = static_cast<uint32_t>(cb);
+      t[6] = static_cast<uint32_t>(cb >> 32);
     }
-    // The sum is smaller than 2m, so one subtraction suffices; if the sum
-    // overflowed, the subtraction wraps around to the correct result.
-    if (carry != 0 || ge(a, m)) {
+    words r;
+    for (int i = 0; i < 3; ++i)
+      r[i] = t[2 * i] | static_cast<uint64_t>(t[2 * i + 1]) << 32;
+    // The result is smaller than 2m, so one subtraction suffices; if it does
+    // not fit 192 bits, the subtraction wraps around to the correct value.
+    if (t[6] != 0 || ge(r, m)) {
       uint64_t borrow = 0;
       for (int i = 0; i < 3; ++i) {
-        const uint64_t d = a[i] - m[i];
-        const uint64_t b0 = d > a[i];
-        a[i] = d - borrow;
-        borrow = b0 | (a[i] > d);
+        const uint64_t d = r[i] - m[i];
+        const uint64_t b0 = d > r[i];
+        r[i] = d - borrow;
+        borrow = b0 | (r[i] > d);
       }
     }
-  }
-
-  // Returns a * b mod m
-  static words mul_mod(const words& a, const words& b) {
-    words r{{0, 0, 0}};
-    words t = a;
-    for (int i = 0; i < 192; ++i) {
-      if ((b[i / 64] >> (i % 64)) & 1) add_mod(r, t);
-      const words u = t;
-      add_mod(t, u);
-    }
     return r;
   }
 
-  // Returns b^n mod m
-  static words pow_mod(words b, uint64_t n) {
-    words r{{1, 0, 0}};
+  // Returns b^n, where b and the result are in Montgomery form
+  static words mont_pow(words b, uint64_t n) {
+    // One in Montgomery form is 2^192 mod m = 2^192 - m
+    words r{{1, 0, 0 - MWC_A2}};
     while (n != 0) {
-      if (n & 1) r = mul_mod(r, b);
+      if (n & 1) r = mont_mul(r, b);
       n >>= 1;
-      if (n != 0) b = mul_mod(b, b);
+      if (n != 0) b = mont_mul(b, b);
     }
     return r;
   }
 
-  // Multiplies the state by r modulo m.
+  // Multiplies the state by r modulo m, where r is in Montgomery form.
   void do_jump(const words& r) {
-    const words s = mul_mod(words{{x, get_y(), get_c()}}, r);
+    const words s = mont_mul(words{{x, get_y(), get_c()}}, r);
     set(s[0], s[1], s[2]);
   }
 
-  /* 2^-(64 * 2^96) mod m: equivalent to 2^96 calls to next(). */
+  /* 2^-(64 * 2^96) mod m in Montgomery form: equivalent to 2^96 calls to
+   next(). */
   static words get_jump() {
-    return words{{0xd323a2a406f64957ULL, 0x21239e0fbd1ccbb5ULL, 0x702eb67f0959a76bULL}};
+    return words{{0xd5dcee5c378bf393ULL, 0x8d94dfcf75854216ULL, 0x81c99c98a1997735ULL}};
   }
 
-  /* 2^-(64 * 2^144) mod m: equivalent to 2^144 calls to next(). */
+  /* 2^-(64 * 2^144) mod m in Montgomery form: equivalent to 2^144 calls to
+   next(). */
   static words get_long_jump() {
-    return words{{0x671d31e08a897fffULL, 0xbceb1c681d8e45f7ULL, 0xd6c731b43ecad305ULL}};
+    return words{{0xe3e667e71da74e0bULL, 0xf8ca9909c5b2cb3aULL, 0x40fb51b058b57a01ULL}};
   }
 
 public:
@@ -223,7 +238,7 @@ public:
     do_jump(get_jump());
   }
   void jump(result_type n) {
-    do_jump(pow_mod(get_jump(), n));
+    do_jump(mont_pow(get_jump(), n));
   }
 
   /* This is the long-jump function for the generator. It is equivalent to
@@ -236,7 +251,7 @@ public:
     do_jump(get_long_jump());
   }
   void long_jump(result_type n) {
-    do_jump(pow_mod(get_long_jump(), n));
+    do_jump(mont_pow(get_long_jump(), n));
   }
 
   template< class CharT, class Traits >
