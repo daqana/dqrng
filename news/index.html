@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">dqrng</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.4</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.5</span>
       </span>
     </div>
 
@@ -70,8 +70,9 @@
 <h2 class="page-header" data-toc-text="development version" id="dqrng-development-version">dqrng (development version)<a class="anchor" aria-label="anchor" href="#dqrng-development-version"></a></h2>
 <div class="section level3">
 <h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
-<ul><li>Changed logic when using PCG64 for parallel computing. When close-by streams are used, the first values are often very similar, c.f. <a href="https://github.com/imneme/pcg-cpp/issues/108" class="external-link uri">https://github.com/imneme/pcg-cpp/issues/108</a>. The first value after a stream change therefore is discarded(<a href="https://github.com/daqana/dqrng/pull/113" class="external-link">#114</a> fixing <a href="https://github.com/daqana/dqrng/issues/115" class="external-link">#104</a>).</li>
-<li>Changed logic in <code>dqrng::extra::parallel_generate</code>: Now the global RNG is set to a stream beyond the already used ones (<a href="https://github.com/daqana/dqrng/pull/113" class="external-link">#114</a> fixing <a href="https://github.com/daqana/dqrng/issues/115" class="external-link">#104</a>).</li>
+<ul><li>Changed logic when using PCG64 for parallel computing. When close-by streams are used, the first values are often very similar, c.f. <a href="https://github.com/imneme/pcg-cpp/issues/108" class="external-link uri">https://github.com/imneme/pcg-cpp/issues/108</a>. The first value after a stream change therefore is discarded (<a href="https://github.com/daqana/dqrng/pull/113" class="external-link">#113</a> fixing <a href="https://github.com/daqana/dqrng/issues/115" class="external-link">#115</a>).</li>
+<li>Changed logic in <code>dqrng::extra::parallel_generate</code>: Now the global RNG is set to a stream beyond the already used ones (<a href="https://github.com/daqana/dqrng/pull/113" class="external-link">#113</a> fixing <a href="https://github.com/daqana/dqrng/issues/115" class="external-link">#115</a>).</li>
+<li>Removed the deprecated scalar functions <code><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">dqrng::runif</a></code>, <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">dqrng::rnorm</a></code> and <code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">dqrng::rexp</a></code> available from <code>dqrng.h</code>. As a replacement you can use the new functions <code>dqrng::extra::runif</code>, <code>dqrng::extra::rnorm</code> and <code>dqrng::extra::rexp</code> available from <code>dqrng_extra/scalar.h</code> (<a href="https://github.com/daqana/dqrng/pull/117" class="external-link">#117</a> fixing <a href="https://github.com/daqana/dqrng/issues/112" class="external-link">#112</a>).</li>
 </ul></div>
 <div class="section level3">
 <h3 id="other-changes-development-version">Other changes<a class="anchor" aria-label="anchor" href="#other-changes-development-version"></a></h3>
