@@ -127,18 +127,6 @@ Rcpp::NumericVector dqrunif(size_t n, double min = 0.0, double max = 1.0) {
   return out;
 }
 
-// [[Rcpp::export(rng = false)]]
-double runif(double min = 0.0, double max = 1.0) {
-  if (min > max)
-    Rcpp::stop("'min' must not be larger than 'max'!");
-  if (min == max)
-    return min;
-  if (max / 2. - min / 2. > (std::numeric_limits<double>::max)() / 2.)
-    return 2. * runif(min/2., max/2.);
-
-  return rng->variate<dqrng::uniform_distribution>(min, max);;
-}
-
 //' @rdname dqrng-functions
 //' @export
 // [[Rcpp::export(rng = false)]]
@@ -148,11 +136,6 @@ Rcpp::NumericVector dqrnorm(size_t n, double mean = 0.0, double sd = 1.0) {
   return out;
 }
 
-// [[Rcpp::export(rng = false)]]
-double rnorm(double mean = 0.0, double sd = 1.0) {
-  return rng->variate<dqrng::normal_distribution>(mean, sd);;
-}
-
 //' @rdname dqrng-functions
 //' @export
 // [[Rcpp::export(rng = false)]]
@@ -160,11 +143,6 @@ Rcpp::NumericVector dqrexp(size_t n, double rate = 1.0) {
   auto out = Rcpp::NumericVector(Rcpp::no_init(n));
   rng->generate<dqrng::exponential_distribution>(out, rate);
   return out;
-}
-
-// [[Rcpp::export(rng = false)]]
-double rexp(double rate = 1.0) {
-  return rng->variate<dqrng::exponential_distribution>(rate);;
 }
 
 //' @keywords internal
