@@ -2,8 +2,9 @@
 
 ## Breaking changes
 
-* Changed logic when using PCG64 for parallel computing. When close-by streams are used, the first values are often very similar, c.f. https://github.com/imneme/pcg-cpp/issues/108. The first value after a stream change therefore is discarded([#114](https://github.com/daqana/dqrng/pull/113) fixing [#104](https://github.com/daqana/dqrng/issues/115)).
-* Changed logic in `dqrng::extra::parallel_generate`: Now the global RNG is set to a stream beyond the already used ones ([#114](https://github.com/daqana/dqrng/pull/113) fixing [#104](https://github.com/daqana/dqrng/issues/115)).
+* Changed logic when using PCG64 for parallel computing. When close-by streams are used, the first values are often very similar, c.f. https://github.com/imneme/pcg-cpp/issues/108. The first value after a stream change therefore is discarded ([#113](https://github.com/daqana/dqrng/pull/113) fixing [#115](https://github.com/daqana/dqrng/issues/115)).
+* Changed logic in `dqrng::extra::parallel_generate`: Now the global RNG is set to a stream beyond the already used ones ([#113](https://github.com/daqana/dqrng/pull/113) fixing [#115](https://github.com/daqana/dqrng/issues/115)).
+* Removed the deprecated scalar functions `dqrng::runif`, `dqrng::rnorm` and `dqrng::rexp` available from `dqrng.h`. As a replacement you can use the new functions `dqrng::extra::runif`, `dqrng::extra::rnorm` and `dqrng::extra::rexp` available from `dqrng_extra/scalar.h` ([#117](https://github.com/daqana/dqrng/pull/117) fixing [#112](https://github.com/daqana/dqrng/issues/112)).
 
 ## Other changes
 
