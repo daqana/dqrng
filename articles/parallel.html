@@ -89,7 +89,7 @@
                         <h4 data-toc-skip class="author">Ralf
 Stubner</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-03</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/daqana/dqrng/blob/main/vignettes/parallel.Rmd" class="external-link"><code>vignettes/parallel.Rmd</code></a></small>
       <div class="hidden name"><code>parallel.Rmd</code></div>
@@ -705,15 +705,15 @@ streams or more from first one, then there is no overlap any more:</p>
 <p>As an alternative, when can also use a generator with support for
 substreams like MWC192X:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/dqrng-functions.html">dqRNGkind</a></span><span class="op">(</span><span class="st">"xoshiro256++"</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/dqrng-functions.html">dqRNGkind</a></span><span class="op">(</span><span class="st">"MWC192X"</span><span class="op">)</span></span>
 <span><span class="co"># Seed used in the first thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">1</span><span class="op">)</span>; <span class="op">(</span><span class="va">v1</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, use_substream <span class="op">=</span> <span class="cn">TRUE</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  0.54887245 -0.06535241  0.44624016  0.78889885  0.64714296  0.31920987</span></span>
-<span><span class="co">#&gt; [7] -0.60751560 -1.00937889</span></span>
+<span><span class="co">#&gt; [1]  1.1095493 -0.4706245 -1.6906893  0.9710793  1.0646755 -0.4872173</span></span>
+<span><span class="co">#&gt; [7]  0.5194341  0.7230760</span></span>
 <span><span class="co"># Seed used in the second thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">2</span><span class="op">)</span>; <span class="op">(</span><span class="va">v2</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, use_substream <span class="op">=</span> <span class="cn">TRUE</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  1.9844008 -0.9904368  0.6722684 -1.1348272  0.1765528 -0.7658879</span></span>
-<span><span class="co">#&gt; [7]  2.1884689  1.2417341</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] -0.4295335 -0.7439783  1.1537768 -0.2586875  0.7764627  0.2573360</span></span>
+<span><span class="co">#&gt; [7]  0.6177812  0.8566513</span></span></code></pre></div>
 <p>Here the results stay independent, even though the two RNG states are
 only one stream appart.</p>
 </div>
