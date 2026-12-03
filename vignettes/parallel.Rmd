@@ -409,15 +409,15 @@ dqset.seed(546, 5); (v2 <- rnorm_para(8, streams = 4))
 As an alternative, when can also use a generator with support for substreams like MWC192X:
 
 ```{r}
-dqRNGkind("xoshiro256++")
+dqRNGkind("MWC192X")
 # Seed used in the first thread
 dqset.seed(546, 1); (v1 <- rnorm_para(8, use_substream = TRUE, streams = 4))
-#> [1]  0.54887245 -0.06535241  0.44624016  0.78889885  0.64714296  0.31920987
-#> [7] -0.60751560 -1.00937889
+#> [1]  1.1095493 -0.4706245 -1.6906893  0.9710793  1.0646755 -0.4872173
+#> [7]  0.5194341  0.7230760
 # Seed used in the second thread
 dqset.seed(546, 2); (v2 <- rnorm_para(8, use_substream = TRUE, streams = 4))
-#> [1]  1.9844008 -0.9904368  0.6722684 -1.1348272  0.1765528 -0.7658879
-#> [7]  2.1884689  1.2417341
+#> [1] -0.4295335 -0.7439783  1.1537768 -0.2586875  0.7764627  0.2573360
+#> [7]  0.6177812  0.8566513
 ```
 
 Here the results stay independent, even though the two RNG states are only one stream appart.
