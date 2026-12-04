@@ -123,7 +123,7 @@ Rcpp::NumericVector dqrunif(size_t n, double min = 0.0, double max = 1.0) {
     return 2. * dqrunif(n, min/2., max/2.);
 
   auto out = Rcpp::NumericVector(Rcpp::no_init(n));
-  rng->generate<dqrng::uniform_distribution>(out, min, max);
+  dqrng::distribution::uniform(*rng, out, min, max);
   return out;
 }
 

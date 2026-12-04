@@ -29,22 +29,23 @@ double scalar_generate(Params&&... params) {
   return rng.variate<Dist>(std::forward<Params>(params)...);
 };
 
-double runif(double min = 0, double max = 1) {
+inline double runif(double min = 0, double max = 1) {
   if (min > max)
     Rcpp::stop("Error: 'min' must not be larger than 'max'!");
   if (min == max)
     return min;
   if(max / 2. - min / 2. > (std::numeric_limits<double>::max)() / 2.)
     return 2. * runif(min/2., max/2.);
-
-  return scalar_generate<dqrng::uniform_distribution>(min, max);
+  dqrng::random_64bit_accessor rng{};
+  
+  return dqrng::distribution::uniform(rng, min, max);
 };
 
-double rnorm(double mean = 0, double sd = 1) {
+inline double rnorm(double mean = 0, double sd = 1) {
   return scalar_generate<dqrng::normal_distribution>(mean, sd);
 };
 
-double rexp(double rate = 1) {
+inline double rexp(double rate = 1) {
   return scalar_generate<dqrng::exponential_distribution>(rate);
 };
 } // namespace extra

@@ -20,8 +20,8 @@ bool cloned_calls(int stream, bool use_substream = false) {
   Rcpp::NumericVector u1(10);
   Rcpp::NumericVector u2(10);
 
-  engine.generate<dqrng::uniform_distribution>(u1);
-  cloned_engine->generate<dqrng::uniform_distribution>(u2);
-
+  dqrng::distribution::uniform(engine, u1);
+  dqrng::distribution::uniform(*cloned_engine, u2);
+  
   return Rcpp::is_true(Rcpp::all(u1 == u2));
 }
