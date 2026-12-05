@@ -37,7 +37,6 @@ bool seed_exponential(Rcpp::IntegerVector seed) {
   return Rcpp::is_true(Rcpp::all(e1 == e2));
 }
 
-// [[Rcpp::depends(BH)]]
 #include <dqrng_extra/scalar.h>
 
 // [[Rcpp::export]]
