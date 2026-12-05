@@ -60,7 +60,7 @@ public:
   virtual result_type operator() () = 0;
   virtual void seed(result_type seed) = 0;
   virtual void seed(result_type seed, result_type stream) = 0;
-  virtual void advance_stream(result_type stream, bool use_substream) = 0;
+  virtual void advance_stream(result_type stream, bool use_substream = false) = 0;
   virtual std::unique_ptr<random_64bit_generator> clone(result_type stream, bool use_substream = false) = 0;
   static constexpr result_type min() {return 0;};
   static constexpr result_type max() {return UINT64_MAX;};
