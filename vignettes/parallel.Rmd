@@ -34,7 +34,7 @@ Here we will go through them in reverse order, starting with the RNGs as impleme
 
 ### Xoroshiro128+/++/\*\*, Xoshiro256+/++/\*\*, and MWC192X
 
-The Xoroshiro128+/++/** generators have a period of $2^{128} -1$ and offers $2^{64}$ sub-sequences that are $2^{64}$ random draws apart as well as $2^{32}$ streams that are $2^{98}$ random draws apart. 
+The Xoroshiro128+/++/** generators have a period of $2^{128} -1$ and offers $2^{64}$ sub-sequences that are $2^{64}$ random draws apart as well as $2^{32}$ streams that are $2^{98}$ random draws apart.
 The Xoshiro256+/++/** generators have a period of $2^{256} -1$ and offers $2^{128}$ sub-sequences that are $2^{128}$ random draws apart as well as $2^{64}$ streams that are $2^{192}$ random draws apart.
 The MWC192X generator has a period of about $2^{191}$ and offers $2^{95}$ sub-sequences that are $2^{96}$ random draws apart as well as $2^{47}$ streams that are $2^{144}$ random draws apart.
 You can go from one sub-sequence to the next using the `jump()` or `long_jump()` method and the convenience wrapper `jump(int n)` or `long_jump(int n)`, which  advances to the `n`th sub-sequence; for MWC192X, they take time logarithmic in `n`.
@@ -42,7 +42,7 @@ You can go from one sub-sequence to the next using the `jump()` or `long_jump()`
 ### PCG64
 
 From the PCG family we will look at pcg64, a 64-bit generator with a period of $2^{128}$.
-It offers the function [`advance(int n)`](https://www.pcg-random.org/using-pcg-cpp.html#void-advance-state-type-delta), which is equivalent to `n` random draws but scales as $O(ln(n))$ instead of $O(n)$. 
+It offers the function [`advance(int n)`](https://www.pcg-random.org/using-pcg-cpp.html#void-advance-state-type-delta), which is equivalent to `n` random draws but scales as $O(ln(n))$ instead of $O(n)$.
 In addition, it offers $2^{127}$ separate streams that can be enabled via the function [`set_stream(int n)`](https://www.pcg-random.org/using-pcg-cpp.html#void-pcg32-set-stream-state-type-stream) or the [two argument constructor](https://www.pcg-random.org/using-pcg-cpp.html#pcg32-pcg32-constructor) with `seed` and `stream`.
 
 ### Threefry
@@ -85,12 +85,12 @@ Notes:
 
 The full API available from the `dqrng.h` header is documented in [`vignette("cpp-api", package = "dqrng")`](cpp-api.html).
 The functions relevant for parallel usage are `dqrng::dqset_seed(seed, stream)`, `dqrng::dqrng_advance_stream(stream, use_substream)`.
-All of them act on the global RNG, that is created when the `dqrng` package is loaded. 
+All of them act on the global RNG, that is created when the `dqrng` package is loaded.
 Most of the time it makes more sense to manipulate this generator from R, which will be discussed in the next section.
 
 ## R interface
 
-The main functions relevant for parallel usage are `dqset.seed(seed, stream)` and `dqrng_advance_stream(stream, use_substream)`. 
+The main functions relevant for parallel usage are `dqset.seed(seed, stream)` and `dqrng_advance_stream(stream, use_substream)`.
 All of them act on the global RNG, that is created when the `dqrng` package is loaded.
 
 Besides these low level functions there is also `dqclusterSetRNGStream()`, which is modeled after `parallel::clusterSetRNGStream()`, to set-up the RNGs in a `parallel`-type cluster, but deviates in some important points.
@@ -98,7 +98,7 @@ Besides these low level functions there is also `dqclusterSetRNGStream()`, which
 * The only RNG provided by R that supports parallel streams is "L'Ecuyer-CMRG", which is therefore enforced by the method from the `parallel` package. Since all RNGs from `dqrng` support this, we simply use the currently used RNG also on the cluster node.
 * The method from `parallel` either expects a numeric seed or derives one from the current RNG. This is then used to create a series of seeds, which are then forwarded to the nodes. Our method copies the state from the main node to all compute nodes and advances them by 0 to N-1 streams. The main node is advanced N streams.
 * Instead of using streams one can also use substreams with `use_substreams = TRUE`, assuming the currently used RNG supports them (see above).
-* By default `dqclusterSetRNGStream()` registers the RNG as `user-supplied` RNG on the worker nodes. This makes sure that any other RNG usage is also reproducible. 
+* By default `dqclusterSetRNGStream()` registers the RNG as `user-supplied` RNG on the worker nodes. This makes sure that any other RNG usage is also reproducible.
 
 # Threefry: usage from R
 
@@ -122,13 +122,13 @@ symnum(x = cor(res), cutpoints = c(0.001, 0.003, 0.999),
 Typical output for the correlation matrix:
 
 ```
-[1,] 1              
-[2,]   1            
-[3,] ?   1          
-[4,]       1        
-[5,]   ?   ? 1      
-[6,]       ? ? 1    
-[7,]   ?   ? ?   1  
+[1,] 1
+[2,]   1
+[3,] ?   1
+[4,]       1
+[5,]   ?   ? 1
+[6,]       ? ? 1
+[7,]   ?   ? ?   1
 [8,]     ? ?     ? 1
 attr(,"legend")
 [1] 0 ‘ ’ 0.001 ‘?’ 0.003 ‘!’ 0.999 ‘1’ 1
@@ -145,7 +145,7 @@ Care has been taken to keep the global RNG `rng` usable outside of the parallel 
 
 ```{Rcpp}
 #include <Rcpp.h>
-// [[Rcpp::depends(dqrng, BH)]]
+// [[Rcpp::depends(dqrng)]]
 #include <dqrng_distribution.h>
 // [[Rcpp::plugins(openmp)]]
 #include <omp.h>
@@ -171,7 +171,7 @@ std::vector<double> parallel_random_sum(int n, int m, int ncores) {
   auto rng = dqrng::generator<dqrng::xoshiro256plusplus>(); // seeded from R's RNG
   std::vector<double> res(m);
   // ok to use rng here
-  
+
   #pragma omp parallel num_threads(ncores)
   {
     // make thread local copy of rng and advance it by 0 ... ncores-1 jumps
@@ -187,7 +187,7 @@ std::vector<double> parallel_random_sum(int n, int m, int ncores) {
     }
   }
   // advance rng beyond the range reserved for parallel processing
-  rng->advance_stream(ncores); 
+  rng->advance_stream(ncores);
   // ok to use rng here
   return res;
 }
@@ -207,11 +207,11 @@ Result:
 
       expression                            min   median `itr/sec`
       <bch:expr>                       <bch:tm> <bch:tm>     <dbl>
-    1 parallel_random_sum(1e+07, 8, 4)   98.3ms     99ms     10.1 
+    1 parallel_random_sum(1e+07, 8, 4)   98.3ms     99ms     10.1
     2 random_sum(1e+07, 8)              270.2ms    271ms      3.68
 
 
-Note that the thread local RNG uses `std::unique_ptr` instead of `Rcpp::Xptr` since it is used in parallel code. 
+Note that the thread local RNG uses `std::unique_ptr` instead of `Rcpp::Xptr` since it is used in parallel code.
 
 # PCG: multiple streams with RcppParallel
 
@@ -273,13 +273,13 @@ Head of the random matrix:
 
 Correlation matrix:
 
-    [1,] 1              
-    [2,]   1            
-    [3,]   ? 1          
-    [4,]     ? 1        
-    [5,]         1      
-    [6,] ? ?     ? 1    
-    [7,]     ?       1  
+    [1,] 1
+    [2,]   1
+    [3,]   ? 1
+    [4,]     ? 1
+    [5,]         1
+    [6,] ? ?     ? 1
+    [7,]     ?       1
     [8,]     ?         1
     attr(,"legend")
     [1] 0 ‘ ’ 0.001 ‘?’ 0.003 ‘!’ 0.999 ‘1’ 1
@@ -296,7 +296,7 @@ A simple way to use this template would be the following functions which generat
 
 ```{Rcpp}
 #include <Rcpp.h>
-// [[Rcpp::depends(dqrng, BH, RcppParallel)]]
+// [[Rcpp::depends(dqrng, RcppParallel)]]
 // [[Rcpp::plugins(openmp)]]
 #include <dqrng_extra/parallel_generate.h>
 #include <dqrng_distribution.h>
@@ -362,7 +362,7 @@ Here the actual implementation of the template function:
 ```
 
 Besides the distribution of the work into (about) equal streams, the pattern for RNG access is similar to the OpenMP example above with the important difference that the local RNGs are not *thread-* but *stream-specific*.
-This way, the result becomes independent of the used amount of parallelism. 
+This way, the result becomes independent of the used amount of parallelism.
 
 ```{r}
 dqset.seed(153)
