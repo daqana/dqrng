@@ -1,6 +1,6 @@
 // [[Rcpp::plugins(cpp20)]]
 #include <Rcpp.h>
-// [[Rcpp::depends(dqrng,BH)]]
+// [[Rcpp::depends(dqrng)]]
 #include <dqrng.h>
 #include <dqrng_distribution.h>
 

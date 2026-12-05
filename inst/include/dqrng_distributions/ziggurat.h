@@ -55,8 +55,6 @@
  * @since 1.4
  */
 
-#include <iostream>
-#include <ostream>
 #ifndef DQRNG_DISTRIBUTION_ZIGGURAT_H
 #define DQRNG_DISTRIBUTION_ZIGGURAT_H 1
 
