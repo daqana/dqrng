@@ -620,7 +620,6 @@ private:
             if (i < I_MAX) {
                 // Early exit.
                 // Expected frequency = 0.984375
-                // Drop the sign bit to multiply by [0, 2^63).
                 return X[i] * x;
             }
             // Expected frequency = 0.015625
@@ -697,14 +696,12 @@ private:
          * Sample from overhang region {@code j}.
          *
          * @param j Index j (must be {@code > 0})
-         * @param xx Initial random deviate
+         * @param xx Initial random deviate (positive)
          * @return the sample
          */
         template<class URNG>
-        double sampleOverhang(URNG& rng, uint8_t j, int64_t xx) {
+        double sampleOverhang(URNG& rng, uint8_t j, int64_t u1) {
             // Recycle the initial random deviate.
-            // Shift right to make an unsigned long.
-            int64_t u1 = xx >> 1;
             for (;;) {
                 // Sample from the triangle:
                 //    X[j],Y[j]
@@ -1073,15 +1070,13 @@ private:
          */
       private:
         template<class URNG>
-        double edgeSample(URNG& rng, int64_t xx) {
+        double edgeSample(URNG& rng, int64_t u1) {
             // Expected frequency = 0.0117188
-
-            // Drop the sign bit to create u:
-            int64_t u1 = xx & INT64_MAX;
             // Extract the sign bit for use later
-            // Use 2 - 1 or 0 - 1
-            double signBit = ((xx >> 62) & 0x2) - 1.0;
-            int j = selectRegion(rng);
+            double signBit = u1 > 0 ? 1.0 : - 1.0;
+            // Drop the sign bit to create u:
+            u1 &= INT64_MAX;
+            uint8_t j = selectRegion(rng);
             // Four kinds of overhangs:
             //  j = 0                :  Sample from tail
             //  0 < j < J_INFLECTION :  Overhang is concave; only sample from Lower-Left triangle
