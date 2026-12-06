@@ -1,4 +1,7 @@
 /*
+ * Apache Commons RNG
+ * Copyright 2016-2026 The Apache Software Foundation
+ *
  * Licensed to the Apache Software Foundation (ASF) under one or more
  * contributor license agreements.  See the NOTICE file distributed with
  * this work for additional information regarding copyright ownership.
@@ -13,8 +16,12 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
+ *
+ * https://github.com/apache/commons-rng/blob/master/commons-rng-sampling/src/main/java/org/apache/commons/rng/sampling/distribution/ZigguratSampler.java
+ *
+ * Adaption for C++
+ * Copyright 2026 Ralf Stubner
  */
-
 
 /**
  * Modified ziggurat method for sampling from Gaussian and exponential distributions.
