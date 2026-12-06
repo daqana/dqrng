@@ -338,10 +338,10 @@ private:
         // tail                           =  3.3028%  (x > 7.56...)
 
         /** The number of layers in the ziggurat. Maximum i value for early exit. */
-        static const int I_MAX = 252;
+        constexpr static const uint8_t I_MAX = 252;
         /** Maximum deviation of concave pdf(x) below the hypotenuse value for early exit.
          * Equal to approximately 0.0926 scaled by 2^63. */
-        static const int64_t E_MAX = 853965788476313647L;
+        constexpr static const int64_t E_MAX = 853965788476313647L;
         /** Beginning of tail. Equal to X[0] * 2^63. */
         constexpr static const double X_0 = 7.569274694148063;
 
@@ -742,7 +742,6 @@ private:
                 u1 = randomInt63(rng);
             }
         }
-
     };
 
     /**
@@ -753,9 +752,6 @@ private:
      * {@link ZigguratNormalizedGaussianSampler Marsaglia and Tsang "Ziggurat" method}.
      * The modification improves performance of the rejection method used to generate
      * samples at the edge of the ziggurat.
-     *
-     * @see NormalizedGaussianSampler
-     * @see GaussianSampler
      */
     class NormalizedGaussian : ZigguratSampler {
     private:
@@ -1053,8 +1049,6 @@ private:
       public:
         template<class URNG>
         double sample(URNG& rng) {
-            // Ideally this method byte code size should be below -XX:MaxInlineSize
-            // (which defaults to 35 bytes). This compiles to 33 bytes.
             int64_t xx = nextLong(rng);
             // Float multiplication squashes these last 8 bits, so they can be used to sample i
             int i = (int) xx & MASK_INT8;
