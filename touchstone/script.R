@@ -29,6 +29,42 @@ touchstone::benchmark_run(
   n = 10
 )
 
+# benchmark a function call from your package (two calls per branch)
+touchstone::benchmark_run(
+  # expr_before_benchmark = source("dir/data.R"), #<-- TODO OTPIONAL setup before benchmark
+  sample_int_replace_test = dqsample.int(1e7, 1e5, replace = TRUE),
+  n = 10
+)
+
+# benchmark a function call from your package (two calls per branch)
+touchstone::benchmark_run(
+  # expr_before_benchmark = source("dir/data.R"), #<-- TODO OTPIONAL setup before benchmark
+  sample_double_replace_test = dqsample.int(1e10, 1e5, replace = TRUE),
+  n = 10
+)
+
+# benchmark a function call from your package (two calls per branch)
+touchstone::benchmark_run(
+  # expr_before_benchmark = source("dir/data.R"), #<-- TODO OTPIONAL setup before benchmark
+  sample_shuffle_test = dqsample.int(1.5e5, 1e5),
+  n = 10
+)
+
+# benchmark a function call from your package (two calls per branch)
+touchstone::benchmark_run(
+  # expr_before_benchmark = source("dir/data.R"), #<-- TODO OTPIONAL setup before benchmark
+  sample_int_test = dqsample.int(1e7, 1e5),
+  n = 10
+)
+
+# benchmark a function call from your package (two calls per branch)
+touchstone::benchmark_run(
+  # expr_before_benchmark = source("dir/data.R"), #<-- TODO OTPIONAL setup before benchmark
+  sample_double_test = dqsample.int(1e10, 1e5),
+  n = 10
+)
+
+
 # TODO OPTIONAL benchmark any R expression (six calls per branch)
 # touchstone::benchmark_run(
 #   more = {
