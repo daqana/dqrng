@@ -65,6 +65,7 @@
 #ifndef DQRNG_DISTRIBUTION_ZIGGURAT_H
 #define DQRNG_DISTRIBUTION_ZIGGURAT_H 1
 
+#include <bit>
 #include <cmath>
 #include <cstdint>
 #include <type_traits>
@@ -267,7 +268,7 @@ private:
     template<class URNG>
     static int64_t nextLong(URNG& rng) {
         uint64_t x = rng();
-        return reinterpret_cast<int64_t&>(x);
+        return std::bit_cast<int64_t>(x);
     }
 
     /**
@@ -747,12 +748,6 @@ private:
     }
 };
 
-// pre C++17 requires out-of-class definitions
-constexpr uint8_t Exponential::MAP[];
-constexpr int64_t Exponential::IPMF[];
-constexpr double Exponential::X[];
-constexpr double Exponential::Y[];
-
 /**
   * Modified ziggurat method for sampling from a Gaussian distribution with
   * mean 0 and standard deviation 1.
@@ -1178,11 +1173,5 @@ private:
         return x >= IPMF[j] ? MAP[j] : j;
     }
 };
-
-// pre C++17 requires out-of-class definitions
-constexpr uint8_t NormalizedGaussian::MAP[];
-constexpr int64_t NormalizedGaussian::IPMF[];
-constexpr double NormalizedGaussian::X[];
-constexpr double NormalizedGaussian::Y[];
 
 #endif // DQRNG_DISTRIBUTION_ZIGGURAT_H
