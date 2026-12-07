@@ -71,9 +71,9 @@
 class ZigguratSampler {
 private:
     /** Mask to extract the lowest 8-bits from an integer. */
-    constexpr static const int MASK_INT8 = 0xff;
+    static constexpr int MASK_INT8 = 0xff;
     /** 2^63. */
-    constexpr static const double TWO_POW_63 = 0x1.0p63;
+    static constexpr double TWO_POW_63 = 0x1.0p63;
 
     /* =========================================================================
     Implementation note:
@@ -258,7 +258,6 @@ private:
     For the normal distribution this is two values to separate the maximum for convex and
     concave regions.
     ========================================================================= */
-private:
 
     /**
      * Generates a {@code long}.
@@ -345,17 +344,17 @@ private:
         // tail                           =  3.3028%  (x > 7.56...)
 
         /** The number of layers in the ziggurat. Maximum i value for early exit. */
-        constexpr static const uint8_t I_MAX = 252;
+        static constexpr uint8_t I_MAX = 252;
         /** Maximum deviation of concave pdf(x) below the hypotenuse value for early exit.
          * Equal to approximately 0.0926 scaled by 2^63. */
-        constexpr static const int64_t E_MAX = 853965788476313647L;
+        static constexpr int64_t E_MAX = 853965788476313647L;
         /** Beginning of tail. Equal to X[0] * 2^63. */
-        constexpr static const double X_0 = 7.569274694148063;
+        static constexpr double X_0 = 7.569274694148063;
 
         /** The alias map. An integer in [0, 255] stored as a byte to save space.
          * Contains the alias j for each index. j=0 is the tail; j in [1, N] is the overhang
          * for each layer. */
-        constexpr static const uint8_t MAP[256] = {
+        static constexpr uint8_t MAP[256] = {
             /* [  0] */    0,    0,    1,  235,    3,    4,    5,    0,
             /* [  8] */    0,    0,    0,    0,    0,    0,    0,    0,
             /* [ 16] */    0,    0,    1,    1,    1,    1,    2,    2,
@@ -393,7 +392,7 @@ private:
          * This has been scaled by 2^64 and offset by -2^63. It represents the numerator of a fraction
          * with denominator 2^64 and can be compared directly to a uniform long deviate.
          * The value probability 0.0 is Long.MIN_VALUE and is used when {@code j > I_MAX}. */
-        constexpr static const int64_t IPMF[256] = {
+        static constexpr int64_t IPMF[256] = {
             /* [  0] */  9223372036854774016L,  1623796909450834944L,  2664290944894291200L,  7387971354164060928L,
             /* [  4] */  6515064486552723200L,  8840508362680718848L,  6099647593382936320L,  7673130333659513856L,
             /* [  8] */  6220332867583438080L,  5045979640552813824L,  4075305837223955456L,  3258413672162525440L,
@@ -469,7 +468,7 @@ private:
          * <p>Values have been scaled by 2^-63.
          * Contains {@code I_MAX + 1} entries as the final value is 0.
          */
-        constexpr static const double X[I_MAX + 1] = {
+        static constexpr double X[I_MAX + 1] = {
             /* [  0] */ 8.2066240675348816e-19, 7.3973732351607284e-19, 6.9133313377915293e-19, 6.5647358820964533e-19,
             /* [  4] */ 6.2912539959818508e-19, 6.0657224129604964e-19, 5.8735276103737269e-19, 5.7058850528536941e-19,
             /* [  8] */  5.557094569162239e-19, 5.4232438903743953e-19, 5.3015297696508776e-19, 5.1898739257708062e-19,
@@ -545,7 +544,7 @@ private:
          * <p>Values have been scaled by 2^-63.
          * Contains {@code I_MAX + 1} entries as the final value is pdf(x=0).
          */
-        constexpr static const double Y[I_MAX + 1] = {
+        static constexpr double Y[I_MAX + 1] = {
             /* [  0] */  5.595205495112736e-23, 1.1802509982703313e-22, 1.8444423386735829e-22, 2.5439030466698309e-22,
             /* [  4] */ 3.2737694311509334e-22, 4.0307732132706715e-22, 4.8125478319495115e-22, 5.6172914896583308e-22,
             /* [  8] */ 6.4435820540443526e-22, 7.2902662343463681e-22, 8.1563888456321941e-22, 9.0411453683482223e-22,
@@ -748,6 +747,12 @@ private:
         }
     };
 
+// pre C++17 requires out-of-class definitions
+constexpr uint8_t Exponential::MAP[];
+constexpr int64_t Exponential::IPMF[];
+constexpr double Exponential::X[];
+constexpr double Exponential::Y[];
+
     /**
      * Modified ziggurat method for sampling from a Gaussian distribution with
      * mean 0 and standard deviation 1.
@@ -768,27 +773,27 @@ private:
         // tail                           =  2.3629%  (x > 3.63...)
 
         /** The number of layers in the ziggurat. Maximum i value for early exit. */
-        constexpr static const int I_MAX = 253;
+        static constexpr int I_MAX = 253;
         /** The point where the Gaussian switches from convex to concave.
          * This is the largest value of X[j] below 1. */
-        constexpr static const int J_INFLECTION = 204;
+        static constexpr int J_INFLECTION = 204;
         /** Maximum epsilon distance of convex pdf(x) above the hypotenuse value for early rejection.
          * Equal to approximately 0.2460 scaled by 2^63. This is negated on purpose as the
          * distance for a point (x,y) above the hypotenuse is negative:
          * {@code (|d| < max) == (d >= -max)}. */
-        constexpr static const int64_t CONVEX_E_MAX = -2269182951627976004L;
+        static constexpr int64_t CONVEX_E_MAX = -2269182951627976004L;
         /** Maximum distance of concave pdf(x) below the hypotenuse value for early exit.
          * Equal to approximately 0.08244 scaled by 2^63. */
-        constexpr static const int64_t CONCAVE_E_MAX = 760463704284035184L;
+        static constexpr int64_t CONCAVE_E_MAX = 760463704284035184L;
         /** Beginning of tail. Equal to X[0] * 2^63. */
-        constexpr static const double X_0 = 3.6360066255009455861;
+        static constexpr double X_0 = 3.6360066255009455861;
         /** 1/X_0. Used for tail sampling. */
-        constexpr static const double ONE_OVER_X_0 = 1.0 / X_0;
+        static constexpr double ONE_OVER_X_0 = 1.0 / X_0;
 
         /** The alias map. An integer in [0, 255] stored as a byte to save space.
          * Contains the alias j for each index. j=0 is the tail; j in [1, N] is the overhang
          * for each layer. */
-        constexpr static const uint8_t MAP[256] = {
+        static constexpr uint8_t MAP[256] = {
             /* [  0] */    0,    0,  239,    2,    0,    0,    0,    0,
             /* [  8] */    0,    0,    0,    0,    1,    1,    1,  253,
             /* [ 16] */  253,  253,  253,  253,  253,  253,  253,  253,
@@ -826,7 +831,7 @@ private:
          * This has been scaled by 2^64 and offset by -2^63. It represents the numerator of a fraction
          * with denominator 2^64 and can be compared directly to a uniform long deviate.
          * The value probability 0.0 is Long.MIN_VALUE and is used when {@code j > I_MAX}. */
-        constexpr static const int64_t IPMF[256] = {
+        static constexpr int64_t IPMF[256] = {
             /* [  0] */  9223372036854775296L,  1100243796534090752L,  7866600928998383104L,  6788754710675124736L,
             /* [  4] */  9022865200181688320L,  6522434035205502208L,  4723064097360024576L,  3360495653216416000L,
             /* [  8] */  2289663232373870848L,  1423968905551920384L,   708364817827798016L,   106102487305601280L,
@@ -902,7 +907,7 @@ private:
          * <p>Values have been scaled by 2^-63.
          * Contains {@code I_MAX + 1} entries as the final value is 0.
          */
-        constexpr static const double X[I_MAX + 1] = {
+        static constexpr double X[I_MAX + 1] = {
             /* [  0] */ 3.9421662825398133e-19, 3.7204945004119012e-19, 3.5827024480628678e-19, 3.4807476236540249e-19,
             /* [  4] */ 3.3990177171882136e-19, 3.3303778360340139e-19,  3.270943881761755e-19,   3.21835771324951e-19,
             /* [  8] */ 3.1710758541840432e-19, 3.1280307407034065e-19, 3.0884520655804019e-19, 3.0517650624107352e-19,
@@ -978,7 +983,7 @@ private:
          * <p>Values have been scaled by 2^-63.
          * Contains {@code I_MAX + 1} entries as the final value is pdf(x=0).
          */
-        constexpr static const double Y[I_MAX + 1] = {
+        static constexpr double Y[I_MAX + 1] = {
             /* [  0] */ 1.4598410796619063e-22, 3.0066613427942797e-22, 4.6129728815103466e-22, 6.2663350049234362e-22,
             /* [  4] */ 7.9594524761881544e-22, 9.6874655021705039e-22, 1.1446877002379439e-21, 1.3235036304379167e-21,
             /* [  8] */ 1.5049857692053131e-21, 1.6889653000719298e-21, 1.8753025382711626e-21, 2.0638798423695191e-21,
@@ -1173,5 +1178,11 @@ private:
             return x >= IPMF[j] ? MAP[j] : j;
         }
     };
+
+// pre C++17 requires out-of-class definitions
+constexpr uint8_t NormalizedGaussian::MAP[];
+constexpr int64_t NormalizedGaussian::IPMF[];
+constexpr double NormalizedGaussian::X[];
+constexpr double NormalizedGaussian::Y[];
 
 #endif // DQRNG_DISTRIBUTION_ZIGGURAT_H
