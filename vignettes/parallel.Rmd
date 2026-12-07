@@ -222,7 +222,7 @@ The resulting correlation matrix should be close to the identity matrix if the d
 
 ```{Rcpp}
 #include <Rcpp.h>
-// [[Rcpp::depends(dqrng, BH)]]
+// [[Rcpp::depends(dqrng)]]
 #include <dqrng_generator.h>
 #include <dqrng_sample.h>
 // [[Rcpp::depends(RcppParallel)]]
