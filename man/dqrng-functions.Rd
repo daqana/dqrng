@@ -6,6 +6,7 @@
 \alias{dqrng_set_state}
 \alias{dqrunif}
 \alias{dqrnorm}
+\alias{dqrlnorm}
 \alias{dqrexp}
 \alias{dqrrademacher}
 \alias{dqset.seed}
@@ -21,6 +22,8 @@ dqrng_set_state(state)
 dqrunif(n, min = 0, max = 1)
 
 dqrnorm(n, mean = 0, sd = 1)
+
+dqrlnorm(n, meanlog = 0, sdlog = 1)
 
 dqrexp(n, rate = 1)
 
@@ -46,6 +49,10 @@ dqrng_get_saved_state()
 \item{mean}{mean value of the normal distribution}
 
 \item{sd}{standard deviation of the normal distribution}
+
+\item{meanlog}{mean value of the lognormal distribution}
+
+\item{sdlog}{standard deviation of the lognormal distribution}
 
 \item{rate}{rate of the exponential distribution}
 

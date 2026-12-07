@@ -71,6 +71,24 @@ test_that("setting seed produces identical exponenetially distributed numbers", 
   expect_equal(n1, n2)
 })
 
+test_that("setting seed produces identical lognormaly distributed numbers", {
+  dqset.seed(seed)
+  ln1 <- dqrlnorm(10)
+  dqset.seed(seed)
+  ln2 <- dqrlnorm(10)
+  expect_equal(ln1, ln2)
+})
+
+test_that("setting seed produces identical lognormaly distributed numbers (user defined RNG)", {
+  register_methods()
+  dqset.seed(seed)
+  n1 <- dqrlnorm(10)
+  set.seed(seed)
+  n2 <- stats::rlnorm(10)
+  expect_equal(n1, n2)
+  restore_methods()
+})
+
 test_that("numbers are generated in the correct range", {
   dqset.seed(seed)
   u <- dqrunif(1e4, min = 10, max = 12)

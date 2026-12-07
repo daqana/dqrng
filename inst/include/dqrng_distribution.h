@@ -24,5 +24,6 @@
 #include <dqrng_distributions/uniform.h>
 #include <dqrng_distributions/normal.h>
 #include <dqrng_distributions/exponential.h>
+#include <dqrng_distributions/lognormal.h>
 
 #endif // DQRNG_DISTRIBUTION_H

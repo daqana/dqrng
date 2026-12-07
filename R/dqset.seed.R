@@ -5,7 +5,7 @@
 #'   according to a uniform, normal and exponential distribution. These
 #'   functions are modeled after the \code{base} functions
 #'   \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-#'   \code{\link{rnorm}}, and \code{\link{rexp}}. However, note that the functions
+#'   \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}. However, note that the functions
 #'   provided here do not accept vector arguments for the number of observations
 #'   as well as the parameters describing the distribution functions. Please see
 #'   \code{\link{register_methods}} if you need this functionality.
@@ -28,9 +28,11 @@
 #' @param mean  mean value of the normal distribution
 #' @param sd  standard deviation of the normal distribution
 #' @param rate  rate of the exponential distribution
+#' @param meanlog  mean value of the lognormal distribution
+#' @param sdlog  standard deviation of the lognormal distribution
 #' @param state  character vector representation of the RNG's internal state
 #'
-#' @return \code{dqrunif}, \code{dqrnorm}, and \code{dqrexp} return a numeric vector
+#' @return \code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} return a numeric vector
 #'  of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
 #'  \code{dqrng_get_state} returns a character vector representation of the RNG's internal state.
 #'
@@ -52,8 +54,7 @@
 #' Xoroshiro128++ is the default since it is fast, small and has good statistical
 #' properties.
 #'
-#' The functions \code{dqrnorm} and \code{dqrexp} use the Ziggurat algorithm as
-#' provided by \code{boost.random}.
+#' The functions \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} use the Ziggurat algorithm.
 #'
 #' See \code{\link{generateSeedVectors}} for rapid generation of integer-vector
 #' seeds that provide 64 bits of entropy. These allow full exploration of
@@ -65,7 +66,7 @@
 #' one can retrieve the state of the RNG right after this initialization.
 #'
 #' @seealso \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-#'          \code{\link{rnorm}}, and \code{\link{rexp}}
+#'          \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}
 #'
 #' @examples
 #' library(dqrng)
