@@ -316,7 +316,7 @@ private:
      * @param u Uniform deviate. Value assumed to be in {@code [0, 2^63)}.
      * @return value
      */
-    static double interpolate(const double v[], const int j, const long u) {
+    static double interpolate(const double v[], const uint8_t j, const int64_t u) {
         // Note:
         // The reference code used two methods to interpolate X and Y separately.
         // The c language exploited declared pointers to X and Y and used a #define construct.
