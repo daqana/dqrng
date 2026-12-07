@@ -15,7 +15,6 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
 
-#include <cmath>
 #include <cstdint>
 #include <limits>
 #include <type_traits>
