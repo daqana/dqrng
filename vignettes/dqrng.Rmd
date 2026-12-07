@@ -197,7 +197,7 @@ sampleCpp(1000)
 ### Using the header only library
 
 The RNG wrapper and distributions functions can be used from C++ by including `dqrng_generator.h` and `dqrng_distribution.h`.
-In order to use these header files, you have to use at least C++11.
+In order to use these header files, you have to use at least C++20.
 For example, you can use the distribution functions from dqrng together with some foreign 64bit RNG.
 Here a minimal [SplitMix](https://prng.di.unimi.it/splitmix.c) generator is used together with `dqrng::normal_distribution`:
 
@@ -307,7 +307,6 @@ For example, the following function uses the 32 bit PCG variant together with Bo
 #include <pcg_random.hpp>
 #include <boost/random/normal_distribution.hpp>
 
-// [[Rcpp::plugins(cpp11)]]
 // [[Rcpp::export]]
 Rcpp::NumericVector boost_pcg_rnorm(const int n, const double mean = 0.0, const double sd = 1.0) {
   pcg32 rng(42);

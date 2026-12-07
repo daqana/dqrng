@@ -12,7 +12,8 @@ Authors@R: c(
     person("Kyle", "Butts", role = "ctb", email = "kyle.butts@colorado.edu"),
     person("Henrik", "Sloot", role = "ctb"),
     person("Philippe", "Grosjean", role = c("ctb"), comment = c(ORCID = "0000-0002-2694-9471")),
-    person("Apache Software Foundation", role = "cph", comment = "Ziggurat implementation")
+    person("Apache Software Foundation", role = "cph", comment = "Ziggurat implementation"),
+    person("Pekka Pulkkinen", role = "cph", comment = "Float64full")
   )
 Description: Several fast random number generators are provided as C++
   header only libraries: The PCG family by O'Neill (2014
@@ -44,6 +45,7 @@ Suggests:
     bench,
     sitmo
 VignetteBuilder: knitr
+SystemRequirements: C++20
 URL: https://daqana.github.io/dqrng/, https://github.com/daqana/dqrng
 BugReports: https://github.com/daqana/dqrng/issues
 Encoding: UTF-8
