@@ -6,6 +6,7 @@
 \alias{dqrng_set_state}
 \alias{dqrunif}
 \alias{dqrnorm}
+\alias{dqrlnorm}
 \alias{dqrexp}
 \alias{dqrrademacher}
 \alias{dqset.seed}
@@ -21,6 +22,8 @@ dqrng_set_state(state)
 dqrunif(n, min = 0, max = 1)
 
 dqrnorm(n, mean = 0, sd = 1)
+
+dqrlnorm(n, meanlog = 0, sdlog = 1)
 
 dqrexp(n, rate = 1)
 
@@ -47,6 +50,10 @@ dqrng_get_saved_state()
 
 \item{sd}{standard deviation of the normal distribution}
 
+\item{meanlog}{mean value of the distribution on the log scale}
+
+\item{sdlog}{standard deviation of the distribution on the log scale}
+
 \item{rate}{rate of the exponential distribution}
 
 \item{seed}{integer scalar to seed the random number generator, or an integer vector of length 2 representing a 64-bit seed. Maybe \code{NULL}, see details.}
@@ -54,7 +61,7 @@ dqrng_get_saved_state()
 \item{stream}{integer used for selecting the RNG stream; either a scalar or a vector of length 2}
 }
 \value{
-\code{dqrunif}, \code{dqrnorm}, and \code{dqrexp} return a numeric vector
+\code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} return a numeric vector
  of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
  \code{dqrng_get_state} returns a character vector representation of the RNG's internal state.
 }
@@ -64,7 +71,7 @@ The \code{dqrng} package provides several fast random number
   according to a uniform, normal and exponential distribution. These
   functions are modeled after the \code{base} functions
   \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-  \code{\link{rnorm}}, and \code{\link{rexp}}. However, note that the functions
+  \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}. However, note that the functions
   provided here do not accept vector arguments for the number of observations
   as well as the parameters describing the distribution functions. Please see
   \code{\link{register_methods}} if you need this functionality.
@@ -96,8 +103,7 @@ Supported RNG kinds:
 Xoroshiro128++ is the default since it is fast, small and has good statistical
 properties.
 
-The functions \code{dqrnorm} and \code{dqrexp} use the Ziggurat algorithm as
-provided by \code{boost.random}.
+The functions \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} use the Ziggurat algorithm.
 
 See \code{\link{generateSeedVectors}} for rapid generation of integer-vector
 seeds that provide 64 bits of entropy. These allow full exploration of
@@ -140,5 +146,5 @@ dqrunif(5)
 }
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-         \code{\link{rnorm}}, and \code{\link{rexp}}
+         \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}
 }

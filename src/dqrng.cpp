@@ -139,6 +139,15 @@ Rcpp::NumericVector dqrnorm(size_t n, double mean = 0.0, double sd = 1.0) {
 //' @rdname dqrng-functions
 //' @export
 // [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrlnorm(size_t n, double meanlog = 0.0, double sdlog = 1.0) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::lognormal_distribution>(out, meanlog, sdlog);
+  return out;
+}
+
+//' @rdname dqrng-functions
+//' @export
+// [[Rcpp::export(rng = false)]]
 Rcpp::NumericVector dqrexp(size_t n, double rate = 1.0) {
   auto out = Rcpp::NumericVector(Rcpp::no_init(n));
   rng->generate<dqrng::exponential_distribution>(out, rate);

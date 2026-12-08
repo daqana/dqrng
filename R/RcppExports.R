@@ -43,6 +43,12 @@ dqrnorm <- function(n, mean = 0.0, sd = 1.0) {
 
 #' @rdname dqrng-functions
 #' @export
+dqrlnorm <- function(n, meanlog = 0.0, sdlog = 1.0) {
+    .Call(`_dqrng_dqrlnorm`, n, meanlog, sdlog)
+}
+
+#' @rdname dqrng-functions
+#' @export
 dqrexp <- function(n, rate = 1.0) {
     .Call(`_dqrng_dqrexp`, n, rate)
 }

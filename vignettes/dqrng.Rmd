@@ -17,24 +17,24 @@ knitr::opts_chunk$set(
 ```
 
 The dqrng package provides fast random number generators (RNG) with good statistical properties for usage with R.
-It combines these RNGs with fast distribution functions to sample from uniform, normal or exponential distributions.
+It combines these RNGs with fast distribution functions to sample from uniform, normal, lognormal, or exponential distributions.
 Both the RNGs and the distribution functions are distributed as C++ header-only library.
 
 ## Supported Random Number Generators
 
-Support for the following 64bit RNGs are currently included:
+Support for the following 64bit RNGs is currently included:
 
 * **pcg64**
 The default 64 bit variant from the PCG family developed by Melissa O'Neill.
 See https://www.pcg-random.org/ for more details.
-* **Xoroshiro128++** and **Xoshiro256++**  
+* **Xoroshiro128++** and **Xoshiro256++**
 RNGs developed by David Blackman and Sebastiano Vigna.
 See https://prng.di.unimi.it/ for more details.
 The older generators Xoroshiro128+ and Xoshiro256+ should be used only for backwards compatibility.
-* **MWC192X**  
+* **MWC192X**
 A scrambled multiply-with-carry generator developed by Sebastiano Vigna (2026).
 See https://prng.di.unimi.it/ for more details.
-* **Threefry**  
+* **Threefry**
 The 64 bit version of the 20 rounds Threefry engine (Salmon et al., 2011) as provided by the package 'sitmo'.
 
 Of these RNGs Xoroshiro128++ is used as default since it is fast, small and has good statistical properties.
@@ -45,13 +45,13 @@ Using these RNGs from R is deliberately similar to using R's build-in RNGs:
 
 * `dqRNGkind()` is analogue to `RNGkind()` and sets the RNG
 * `dqset.seed()` is analogue to `set.seed()` and sets the seed
-* `dqrunif()`, `dqrnorm()`, and `dqrexp()` are analogue to `runif()`, `rnorm()`, and `rexp()` and sample from uniform, normal or exponential distributions
+* `dqrunif()`, `dqrnorm()`, `dqrlnorm()`, and `dqrexp()` are analogue to `runif()`, `rnorm()`, `rlnorm()`, and `rexp()` and sample from uniform, normal, lognormal, or exponential distributions
 * `dqsample()` and `dqsample.int` are analogue to `sample`  and ` sample.int` for creating random samples of vectors and vector indices
 
-Let's look at the classical example of calculating $\pi$ via simulation. The 
-basic idea is to generate a large number of random points within the unit 
-square. An approximation for $\pi$ can then be calculated from the ratio of 
-points within the unit circle to the total number of points. A vectorized 
+Let's look at the classical example of calculating $\pi$ via simulation. The
+basic idea is to generate a large number of random points within the unit
+square. An approximation for $\pi$ can then be calculated from the ratio of
+points within the unit circle to the total number of points. A vectorized
 implementation in R where we can switch the RNG might look like this:
 
 ```{r}
@@ -73,7 +73,7 @@ dqset.seed(42)
 system.time(cat("pi ~= ", piR(N, rng = dqrng::dqrunif), "\n"))
 ```
 
-Since the calculations add a constant off-set, the speed-up for the RNGs alone has to be even greater: 
+Since the calculations add a constant off-set, the speed-up for the RNGs alone has to be even greater:
 
 ```{r}
 system.time(stats::runif(N))
@@ -87,11 +87,13 @@ system.time(stats::rexp(N))
 system.time(dqrng::dqrexp(N))
 ```
 
-And for the normal distribution:
+And for the (log)normal distribution:
 
 ```{r}
 system.time(stats::rnorm(N))
 system.time(dqrng::dqrnorm(N))
+system.time(stats::rlnorm(N))
+system.time(dqrng::dqrlnorm(N))
 ```
 
 As well as for sampling with and without replacement:
@@ -103,7 +105,7 @@ system.time(for (i in 1:100)   sample.int(N, N/100))
 system.time(for (i in 1:100) dqsample.int(N, N/100))
 ```
 
-It is also possible to register the supplied generators as user-supplied RNGs. This way `set.seed()` and `dqset.seed()` influence both `(dq)runif` and `(dq)rnorm` in the same way. This is also true for other `r<dist>` functions, but note that `rexp` and `dqrexp` still give different results: 
+It is also possible to register the supplied generators as user-supplied RNGs. This way `set.seed()` and `dqset.seed()` influence both `(dq)runif` and `(dq)rnorm` in the same way. This is also true for other `r<dist>` functions, but note that `rexp` and `dqrexp` still give different results:
 
 ```{r register}
 register_methods()
@@ -111,6 +113,8 @@ set.seed(4711);   stats::runif(5)
 set.seed(4711);   dqrng::dqrunif(5)
 dqset.seed(4711); stats::rnorm(5)
 dqset.seed(4711); dqrng::dqrnorm(5)
+dqset.seed(4711); stats::rlnorm(5)
+dqset.seed(4711); dqrng::dqrlnorm(5)
 set.seed(4711);   stats::rt(5, 10)
 dqset.seed(4711); stats::rt(5, 10)
 set.seed(4711);   stats::rexp(5, 10)
