@@ -32,8 +32,10 @@ dqrmvnorm <- function(n, ...) {
 #' @rdname dqrmv
 #' @examples
 #' ## X ~ t_3(0, diag(2))
+#' register_methods()
 #' x <- dqrmvt(100, sigma = diag(2), df = 3) # t_3(0, diag(2)) sample
 #' plot(x)
+#' restore_methods()
 dqrmvt <- function(n, ...) {
   if (!requireNamespace("mvtnorm", quietly = TRUE)) {
     stop("Package \"mvtnorm\" must be installed to use this function.", call. = FALSE) # nocov
