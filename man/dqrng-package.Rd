@@ -36,6 +36,7 @@ Other contributors:
   \item Henrik Sloot [contributor]
   \item Philippe Grosjean (\href{https://orcid.org/0000-0002-2694-9471}{ORCID}) [contributor]
   \item Apache Software Foundation (Ziggurat implementation) [copyright holder]
+  \item Pekka Pulkkinen (Float64full) [copyright holder]
 }
 
 }

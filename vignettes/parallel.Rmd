@@ -125,11 +125,11 @@ Typical output for the correlation matrix:
 [1,] 1
 [2,]   1
 [3,] ?   1
-[4,]       1
-[5,]   ?   ? 1
-[6,]       ? ? 1
-[7,]   ?   ? ?   1
-[8,]     ? ?     ? 1
+[4,]     ? 1
+[5,]   ? ? ? 1
+[6,]           1
+[7,] ? ?   ?     1
+[8,] ?             1
 attr(,"legend")
 [1] 0 ‘ ’ 0.001 ‘?’ 0.003 ‘!’ 0.999 ‘1’ 1
 ```
@@ -146,6 +146,7 @@ Care has been taken to keep the global RNG `rng` usable outside of the parallel 
 ```{Rcpp}
 #include <Rcpp.h>
 // [[Rcpp::depends(dqrng)]]
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 // [[Rcpp::plugins(openmp)]]
 #include <omp.h>
@@ -299,6 +300,7 @@ A simple way to use this template would be the following functions which generat
 // [[Rcpp::depends(dqrng, RcppParallel)]]
 // [[Rcpp::plugins(openmp)]]
 #include <dqrng_extra/parallel_generate.h>
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 using dqrng::extra::parallel_generate;
 
@@ -385,12 +387,12 @@ Pitfall: should you use `parallel_generate()` in concurrent threads or streams, 
 ```{r}
 # Seed used in the first thread
 dqset.seed(546, 1); (v1 <- rnorm_para(8, streams = 4))
-#> [1]  0.01904358  0.57750157  0.39156879 -1.72594164  1.24949453 -0.87535133
-#> [7] -0.49878776  0.26077249
+#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595
+#> [7] -0.27593870 -0.88079283
 # Seed used in the second thread
 dqset.seed(546, 2); (v2 <- rnorm_para(8, streams = 4))
-#> [1]  0.3915688 -1.7259416  1.2494945 -0.8753513 -0.4987878  0.2607725
-#> [7]  1.2018189 -0.1060487
+#> [1]  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870 -0.88079283
+#> [7]  1.40041447  0.26961801
 ```
 
 Note how values 1-6 of v2 are identical to values 3-8 of v1 because of an overlap of the streams consumed in each call to `parallel_generate()`. You will get the same result if the two lines of code were run in separate threads or even, separate R processes. Here, if second `dqset.seed()` is shifted by 4 streams or more from first one, then there is no overlap any more:
@@ -398,12 +400,12 @@ Note how values 1-6 of v2 are identical to values 3-8 of v1 because of an overla
 ```{r}
 # Seed used in the first thread
 dqset.seed(546, 1); (v1 <- rnorm_para(8, streams = 4))
-#> [1]  0.01904358  0.57750157  0.39156879 -1.72594164  1.24949453 -0.87535133
-#> [7] -0.49878776  0.26077249
+#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595
+#> [7] -0.27593870 -0.88079283
 # Seed used in the second thread
 dqset.seed(546, 5); (v2 <- rnorm_para(8, streams = 4))
-#> [1]  1.2018189 -0.1060487 -0.8532641  0.6531933 -0.8304053 -0.4745548
-#> [7] -0.4211618 -0.5871540
+#> [1]  1.40041447  0.26961801 -0.72690546 -1.52798602 -0.05317573 -0.38756318
+#> [7]  1.61645953  0.68748132
 ```
 
 As an alternative, when can also use a generator with support for substreams like MWC192X:
@@ -412,12 +414,12 @@ As an alternative, when can also use a generator with support for substreams lik
 dqRNGkind("MWC192X")
 # Seed used in the first thread
 dqset.seed(546, 1); (v1 <- rnorm_para(8, use_substream = TRUE, streams = 4))
-#> [1]  1.1095493 -0.4706245 -1.6906893  0.9710793  1.0646755 -0.4872173
-#> [7]  0.5194341  0.7230760
+#> [1] -0.2819264  0.8860270 -0.4054610 -0.1912802  1.6875880  0.7256085
+#> [7] 0.8589592  -0.3075975
 # Seed used in the second thread
 dqset.seed(546, 2); (v2 <- rnorm_para(8, use_substream = TRUE, streams = 4))
-#> [1] -0.4295335 -0.7439783  1.1537768 -0.2586875  0.7764627  0.2573360
-#> [7]  0.6177812  0.8566513
+#> [1]  0.92057053  1.11869229 -0.58498807 -0.02014048 -2.26198514  0.65587865
+#> [7]  0.94747013 -1.24540426
 ```
 
 Here the results stay independent, even though the two RNG states are only one stream appart.

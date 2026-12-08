@@ -28,8 +28,8 @@
 #' @param mean  mean value of the normal distribution
 #' @param sd  standard deviation of the normal distribution
 #' @param rate  rate of the exponential distribution
-#' @param meanlog  mean value of the lognormal distribution
-#' @param sdlog  standard deviation of the lognormal distribution
+#' @param meanlog  mean value of the distribution on the log scale
+#' @param sdlog  standard deviation of the distribution on the log scale
 #' @param state  character vector representation of the RNG's internal state
 #'
 #' @return \code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} return a numeric vector

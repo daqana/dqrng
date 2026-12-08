@@ -17,12 +17,12 @@ knitr::opts_chunk$set(
 ```
 
 The dqrng package provides fast random number generators (RNG) with good statistical properties for usage with R.
-It combines these RNGs with fast distribution functions to sample from uniform, normal or exponential distributions.
+It combines these RNGs with fast distribution functions to sample from uniform, normal, lognormal, or exponential distributions.
 Both the RNGs and the distribution functions are distributed as C++ header-only library.
 
 ## Supported Random Number Generators
 
-Support for the following 64bit RNGs are currently included:
+Support for the following 64bit RNGs is currently included:
 
 * **pcg64**
 The default 64 bit variant from the PCG family developed by Melissa O'Neill.
@@ -45,7 +45,7 @@ Using these RNGs from R is deliberately similar to using R's build-in RNGs:
 
 * `dqRNGkind()` is analogue to `RNGkind()` and sets the RNG
 * `dqset.seed()` is analogue to `set.seed()` and sets the seed
-* `dqrunif()`, `dqrnorm()`, and `dqrexp()` are analogue to `runif()`, `rnorm()`, and `rexp()` and sample from uniform, normal or exponential distributions
+* `dqrunif()`, `dqrnorm()`, `dqrlnorm()`, and `dqrexp()` are analogue to `runif()`, `rnorm()`, `rlnorm()`, and `rexp()` and sample from uniform, normal, lognormal, or exponential distributions
 * `dqsample()` and `dqsample.int` are analogue to `sample`  and ` sample.int` for creating random samples of vectors and vector indices
 
 Let's look at the classical example of calculating $\pi$ via simulation. The
@@ -87,11 +87,13 @@ system.time(stats::rexp(N))
 system.time(dqrng::dqrexp(N))
 ```
 
-And for the normal distribution:
+And for the (log)normal distribution:
 
 ```{r}
 system.time(stats::rnorm(N))
 system.time(dqrng::dqrnorm(N))
+system.time(stats::rlnorm(N))
+system.time(dqrng::dqrlnorm(N))
 ```
 
 As well as for sampling with and without replacement:
@@ -111,6 +113,8 @@ set.seed(4711);   stats::runif(5)
 set.seed(4711);   dqrng::dqrunif(5)
 dqset.seed(4711); stats::rnorm(5)
 dqset.seed(4711); dqrng::dqrnorm(5)
+dqset.seed(4711); stats::rlnorm(5)
+dqset.seed(4711); dqrng::dqrlnorm(5)
 set.seed(4711);   stats::rt(5, 10)
 dqset.seed(4711); stats::rt(5, 10)
 set.seed(4711);   stats::rexp(5, 10)
@@ -204,6 +208,7 @@ Here a minimal [SplitMix](https://prng.di.unimi.it/splitmix.c) generator is used
 ```{Rcpp, eval=FALSE}
 #include <Rcpp.h>
 // [[Rcpp::depends(dqrng)]]
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 
 class SplitMix {
@@ -252,6 +257,7 @@ For example, here the 64 bit Threefry engine with 13 rounds from package sitmo i
 ```{Rcpp, eval=FALSE}
 #include <Rcpp.h>
 // [[Rcpp::depends(dqrng, sitmo)]]
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 #include <threefry.h>
 
@@ -330,6 +336,7 @@ The parameters of the distributions are adjusted for every draw using `<distribu
 #include <Rcpp.h>
 // [[Rcpp::depends(dqrng, BH)]]
 #include <boost/random/binomial_distribution.hpp>
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 
 // [[Rcpp::export]]
@@ -363,6 +370,7 @@ RNG engine of `dqrng`. Please note that the included RNG will be invalidated if
 // [[Rcpp::depends(dqrng, BH)]]
 #include <boost/random/binomial_distribution.hpp>
 #include <dqrng.h>
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 
 // [[Rcpp::export]]
