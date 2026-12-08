@@ -42,25 +42,22 @@ static_assert(URNG::min() == 0, "Provided RNG has wrong minimum.");
   uint64_t u = g();
   uint64_t z = __builtin_clzll(u) + 1;
   if (z <= 12) {                         // 99.975% of cases
-    u = ((1023 - z) << 52 | u << z >> 12);
-    return std::bit_cast<double>(u);
+    return std::bit_cast<double>((1023 - z) << 52 | u << z >> 12);
   }
   z--;
   uint64_t exp = 0;
-  while (u ==0) {
-    u = g();
+  while (u == 0) {
+    u = g(); // nocov start
     z = __builtin_clzll(u);
     exp += 64;
-    if (exp + z >= 1074) return 0.0;
+    if (exp + z >= 1074) return 0.0; // nocov end
   }
   u = u << z | g() >> (64 - z);
   exp += z;
   if (exp < 1022) {
-    u = ((1022 - exp) << 52 | u << 1 >> 12);
-    return std::bit_cast<double>(u);
+    return std::bit_cast<double>((1022 - exp) << 52 | u << 1 >> 12);
   }
-  u = (u >> (exp - 1022) >> 12); // 2^52 subnormal floats
-  return std::bit_cast<double>(u);
+  return std::bit_cast<double>(u >> (exp - 1022) >> 12); // nocov 2^52 subnormal floats
 }
 
 }
