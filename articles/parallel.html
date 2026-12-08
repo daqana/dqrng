@@ -31,7 +31,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">dqrng</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.6</span>
       </span>
     </div>
 
@@ -89,7 +89,7 @@
                         <h4 data-toc-skip class="author">Ralf
 Stubner</h4>
             
-            <h4 data-toc-skip class="date">2026-12-06</h4>
+            <h4 data-toc-skip class="date">2026-12-08</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/daqana/dqrng/blob/main/vignettes/parallel.Rmd" class="external-link"><code>vignettes/parallel.Rmd</code></a></small>
       <div class="hidden name"><code>parallel.Rmd</code></div>
@@ -350,14 +350,14 @@ independent:</p>
 <span>       symbols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">" "</span>, <span class="st">"?"</span>, <span class="st">"!"</span>, <span class="st">"1"</span><span class="op">)</span>,</span>
 <span>       abbr.colnames <span class="op">=</span> <span class="cn">FALSE</span>, corr <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <p>Typical output for the correlation matrix:</p>
-<pre><code>[1,] 1              
-[2,]   1            
-[3,] ?   1          
-[4,]       1        
-[5,]   ?   ? 1      
-[6,]       ? ? 1    
-[7,]   ?   ? ?   1  
-[8,]     ? ?     ? 1
+<pre><code>[1,] 1
+[2,]   1
+[3,] ?   1
+[4,]     ? 1
+[5,]   ? ? ? 1
+[6,]           1
+[7,] ? ?   ?     1
+[8,] ?             1
 attr(,"legend")
 [1] 0 ‘ ’ 0.001 ‘?’ 0.003 ‘!’ 0.999 ‘1’ 1</code></pre>
 <p>As expected the correlation matrix for the different columns is
@@ -371,65 +371,66 @@ distributed numbers. This is done several times sequentially as well as
 using OpenMP for parallelisation. Care has been taken to keep the global
 RNG <code>rng</code> usable outside of the parallel block.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Rcpp.h&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng, BH)]]</span></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_distribution.h&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(openmp)]]</span></span>
-<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;omp.h&gt;</span></span>
-<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
-<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> random_sum<span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> m<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>  dqrng<span class="op">::</span>uniform_distribution dist<span class="op">(</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span>               <span class="co">// Uniform distribution [0,1)</span></span>
-<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  <span class="kw">auto</span> rng <span class="op">=</span> dqrng<span class="op">::</span>generator<span class="op">&lt;</span>dqrng<span class="op">::</span>xoshiro256plusplus<span class="op">&gt;();</span> <span class="co">// seeded from R's RNG</span></span>
-<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> res<span class="op">(</span>m<span class="op">);</span></span>
-<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> m<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>    <span class="dt">double</span> lres<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>      lres <span class="op">+=</span> dist<span class="op">(*</span>rng<span class="op">);</span></span>
-<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>    res<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> lres <span class="op">/</span> n<span class="op">;</span></span>
-<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">;</span></span>
-<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a></span>
-<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
-<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> parallel_random_sum<span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> m<span class="op">,</span> <span class="dt">int</span> ncores<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a>  dqrng<span class="op">::</span>uniform_distribution dist<span class="op">(</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span>               <span class="co">// Uniform distribution [0,1)</span></span>
-<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a>  <span class="kw">auto</span> rng <span class="op">=</span> dqrng<span class="op">::</span>generator<span class="op">&lt;</span>dqrng<span class="op">::</span>xoshiro256plusplus<span class="op">&gt;();</span> <span class="co">// seeded from R's RNG</span></span>
-<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a>  <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> res<span class="op">(</span>m<span class="op">);</span></span>
-<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>  <span class="co">// ok to use rng here</span></span>
-<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>  </span>
-<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a>  <span class="pp">#pragma omp parallel num_threads(ncores)</span></span>
-<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>  <span class="op">{</span></span>
-<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>    <span class="co">// make thread local copy of rng and advance it by 0 ... ncores-1 jumps</span></span>
-<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>    <span class="kw">auto</span> lrng <span class="op">=</span> rng<span class="op">-&gt;</span>clone<span class="op">(</span>omp_get_thread_num<span class="op">());</span></span>
-<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a></span>
-<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a>    <span class="pp">#pragma omp for</span></span>
-<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> m<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>      <span class="dt">double</span> lres<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
-<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>      <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a>        lres <span class="op">+=</span> dist<span class="op">(*</span>lrng<span class="op">);</span></span>
-<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a>      <span class="op">}</span></span>
-<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a>      res<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> lres <span class="op">/</span> n<span class="op">;</span></span>
-<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a>  <span class="op">}</span></span>
-<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a>  <span class="co">// advance rng beyond the range reserved for parallel processing</span></span>
-<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a>  rng<span class="op">-&gt;</span>advance_stream<span class="op">(</span>ncores<span class="op">);</span> </span>
-<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>  <span class="co">// ok to use rng here</span></span>
-<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">;</span></span>
-<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a></span>
-<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a><span class="co">/*** R</span></span>
-<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">bm &lt;- bench::mark(</span></span>
-<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">  parallel_random_sum(1e7, 8, 4),</span></span>
-<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co">  random_sum(1e7, 8),</span></span>
-<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co">  check = FALSE</span></span>
-<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co">)</span></span>
-<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a><span class="co">bm[,1:4]</span></span>
-<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a><span class="co">*/</span></span></code></pre></div>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng)]]</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(cpp20)]]</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_distribution.h&gt;</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(openmp)]]</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;omp.h&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> random_sum<span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> m<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>  dqrng<span class="op">::</span>uniform_distribution dist<span class="op">(</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span>               <span class="co">// Uniform distribution [0,1)</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  <span class="kw">auto</span> rng <span class="op">=</span> dqrng<span class="op">::</span>generator<span class="op">&lt;</span>dqrng<span class="op">::</span>xoshiro256plusplus<span class="op">&gt;();</span> <span class="co">// seeded from R's RNG</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>  <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> res<span class="op">(</span>m<span class="op">);</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> m<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a>    <span class="dt">double</span> lres<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-16"><a href="#cb3-16" tabindex="-1"></a>      lres <span class="op">+=</span> dist<span class="op">(*</span>rng<span class="op">);</span></span>
+<span id="cb3-17"><a href="#cb3-17" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-18"><a href="#cb3-18" tabindex="-1"></a>    res<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> lres <span class="op">/</span> n<span class="op">;</span></span>
+<span id="cb3-19"><a href="#cb3-19" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-20"><a href="#cb3-20" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">;</span></span>
+<span id="cb3-21"><a href="#cb3-21" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-22"><a href="#cb3-22" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
+<span id="cb3-24"><a href="#cb3-24" tabindex="-1"></a><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> parallel_random_sum<span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> m<span class="op">,</span> <span class="dt">int</span> ncores<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-25"><a href="#cb3-25" tabindex="-1"></a>  dqrng<span class="op">::</span>uniform_distribution dist<span class="op">(</span><span class="fl">0.0</span><span class="op">,</span> <span class="fl">1.0</span><span class="op">);</span>               <span class="co">// Uniform distribution [0,1)</span></span>
+<span id="cb3-26"><a href="#cb3-26" tabindex="-1"></a>  <span class="kw">auto</span> rng <span class="op">=</span> dqrng<span class="op">::</span>generator<span class="op">&lt;</span>dqrng<span class="op">::</span>xoshiro256plusplus<span class="op">&gt;();</span> <span class="co">// seeded from R's RNG</span></span>
+<span id="cb3-27"><a href="#cb3-27" tabindex="-1"></a>  <span class="bu">std::</span>vector<span class="op">&lt;</span><span class="dt">double</span><span class="op">&gt;</span> res<span class="op">(</span>m<span class="op">);</span></span>
+<span id="cb3-28"><a href="#cb3-28" tabindex="-1"></a>  <span class="co">// ok to use rng here</span></span>
+<span id="cb3-29"><a href="#cb3-29" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" tabindex="-1"></a>  <span class="pp">#pragma omp parallel num_threads(ncores)</span></span>
+<span id="cb3-31"><a href="#cb3-31" tabindex="-1"></a>  <span class="op">{</span></span>
+<span id="cb3-32"><a href="#cb3-32" tabindex="-1"></a>    <span class="co">// make thread local copy of rng and advance it by 0 ... ncores-1 jumps</span></span>
+<span id="cb3-33"><a href="#cb3-33" tabindex="-1"></a>    <span class="kw">auto</span> lrng <span class="op">=</span> rng<span class="op">-&gt;</span>clone<span class="op">(</span>omp_get_thread_num<span class="op">());</span></span>
+<span id="cb3-34"><a href="#cb3-34" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" tabindex="-1"></a>    <span class="pp">#pragma omp for</span></span>
+<span id="cb3-36"><a href="#cb3-36" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> m<span class="op">;</span> <span class="op">++</span>i<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-37"><a href="#cb3-37" tabindex="-1"></a>      <span class="dt">double</span> lres<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb3-38"><a href="#cb3-38" tabindex="-1"></a>      <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> n<span class="op">;</span> <span class="op">++</span>j<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-39"><a href="#cb3-39" tabindex="-1"></a>        lres <span class="op">+=</span> dist<span class="op">(*</span>lrng<span class="op">);</span></span>
+<span id="cb3-40"><a href="#cb3-40" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb3-41"><a href="#cb3-41" tabindex="-1"></a>      res<span class="op">[</span>i<span class="op">]</span> <span class="op">=</span> lres <span class="op">/</span> n<span class="op">;</span></span>
+<span id="cb3-42"><a href="#cb3-42" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-43"><a href="#cb3-43" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-44"><a href="#cb3-44" tabindex="-1"></a>  <span class="co">// advance rng beyond the range reserved for parallel processing</span></span>
+<span id="cb3-45"><a href="#cb3-45" tabindex="-1"></a>  rng<span class="op">-&gt;</span>advance_stream<span class="op">(</span>ncores<span class="op">);</span></span>
+<span id="cb3-46"><a href="#cb3-46" tabindex="-1"></a>  <span class="co">// ok to use rng here</span></span>
+<span id="cb3-47"><a href="#cb3-47" tabindex="-1"></a>  <span class="cf">return</span> res<span class="op">;</span></span>
+<span id="cb3-48"><a href="#cb3-48" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-49"><a href="#cb3-49" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" tabindex="-1"></a><span class="co">/*** R</span></span>
+<span id="cb3-51"><a href="#cb3-51" tabindex="-1"></a><span class="co">bm &lt;- bench::mark(</span></span>
+<span id="cb3-52"><a href="#cb3-52" tabindex="-1"></a><span class="co">  parallel_random_sum(1e7, 8, 4),</span></span>
+<span id="cb3-53"><a href="#cb3-53" tabindex="-1"></a><span class="co">  random_sum(1e7, 8),</span></span>
+<span id="cb3-54"><a href="#cb3-54" tabindex="-1"></a><span class="co">  check = FALSE</span></span>
+<span id="cb3-55"><a href="#cb3-55" tabindex="-1"></a><span class="co">)</span></span>
+<span id="cb3-56"><a href="#cb3-56" tabindex="-1"></a><span class="co">bm[,1:4]</span></span>
+<span id="cb3-57"><a href="#cb3-57" tabindex="-1"></a><span class="co">*/</span></span></code></pre></div>
 <p>Result:</p>
 <pre><code>  expression                            min   median `itr/sec`
   &lt;bch:expr&gt;                       &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt;
-1 parallel_random_sum(1e+07, 8, 4)   98.3ms     99ms     10.1 
+1 parallel_random_sum(1e+07, 8, 4)   98.3ms     99ms     10.1
 2 random_sum(1e+07, 8)              270.2ms    271ms      3.68</code></pre>
 <p>Note that the thread local RNG uses <code>std::unique_ptr</code>
 instead of <code>Rcpp::Xptr</code> since it is used in parallel
@@ -445,7 +446,7 @@ we are using the fast sampling methods from <code>dqrng_sample.h</code>.
 The resulting correlation matrix should be close to the identity matrix
 if the different streams are independent:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Rcpp.h&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng, BH)]]</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng)]]</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_generator.h&gt;</span></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_sample.h&gt;</span></span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">// [[Rcpp::depends(RcppParallel)]]</span></span>
@@ -491,13 +492,13 @@ if the different streams are independent:</p>
 [5,] 85008 89224 43493  7925 60866  2464 14080 10763
 [6,] 38017 88509 51195 73086  1883 68193 75259 62216</code></pre>
 <p>Correlation matrix:</p>
-<pre><code>[1,] 1              
-[2,]   1            
-[3,]   ? 1          
-[4,]     ? 1        
-[5,]         1      
-[6,] ? ?     ? 1    
-[7,]     ?       1  
+<pre><code>[1,] 1
+[2,]   1
+[3,]   ? 1
+[4,]     ? 1
+[5,]         1
+[6,] ? ?     ? 1
+[7,]     ?       1
 [8,]     ?         1
 attr(,"legend")
 [1] 0 ‘ ’ 0.001 ‘?’ 0.003 ‘!’ 0.999 ‘1’ 1</code></pre>
@@ -515,29 +516,30 @@ dqrng’s global RNG. This is exemplified in the template function
 template would be the following functions which generate random variates
 according to the uniform, normal, or exponential distribution:</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Rcpp.h&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng, BH, RcppParallel)]]</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng, RcppParallel)]]</span></span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(openmp)]]</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_extra/parallel_generate.h&gt;</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_distribution.h&gt;</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="kw">using</span> dqrng<span class="op">::</span>extra<span class="op">::</span>parallel_generate<span class="op">;</span></span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a></span>
-<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
-<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector runif_para<span class="op">(</span><span class="bu">std::</span>size_t n<span class="op">,</span> <span class="dt">double</span> min <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">double</span> max <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">bool</span> use_substream <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
-<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>                               <span class="bu">std::</span>size_t threads <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">std::</span>size_t streams <span class="op">=</span> <span class="dv">24</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>  <span class="cf">return</span> parallel_generate<span class="op">&lt;</span>dqrng<span class="op">::</span>uniform_distribution<span class="op">&gt;(</span>n<span class="op">,</span> threads<span class="op">,</span> streams<span class="op">,</span> use_substream<span class="op">,</span> min<span class="op">,</span> max<span class="op">);</span></span>
-<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
-<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector rnorm_para<span class="op">(</span><span class="bu">std::</span>size_t n<span class="op">,</span> <span class="dt">double</span> mean <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">double</span> sd <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">bool</span> use_substream <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
-<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>                               <span class="bu">std::</span>size_t threads <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">std::</span>size_t streams <span class="op">=</span> <span class="dv">24</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>  <span class="cf">return</span> parallel_generate<span class="op">&lt;</span>dqrng<span class="op">::</span>normal_distribution<span class="op">&gt;(</span>n<span class="op">,</span> threads<span class="op">,</span> streams<span class="op">,</span> use_substream<span class="op">,</span> mean<span class="op">,</span> sd<span class="op">);</span></span>
-<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a></span>
-<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
-<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector rexp_para<span class="op">(</span><span class="bu">std::</span>size_t n<span class="op">,</span> <span class="dt">double</span> rate <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">bool</span> use_substream <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
-<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a>                              <span class="bu">std::</span>size_t threads <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">std::</span>size_t streams <span class="op">=</span> <span class="dv">24</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>  <span class="cf">return</span> parallel_generate<span class="op">&lt;</span>dqrng<span class="op">::</span>exponential_distribution<span class="op">&gt;(</span>n<span class="op">,</span> threads<span class="op">,</span> streams<span class="op">,</span> use_substream<span class="op">,</span> rate<span class="op">);</span></span>
-<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(cpp20)]]</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_distribution.h&gt;</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="kw">using</span> dqrng<span class="op">::</span>extra<span class="op">::</span>parallel_generate<span class="op">;</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector runif_para<span class="op">(</span><span class="bu">std::</span>size_t n<span class="op">,</span> <span class="dt">double</span> min <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">double</span> max <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">bool</span> use_substream <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>                               <span class="bu">std::</span>size_t threads <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">std::</span>size_t streams <span class="op">=</span> <span class="dv">24</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>  <span class="cf">return</span> parallel_generate<span class="op">&lt;</span>dqrng<span class="op">::</span>uniform_distribution<span class="op">&gt;(</span>n<span class="op">,</span> threads<span class="op">,</span> streams<span class="op">,</span> use_substream<span class="op">,</span> min<span class="op">,</span> max<span class="op">);</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector rnorm_para<span class="op">(</span><span class="bu">std::</span>size_t n<span class="op">,</span> <span class="dt">double</span> mean <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> <span class="dt">double</span> sd <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">bool</span> use_substream <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a>                               <span class="bu">std::</span>size_t threads <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">std::</span>size_t streams <span class="op">=</span> <span class="dv">24</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a>  <span class="cf">return</span> parallel_generate<span class="op">&lt;</span>dqrng<span class="op">::</span>normal_distribution<span class="op">&gt;(</span>n<span class="op">,</span> threads<span class="op">,</span> streams<span class="op">,</span> use_substream<span class="op">,</span> mean<span class="op">,</span> sd<span class="op">);</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">// [[Rcpp::export]]</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector rexp_para<span class="op">(</span><span class="bu">std::</span>size_t n<span class="op">,</span> <span class="dt">double</span> rate <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">bool</span> use_substream <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a>                              <span class="bu">std::</span>size_t threads <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">std::</span>size_t streams <span class="op">=</span> <span class="dv">24</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a>  <span class="cf">return</span> parallel_generate<span class="op">&lt;</span>dqrng<span class="op">::</span>exponential_distribution<span class="op">&gt;(</span>n<span class="op">,</span> threads<span class="op">,</span> streams<span class="op">,</span> use_substream<span class="op">,</span> rate<span class="op">);</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Generating <code>n</code> numbers is split into (about) equal
 <code>streams</code> streams that are processed by <code>threads</code>
 threads. For an efficient distribution of the workload it is important
@@ -681,12 +683,12 @@ overlap like this:</p>
 <div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Seed used in the first thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">1</span><span class="op">)</span>; <span class="op">(</span><span class="va">v1</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  0.01904358  0.57750157  0.39156879 -1.72594164  1.24949453 -0.87535133</span></span>
-<span><span class="co">#&gt; [7] -0.49878776  0.26077249</span></span>
+<span><span class="co">#&gt; [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595</span></span>
+<span><span class="co">#&gt; [7] -0.27593870 -0.88079283</span></span>
 <span><span class="co"># Seed used in the second thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">2</span><span class="op">)</span>; <span class="op">(</span><span class="va">v2</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  0.3915688 -1.7259416  1.2494945 -0.8753513 -0.4987878  0.2607725</span></span>
-<span><span class="co">#&gt; [7]  1.2018189 -0.1060487</span></span></code></pre></div>
+<span><span class="co">#&gt; [1]  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870 -0.88079283</span></span>
+<span><span class="co">#&gt; [7]  1.40041447  0.26961801</span></span></code></pre></div>
 <p>Note how values 1-6 of v2 are identical to values 3-8 of v1 because
 of an overlap of the streams consumed in each call to
 <code>parallel_generate()</code>. You will get the same result if the
@@ -696,24 +698,24 @@ streams or more from first one, then there is no overlap any more:</p>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Seed used in the first thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">1</span><span class="op">)</span>; <span class="op">(</span><span class="va">v1</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  0.01904358  0.57750157  0.39156879 -1.72594164  1.24949453 -0.87535133</span></span>
-<span><span class="co">#&gt; [7] -0.49878776  0.26077249</span></span>
+<span><span class="co">#&gt; [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595</span></span>
+<span><span class="co">#&gt; [7] -0.27593870 -0.88079283</span></span>
 <span><span class="co"># Seed used in the second thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">5</span><span class="op">)</span>; <span class="op">(</span><span class="va">v2</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  1.2018189 -0.1060487 -0.8532641  0.6531933 -0.8304053 -0.4745548</span></span>
-<span><span class="co">#&gt; [7] -0.4211618 -0.5871540</span></span></code></pre></div>
+<span><span class="co">#&gt; [1]  1.40041447  0.26961801 -0.72690546 -1.52798602 -0.05317573 -0.38756318</span></span>
+<span><span class="co">#&gt; [7]  1.61645953  0.68748132</span></span></code></pre></div>
 <p>As an alternative, when can also use a generator with support for
 substreams like MWC192X:</p>
 <div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/dqrng-functions.html">dqRNGkind</a></span><span class="op">(</span><span class="st">"MWC192X"</span><span class="op">)</span></span>
 <span><span class="co"># Seed used in the first thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">1</span><span class="op">)</span>; <span class="op">(</span><span class="va">v1</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, use_substream <span class="op">=</span> <span class="cn">TRUE</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1]  1.1095493 -0.4706245 -1.6906893  0.9710793  1.0646755 -0.4872173</span></span>
-<span><span class="co">#&gt; [7]  0.5194341  0.7230760</span></span>
+<span><span class="co">#&gt; [1] -0.2819264  0.8860270 -0.4054610 -0.1912802  1.6875880  0.7256085</span></span>
+<span><span class="co">#&gt; [7] 0.8589592  -0.3075975</span></span>
 <span><span class="co"># Seed used in the second thread</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">546</span>, <span class="fl">2</span><span class="op">)</span>; <span class="op">(</span><span class="va">v2</span> <span class="op">&lt;-</span> <span class="fu">rnorm_para</span><span class="op">(</span><span class="fl">8</span>, use_substream <span class="op">=</span> <span class="cn">TRUE</span>, streams <span class="op">=</span> <span class="fl">4</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.4295335 -0.7439783  1.1537768 -0.2586875  0.7764627  0.2573360</span></span>
-<span><span class="co">#&gt; [7]  0.6177812  0.8566513</span></span></code></pre></div>
+<span><span class="co">#&gt; [1]  0.92057053  1.11869229 -0.58498807 -0.02014048 -2.26198514  0.65587865</span></span>
+<span><span class="co">#&gt; [7]  0.94747013 -1.24540426</span></span></code></pre></div>
 <p>Here the results stay independent, even though the two RNG states are
 only one stream appart.</p>
 </div>

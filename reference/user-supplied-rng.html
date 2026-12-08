@@ -19,7 +19,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">dqrng</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.6</span>
       </span>
     </div>
 
@@ -137,19 +137,19 @@
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.6458721 0.3948766 0.3068803 0.7015674 0.9091675</span>
 <span class="r-in"><span><span class="fu"><a href="dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.5015739 -0.3312826 -0.4456174  1.6025723 -1.1733258</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -1.6730940  0.3955446  1.0712815 -1.1298330 -0.4265671</span>
 <span class="r-in"><span><span class="fu"><a href="dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="dqrng-functions.html">dqrnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.5015739 -0.3312826 -0.4456174  1.6025723 -1.1733258</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -1.6730940  0.3955446  1.0712815 -1.1298330 -0.4265671</span>
 <span class="r-in"><span><span class="co"># similarly for other r&lt;dist&gt; functions</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">rt</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.5734854  2.3350230  1.4165607  1.0935105 -0.8716930</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -1.6131964  1.5390981  0.7966096 -1.8403919  0.3448736</span>
 <span class="r-in"><span><span class="fu"><a href="dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">rt</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -0.5734854  2.3350230  1.4165607  1.0935105 -0.8716930</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] -1.6131964  1.5390981  0.7966096 -1.8403919  0.3448736</span>
 <span class="r-in"><span><span class="co"># but (dq)rexp give different results</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.02917442 0.12726537 0.09206684 0.04031348 0.01696817</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="dqrng-functions.html">dqrexp</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.03531759 0.02444035 0.04677779 0.23058362 0.11377478</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.10241264 0.02035819 0.12741710 0.09621906 0.28424195</span>
 <span class="r-in"><span><span class="fu">restore_methods</span><span class="op">(</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>

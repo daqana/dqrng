@@ -4,7 +4,7 @@
   according to a uniform, normal and exponential distribution. These
   functions are modeled after the base functions
   set.seed, RNGkind, runif,
-  rnorm, and rexp. However, note that the functions
+  rnorm, rlnorm, and rexp. However, note that the functions
   provided here do not accept vector arguments for the number of observations
   as well as the parameters describing the distribution functions. Please see
   register_methods if you need this functionality.
@@ -31,7 +31,7 @@ dqrng_get_state and dqrng_set_state can be used to get and set
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">dqrng</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.5</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.6</span>
       </span>
     </div>
 
@@ -87,7 +87,7 @@ dqrng_get_state and dqrng_set_state can be used to get and set
   according to a uniform, normal and exponential distribution. These
   functions are modeled after the <code>base</code> functions
   <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></code>, <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">RNGkind</a></code>, <code><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></code>,
-  <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></code>, and <code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></code>. However, note that the functions
+  <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></code>, <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></code>, and <code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></code>. However, note that the functions
   provided here do not accept vector arguments for the number of observations
   as well as the parameters describing the distribution functions. Please see
   <code><a href="user-supplied-rng.html">register_methods</a></code> if you need this functionality.</p>
@@ -109,6 +109,8 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 <span><span class="fu">dqrunif</span><span class="op">(</span><span class="va">n</span>, min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">dqrnorm</span><span class="op">(</span><span class="va">n</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">dqrlnorm</span><span class="op">(</span><span class="va">n</span>, meanlog <span class="op">=</span> <span class="fl">0</span>, sdlog <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">dqrexp</span><span class="op">(</span><span class="va">n</span>, rate <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span></span>
@@ -155,6 +157,14 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 <dd><p>standard deviation of the normal distribution</p></dd>
 
 
+<dt id="arg-meanlog">meanlog<a class="anchor" aria-label="anchor" href="#arg-meanlog"></a></dt>
+<dd><p>mean value of the distribution on the log scale</p></dd>
+
+
+<dt id="arg-sdlog">sdlog<a class="anchor" aria-label="anchor" href="#arg-sdlog"></a></dt>
+<dd><p>standard deviation of the distribution on the log scale</p></dd>
+
+
 <dt id="arg-rate">rate<a class="anchor" aria-label="anchor" href="#arg-rate"></a></dt>
 <dd><p>rate of the exponential distribution</p></dd>
 
@@ -169,7 +179,7 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p><code>dqrunif</code>, <code>dqrnorm</code>, and <code>dqrexp</code> return a numeric vector
+    <p><code>dqrunif</code>, <code>dqrnorm</code>, <code>dqrlnorm</code>, and <code>dqrexp</code> return a numeric vector
  of length <code>n</code>. <code>dqrrademacher</code> returns an integer vector of length <code>n</code>.
  <code>dqrng_get_state</code> returns a character vector representation of the RNG's internal state.</p>
     </div>
@@ -197,8 +207,7 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 
 </dl><p>Xoroshiro128++ is the default since it is fast, small and has good statistical
 properties.</p>
-<p>The functions <code>dqrnorm</code> and <code>dqrexp</code> use the Ziggurat algorithm as
-provided by <code>boost.random</code>.</p>
+<p>The functions <code>dqrnorm</code>, <code>dqrlnorm</code>, and <code>dqrexp</code> use the Ziggurat algorithm.</p>
 <p>See <code><a href="generateSeedVectors.html">generateSeedVectors</a></code> for rapid generation of integer-vector
 seeds that provide 64 bits of entropy. These allow full exploration of
 the state space of the 64-bit RNGs provided in this package.</p>
@@ -210,7 +219,7 @@ one can retrieve the state of the RNG right after this initialization.</p>
     <div id="see-also">
     <h2>See also</h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></code>, <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">RNGkind</a></code>, <code><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></code>,
-         <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></code>, and <code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></code></p></div>
+         <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></code>, <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></code>, and <code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></code></p></div>
     </div>
 
     <div id="ref-examples">
@@ -236,9 +245,9 @@ one can retrieve the state of the RNG right after this initialization.</p>
 <span class="r-in"><span><span class="fu">dqrunif</span><span class="op">(</span><span class="fl">5</span>, min <span class="op">=</span> <span class="fl">2</span>, max <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6.671009 6.819399 5.809120 7.420207 9.432123</span>
 <span class="r-in"><span><span class="fu">dqrexp</span><span class="op">(</span><span class="fl">5</span>, rate <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.3195102 0.1255143 0.3573952 0.7278543 0.1367707</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.5724301 0.1676191 0.2009425 0.1199538 0.2688319</span>
 <span class="r-in"><span><span class="fu">dqrnorm</span><span class="op">(</span><span class="fl">5</span>, mean <span class="op">=</span> <span class="fl">5</span>, sd <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2.479324 2.667785 4.365715 7.538162 4.144456</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 4.1872395 0.8509437 8.0181682 4.3210897 6.2013634</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># get and restore the state</span></span></span>
 <span class="r-in"><span><span class="op">(</span><span class="va">state</span> <span class="op">&lt;-</span> <span class="fu">dqrng_get_state</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
