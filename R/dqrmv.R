@@ -42,7 +42,7 @@ dqrmvt <- function(n, ...) {
 
   }
   if (!is_registered()) {
-    stop("RNG must be configured as user-supplied.", call. = FALSE)
+    stop("RNG must be configured as user-supplied.")
   }
   mvtnorm::rmvt(n, ..., rnorm = dqrnorm)
 }
