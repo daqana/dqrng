@@ -14,7 +14,9 @@
 * New RNG: MWC192X, a scrambled multiply-with-carry generator by Sebastiano Vigna, in `mwc192x.h`. Its `jump(n)` and `long_jump(n)` methods take time logarithmic in `n` (Sebastiano Vigna in [#109](https://github.com/daqana/dqrng/issues/109) fixing [#108](https://github.com/daqana/dqrng/issues/108))
 * Save the state of the RNG after initialization from R's RNG via `dqset.seed(NULL)`. Restoring this seed allows for reproducability without the need to seed explicitly ([#114](https://github.com/daqana/dqrng/pull/114) fixing [#104](https://github.com/daqana/dqrng/issues/104))
 * New methods `dqclusterSetRNGStream` and `dqrng_advance_stream` to simplify parallel usage from R, especially with `parallel` type clusters. Im prove documentation in parallel vignette. ([#114](https://github.com/daqana/dqrng/pull/113) partially fixing [#38](https://github.com/daqana/dqrng/issues/38))
-* New method `dqrlnorm` for generating random variates following a lognormal distribution ([#119](https://github.com/daqana/dqrng/pull/119) fixing [#65](https://github.com/daqana/dqrng/issues/65) and [#85](https://github.com/daqana/dqrng/issues/85)).
+* New method `dqrlnorm` for generating random variates following a lognormal distribution ([#119](https://github.com/daqana/dqrng/pull/119)).
+* Implement own `minimal_bit_set` and drop LinkingTo relationship for `BH` ([#119](https://github.com/daqana/dqrng/pull/119)).
+* Remove custom `mystdint.h` ([#119](https://github.com/daqana/dqrng/pull/119)).
 
 # dqrng 0.4.1
 
