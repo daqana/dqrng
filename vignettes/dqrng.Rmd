@@ -197,14 +197,14 @@ sampleCpp(1000)
 ### Using the header only library
 
 The RNG wrapper and distributions functions can be used from C++ by including `dqrng_generator.h` and `dqrng_distribution.h`.
-In order to use these header files, you have to use at least C++11.
-You have to link to the `BH` package as well to use dqrng's distribution functions.
+In order to use these header files, you have to use at least C++20.
 For example, you can use the distribution functions from dqrng together with some foreign 64bit RNG.
 Here a minimal [SplitMix](https://prng.di.unimi.it/splitmix.c) generator is used together with `dqrng::normal_distribution`:
 
 ```{Rcpp, eval=FALSE}
 #include <Rcpp.h>
-// [[Rcpp::depends(dqrng, BH)]]
+// [[Rcpp::depends(dqrng)]]
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 
 class SplitMix {
@@ -224,7 +224,7 @@ public:
 private:
   result_type state;
 
-public:  
+public:
   friend std::ostream& operator<<(std::ostream& ost, const SplitMix& e) {
     return ost << e.state;
   }
@@ -252,7 +252,8 @@ For example, here the 64 bit Threefry engine with 13 rounds from package sitmo i
 
 ```{Rcpp, eval=FALSE}
 #include <Rcpp.h>
-// [[Rcpp::depends(dqrng, BH, sitmo)]]
+// [[Rcpp::depends(dqrng, sitmo)]]
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 #include <threefry.h>
 
@@ -308,7 +309,6 @@ For example, the following function uses the 32 bit PCG variant together with Bo
 #include <pcg_random.hpp>
 #include <boost/random/normal_distribution.hpp>
 
-// [[Rcpp::plugins(cpp11)]]   
 // [[Rcpp::export]]
 Rcpp::NumericVector boost_pcg_rnorm(const int n, const double mean = 0.0, const double sd = 1.0) {
   pcg32 rng(42);
@@ -323,15 +323,16 @@ system.time(boost_pcg_rnorm(1e7))
 */
 ```
 
-This is quite fast since `boost::random::normal_distribution` uses the fast Ziggurat algorithm. 
+This is quite fast since `boost::random::normal_distribution` uses the fast Ziggurat algorithm.
 For some applications it is necessary to draw random numbers from multiple distributions with varying parameters.
 The following function uses a binomial distribution (from `boost.random`) as well as the normal distribution from `dqrng`.
-The parameters of the distributions are adjusted for every draw using `<distribution>::param_type`: 
+The parameters of the distributions are adjusted for every draw using `<distribution>::param_type`:
 
 ```{Rcpp, eval=FALSE}
 #include <Rcpp.h>
 // [[Rcpp::depends(dqrng, BH)]]
 #include <boost/random/binomial_distribution.hpp>
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 
 // [[Rcpp::export]]
@@ -356,7 +357,7 @@ multiple_distributions(5)
 
 ## Accessing the global RNG
 
-You may use the class `dqrng::random_64bit_accessor` to use the **seeded** 
+You may use the class `dqrng::random_64bit_accessor` to use the **seeded**
 RNG engine of `dqrng`. Please note that the included RNG will be invalidated if
 `dqRNGkind` is called. You therefore should use this calls only within functions:
 
@@ -365,6 +366,7 @@ RNG engine of `dqrng`. Please note that the included RNG will be invalidated if
 // [[Rcpp::depends(dqrng, BH)]]
 #include <boost/random/binomial_distribution.hpp>
 #include <dqrng.h>
+// [[Rcpp::plugins(cpp20)]]
 #include <dqrng_distribution.h>
 
 // [[Rcpp::export]]

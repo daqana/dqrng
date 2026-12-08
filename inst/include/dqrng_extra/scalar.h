@@ -16,8 +16,6 @@
 // along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
 
 #include <dqrng.h>
-// boost headers from BH need to be available, e.g. via
-// [[Rcpp::depends(BH)]]
 #include <dqrng_distribution.h>
 
 namespace dqrng {

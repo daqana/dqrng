@@ -6,7 +6,7 @@
 \alias{dqrng-package}
 \title{dqrng: Fast Pseudo Random Number Generators}
 \description{
-Several fast random number generators are provided as C++ header only libraries: The PCG family by O'Neill (2014 \url{https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf}) as well as the Xoroshiro / Xoshiro family by Blackman and Vigna (2021 \doi{10.1145/3460772}) and the scrambled multiply-with-carry generator MWC192X by Vigna (2026 \doi{10.48550/arXiv.2610.27313}). In addition fast functions for generating random numbers according to a uniform, normal and exponential distribution are included. The latter two use the Ziggurat algorithm originally proposed by Marsaglia and Tsang (2000, \doi{10.18637/jss.v005.i08}). The fast sampling methods support unweighted sampling both with and without replacement. These functions are exported to R and as a C++ interface and are enabled for use with the default 64 bit generator from the PCG family, Xoroshiro128+/++/**, Xoshiro256+/++/** and MWC192X as well as the 64 bit version of the 20 rounds Threefry engine (Salmon et al., 2011, \doi{10.1145/2063384.2063405}) as provided by the package 'sitmo'.
+Several fast random number generators are provided as C++ header only libraries: The PCG family by O'Neill (2014 \url{https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf}) as well as the Xoroshiro / Xoshiro family by Blackman and Vigna (2021 \doi{10.1145/3460772}) and the scrambled multiply-with-carry generator MWC192X by Vigna (2026 \doi{10.48550/arXiv.2610.27313}). In addition fast functions for generating random numbers according to a uniform, normal and exponential distribution are included. The latter two use the Ziggurat algorithm originally proposed by Marsaglia and Tsang (2000, \doi{10.18637/jss.v005.i08}) in the reformulation of McFarland (2016 \doi{10.1080/00949655.2015.1060234}). The fast sampling methods support unweighted sampling both with and without replacement. These functions are exported to R and as a C++ interface and are enabled for use with the default 64 bit generator from the PCG family, Xoroshiro128+/++/**, Xoshiro256+/++/** and MWC192X as well as the 64 bit version of the 20 rounds Threefry engine (Salmon et al., 2011, \doi{10.1145/2063384.2063405}) as provided by the package 'sitmo'.
 }
 \seealso{
 Useful links:
@@ -35,6 +35,8 @@ Other contributors:
   \item Kyle Butts \email{kyle.butts@colorado.edu} [contributor]
   \item Henrik Sloot [contributor]
   \item Philippe Grosjean (\href{https://orcid.org/0000-0002-2694-9471}{ORCID}) [contributor]
+  \item Apache Software Foundation (Ziggurat implementation) [copyright holder]
+  \item Pekka Pulkkinen (Float64full) [copyright holder]
 }
 
 }

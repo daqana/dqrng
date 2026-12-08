@@ -1,17 +1,19 @@
 Package: dqrng
 Type: Package
 Title: Fast Pseudo Random Number Generators
-Version: 0.4.1.5
+Version: 0.4.1.6
 Authors@R: c(
     person("Ralf", "Stubner", email = "ralf.stubner@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0009-0009-1908-106X")),
     person("daqana GmbH", role = "cph"),
     person("David Blackman", role = "cph", comment = "Xoroshiro / Xoshiro family"),
     person("Melissa O'Neill", email = "oneill@pcg-random.org", role = "cph", comment = "PCG family"),
     person("Sebastiano Vigna", email = "vigna@acm.org", role = c("ctb", "cph"), comment = "Xoroshiro / Xoshiro family, MWC192X"),
-    person("Aaron", "Lun", role="ctb"), 
+    person("Aaron", "Lun", role="ctb"),
     person("Kyle", "Butts", role = "ctb", email = "kyle.butts@colorado.edu"),
     person("Henrik", "Sloot", role = "ctb"),
-    person("Philippe", "Grosjean", role = c("ctb"), comment = c(ORCID = "0000-0002-2694-9471"))
+    person("Philippe", "Grosjean", role = c("ctb"), comment = c(ORCID = "0000-0002-2694-9471")),
+    person("Apache Software Foundation", role = "cph", comment = "Ziggurat implementation"),
+    person("Pekka Pulkkinen", role = "cph", comment = "Float64full")
   )
 Description: Several fast random number generators are provided as C++
   header only libraries: The PCG family by O'Neill (2014
@@ -22,7 +24,8 @@ Description: Several fast random number generators are provided as C++
   In addition fast functions for generating random
   numbers according to a uniform, normal and exponential distribution
   are included. The latter two use the Ziggurat algorithm originally
-  proposed by Marsaglia and Tsang (2000, <doi:10.18637/jss.v005.i08>).
+  proposed by Marsaglia and Tsang (2000, <doi:10.18637/jss.v005.i08>) in the
+  reformulation of McFarland (2016 <doi:10.1080/00949655.2015.1060234>).
   The fast sampling methods support unweighted sampling both with and without
   replacement. These functions are exported to R and as a C++ interface and are
   enabled for use with the default 64 bit generator from the PCG family,
@@ -42,6 +45,7 @@ Suggests:
     bench,
     sitmo
 VignetteBuilder: knitr
+SystemRequirements: C++20
 URL: https://daqana.github.io/dqrng/, https://github.com/daqana/dqrng
 BugReports: https://github.com/daqana/dqrng/issues
 Encoding: UTF-8
