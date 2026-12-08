@@ -47,17 +47,17 @@ static_assert(URNG::min() == 0, "Provided RNG has wrong minimum.");
   z--;
   uint64_t exp = 0;
   while (u == 0) {
-    u = g(); // nocov start
+    u = g(); // # nocov start
     z = __builtin_clzll(u);
     exp += 64;
-    if (exp + z >= 1074) return 0.0; // nocov end
+    if (exp + z >= 1074) return 0.0; // # nocov end
   }
   u = u << z | g() >> (64 - z);
   exp += z;
   if (exp < 1022) {
     return std::bit_cast<double>((1022 - exp) << 52 | u << 1 >> 12);
   }
-  return std::bit_cast<double>(u >> (exp - 1022) >> 12); // nocov 2^52 subnormal floats
+  return std::bit_cast<double>(u >> (exp - 1022) >> 12); // # nocov 2^52 subnormal floats
 }
 
 }
