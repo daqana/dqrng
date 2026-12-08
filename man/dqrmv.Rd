@@ -2,9 +2,12 @@
 % Please edit documentation in R/dqrmv.R
 \name{dqrmvnorm}
 \alias{dqrmvnorm}
+\alias{dqrmvt}
 \title{Multivariate Distributions}
 \usage{
 dqrmvnorm(n, ...)
+
+dqrmvt(n, ...)
 }
 \arguments{
 \item{n}{number of  observations}
@@ -12,10 +15,12 @@ dqrmvnorm(n, ...)
 \item{...}{forwarded to \code{\link[mvtnorm]{rmvnorm}}}
 }
 \value{
-numeric matrix of multivariate normal distributed variables
+numeric matrix of multivariate normal or t-distributed variables
 }
 \description{
-Multivariate Distributions
+These functions use the corresponding implementation in \code{mvtnorm}
+   but replace \code{rnorm} with \code{dqrnorm}. Note that \code{dqrmvt} only works
+   when the RNG is registered as "user-defined".
 }
 \examples{
 \dontshow{if (requireNamespace("mvtnorm", quietly = TRUE)) withAutoprint(\{ # examplesIf}
@@ -25,7 +30,11 @@ colMeans(x)
 var(x)
 plot(x)
 \dontshow{\}) # examplesIf}
+## X ~ t_3(0, diag(2))
+x <- dqrmvt(100, sigma = diag(2), df = 3) # t_3(0, diag(2)) sample
+plot(x)
 }
 \seealso{
-\code{\link[mvtnorm]{rmvnorm}}
+\code{\link[mvtnorm]{rmvnorm}}, \code{\link[mvtnorm]{rmvt}},
+         and \code{\link{register_methods}}
 }
