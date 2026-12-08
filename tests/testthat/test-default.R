@@ -113,3 +113,11 @@ test_that("min must not be larger than max", {
   expect_error(dqrunif(5, min = 10, max = 9),
                "'min' must not be larger than 'max'!")
 })
+
+test_that("is_registered works", {
+  expect_false(is_registered())
+  register_methods()
+  expect_true(is_registered())
+  restore_methods()
+  expect_false(is_registered())
+})

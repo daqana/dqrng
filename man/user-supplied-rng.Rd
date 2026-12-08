@@ -3,18 +3,22 @@
 \name{register_methods}
 \alias{register_methods}
 \alias{restore_methods}
+\alias{is_registered}
 \title{Registering as user-supplied RNG}
 \usage{
 register_methods(kind = c("both", "rng"))
 
 restore_methods()
+
+is_registered()
 }
 \arguments{
 \item{kind}{Which methods should be registered? Either \code{"both"} or \code{"rng"}.}
 }
 \value{
-Invisibly returns a three-element character vector of the RNG, normal
- and sample kinds \emph{before} the call.
+Both \code{register_methods} and \code{restore_methods} invisibly return a
+ three-element character vector of the RNG, normal and sample kinds \emph{before}
+ the call. \code{is_registered} returns \code{TRUE} if the RNG has been registered.
 }
 \description{
 The random-number generators (RNG) from this package can be
@@ -70,7 +74,9 @@ dqset.seed(4711); rt(5, 10)
 # but (dq)rexp give different results
 set.seed(4711); rexp(5, 10)
 set.seed(4711); dqrexp(5, 10)
+is_registered()
 restore_methods()
+is_registered()
 }
 \seealso{
 \code{\link{RNGkind}} and \code{\link{Random.user}}
