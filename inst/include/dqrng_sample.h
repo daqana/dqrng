@@ -19,7 +19,6 @@
 #ifndef DQRNG_SAMPLE_H
 #define DQRNG_SAMPLE_H 1
 
-#include <mystdint.h>
 #include <Rcpp.h>
 #include <dqrng_types.h>
 #include <minimal_int_set.h>

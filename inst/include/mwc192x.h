@@ -11,7 +11,7 @@
 #define MWC192X_H 1
 
 #include <array>
-#include <mystdint.h>
+#include <cstdint>
 #include <functional>
 #include <iostream>
 

@@ -20,7 +20,7 @@
 #ifndef DQRNG_TYPES_H
 #define DQRNG_TYPES_H 1
 
-#include <mystdint.h>
+#include <cstdint>
 #include <stdexcept>
 #include <memory>
 #include <Rcpp/XPtr.h>

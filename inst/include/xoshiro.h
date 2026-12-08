@@ -13,7 +13,7 @@
 #define XOSHIRO_H 1
 
 #include <array>
-#include <mystdint.h>
+#include <cstdint>
 #include <functional>
 #include <algorithm>
 #include <iostream>
