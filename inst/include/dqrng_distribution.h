@@ -19,7 +19,6 @@
 #ifndef DQRNG_DISTRIBUTION_H
 #define DQRNG_DISTRIBUTION_H 1
 
-#include <dqrng_generator.h>
 #include <dqrng_distributions/uniform.h>
 #include <dqrng_distributions/normal.h>
 #include <dqrng_distributions/exponential.h>
