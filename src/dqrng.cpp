@@ -153,6 +153,14 @@ Rcpp::NumericVector dqrexp(size_t n, double rate = 1.0) {
   return out;
 }
 
+// export to R in dqset.seed.R to allow rate or shape to be specified
+// [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrgamma(size_t n, double shape, double scale = 1.0) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::gamma_distribution>(out, shape, scale);
+  return out;
+}
+
 //' @keywords internal
 // [[Rcpp::export(rng = false)]]
 Rcpp::XPtr<dqrng::random_64bit_generator> get_rng() {

@@ -316,6 +316,41 @@ RcppExport SEXP _dqrng_dqrexp(SEXP nSEXP, SEXP rateSEXP) {
     UNPROTECT(1);
     return rcpp_result_gen;
 }
+// dqrgamma
+Rcpp::NumericVector dqrgamma(size_t n, double shape, double rate);
+static SEXP _dqrng_dqrgamma_try(SEXP nSEXP, SEXP shapeSEXP, SEXP rateSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::traits::input_parameter< size_t >::type n(nSEXP);
+    Rcpp::traits::input_parameter< double >::type shape(shapeSEXP);
+    Rcpp::traits::input_parameter< double >::type rate(rateSEXP);
+    rcpp_result_gen = Rcpp::wrap(dqrgamma(n, shape, rate));
+    return rcpp_result_gen;
+END_RCPP_RETURN_ERROR
+}
+RcppExport SEXP _dqrng_dqrgamma(SEXP nSEXP, SEXP shapeSEXP, SEXP rateSEXP) {
+    SEXP rcpp_result_gen;
+    {
+        rcpp_result_gen = PROTECT(_dqrng_dqrgamma_try(nSEXP, shapeSEXP, rateSEXP));
+    }
+    Rboolean rcpp_isInterrupt_gen = Rf_inherits(rcpp_result_gen, "interrupted-error");
+    if (rcpp_isInterrupt_gen) {
+        UNPROTECT(1);
+        Rf_onintr();
+    }
+    bool rcpp_isLongjump_gen = Rcpp::internal::isLongjumpSentinel(rcpp_result_gen);
+    if (rcpp_isLongjump_gen) {
+        Rcpp::internal::resumeJump(rcpp_result_gen);
+    }
+    Rboolean rcpp_isError_gen = Rf_inherits(rcpp_result_gen, "try-error");
+    if (rcpp_isError_gen) {
+        SEXP rcpp_msgSEXP_gen = Rf_asChar(rcpp_result_gen);
+        UNPROTECT(1);
+        (Rf_error)("%s", CHAR(rcpp_msgSEXP_gen));
+    }
+    UNPROTECT(1);
+    return rcpp_result_gen;
+}
 // get_rng
 Rcpp::XPtr<dqrng::random_64bit_generator> get_rng();
 static SEXP _dqrng_get_rng_try() {
@@ -481,6 +516,7 @@ static int _dqrng_RcppExport_validate(const char* sig) {
         signatures.insert("Rcpp::NumericVector(*dqrnorm)(size_t,double,double)");
         signatures.insert("Rcpp::NumericVector(*dqrlnorm)(size_t,double,double)");
         signatures.insert("Rcpp::NumericVector(*dqrexp)(size_t,double)");
+        signatures.insert("Rcpp::NumericVector(*dqrgamma)(size_t,double,double)");
         signatures.insert("Rcpp::XPtr<dqrng::random_64bit_generator>(*get_rng)()");
         signatures.insert("Rcpp::IntegerVector(*dqrrademacher)(size_t)");
         signatures.insert("Rcpp::IntegerVector(*dqsample_int)(int,int,bool,Rcpp::Nullable<Rcpp::NumericVector>,int)");
@@ -500,6 +536,7 @@ RcppExport SEXP _dqrng_RcppExport_registerCCallable() {
     R_RegisterCCallable("dqrng", "_dqrng_dqrnorm", (DL_FUNC)_dqrng_dqrnorm_try);
     R_RegisterCCallable("dqrng", "_dqrng_dqrlnorm", (DL_FUNC)_dqrng_dqrlnorm_try);
     R_RegisterCCallable("dqrng", "_dqrng_dqrexp", (DL_FUNC)_dqrng_dqrexp_try);
+    R_RegisterCCallable("dqrng", "_dqrng_dqrgamma", (DL_FUNC)_dqrng_dqrgamma_try);
     R_RegisterCCallable("dqrng", "_dqrng_get_rng", (DL_FUNC)_dqrng_get_rng_try);
     R_RegisterCCallable("dqrng", "_dqrng_dqrrademacher", (DL_FUNC)_dqrng_dqrrademacher_try);
     R_RegisterCCallable("dqrng", "_dqrng_dqsample_int", (DL_FUNC)_dqrng_dqsample_int_try);
@@ -518,6 +555,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_dqrng_dqrnorm", (DL_FUNC) &_dqrng_dqrnorm, 3},
     {"_dqrng_dqrlnorm", (DL_FUNC) &_dqrng_dqrlnorm, 3},
     {"_dqrng_dqrexp", (DL_FUNC) &_dqrng_dqrexp, 2},
+    {"_dqrng_dqrgamma", (DL_FUNC) &_dqrng_dqrgamma, 3},
     {"_dqrng_get_rng", (DL_FUNC) &_dqrng_get_rng, 0},
     {"_dqrng_dqrrademacher", (DL_FUNC) &_dqrng_dqrrademacher, 1},
     {"_dqrng_dqsample_int", (DL_FUNC) &_dqrng_dqsample_int, 5},

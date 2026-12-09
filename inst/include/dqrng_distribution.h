@@ -23,5 +23,6 @@
 #include <dqrng_distributions/normal.h>
 #include <dqrng_distributions/exponential.h>
 #include <dqrng_distributions/lognormal.h>
+#include <dqrng_distributions/gamma.h>
 
 #endif // DQRNG_DISTRIBUTION_H

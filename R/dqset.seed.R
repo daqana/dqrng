@@ -115,3 +115,15 @@ save_state <- function() {
 dqrng_get_saved_state <- function() {
   state$random_state
 }
+
+#' @rdname dqrng-functions
+#' @export
+dqrgamma <- function(n, shape, rate = 1.0, scale = 1 / rate) {
+  if (!missing(rate) && !missing(scale)) {
+    if (abs(rate * scale - 1) < 1e-15)
+      warning("specify 'rate' or 'scale' but not both")
+    else
+      stop("specify 'rate' or 'scale' but not both")
+  }
+  .Call(`_dqrng_dqrgamma`, n, shape, scale)
+}
