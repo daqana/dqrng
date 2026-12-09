@@ -1,0 +1,24 @@
+#!/bin/sh
+
+: ${R_HOME=$(R RHOME)}
+if test -z "${R_HOME}" ; then
+    echo "could not determine R_HOME"
+    exit 1
+fi
+
+CXX=$("${R_HOME}/bin/R" CMD config CXX)
+CXXFLAGS=$("${R_HOME}/bin/R" CMD config CXXFLAGS)
+
+cat > cpp-std-test.cpp <<EOF
+#if defined(__cpp_inline_variables) && __cpp_inline_variables >=	201606L
+int main(void) {return 0;}
+#endif
+EOF
+
+CXX_STD=""
+$CXX $CXXFLAGS -o cpp-std-test cpp-std-test.cpp 2>/dev/null || CXX_STD="CXX_STD = CXX17"
+rm -f cpp-std-test cpp-std-test.cpp
+
+
+echo "Using C++ standard: \"$CXX_STD\" (default if empty)"
+sed -e "s/@CXX_STD@/$CXX_STD/" src/Makevars.in > src/Makevars
