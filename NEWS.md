@@ -2,7 +2,7 @@
 
 ## Breaking changes
 
-* Update required C++ standard to C++17.
+* Update required C++ standard to C++17, although this version is only requested if the necessary features are not available by default already.
 * New and faster algorithms for normal and exponential distributed radom numbers, using a modified Ziggurat method. This implies that all calls of `dqrnorm` and `dqrexp` will produce different results than previous versions. The same is true when `dqrng::normal_distribution` and `dqrng::exponential_distribution` are used from C++ ([#119](https://github.com/daqana/dqrng/pull/119) fixing [#65](https://github.com/daqana/dqrng/issues/65) and [#85](https://github.com/daqana/dqrng/issues/85)).
 * New method algorithm for computing uniform integers within the half open range `[0,1)`. This algorithm can produce any floating point value within that range with appropriate likelihood, including those with very small values. This is particularly useful when using the inverse of a distributions cumulated distribution function for drawing random variates. However, this implies that all calls of `dqrunif` will produce different results than previous versions. The same is true when `dqrng::uniform_distribution` is used from C++ ([#119](https://github.com/daqana/dqrng/pull/119) fixing [#65](https://github.com/daqana/dqrng/issues/65) and [#85](https://github.com/daqana/dqrng/issues/85)).
 * Changed logic when using PCG64 for parallel computing. When close-by streams are used, the first values are often very similar, c.f. https://github.com/imneme/pcg-cpp/issues/108. The first value after a stream change therefore is discarded ([#113](https://github.com/daqana/dqrng/pull/113) fixing [#115](https://github.com/daqana/dqrng/issues/115)).
@@ -18,6 +18,7 @@
 * Implement own `minimal_bit_set` and drop LinkingTo relationship for `BH` ([#119](https://github.com/daqana/dqrng/pull/119)).
 * Remove custom `mystdint.h` ([#119](https://github.com/daqana/dqrng/pull/119)).
 * Implement `is_registered` and `dqrmvt`, which requires the RNG to be registered in order to work properly ([#121](https://github.com/daqana/dqrng/pull/121) fixing [#120](https://github.com/daqana/dqrng/issues/120)).
+* New method `dqrgamma` for generating random variates following a gamma distribution ([#122](https://github.com/daqana/dqrng/pull/122)).
 
 # dqrng 0.4.1
 

@@ -97,6 +97,12 @@ test_that("setting seed produces identical gamma distributed numbers", {
   expect_equal(g1, g2)
 })
 
+test_that("gamma produces warning or error when both shape and rate are specified", {
+  expect_warning(dqrgamma(10, 2, rate = 2, scale = 0.5), "specify 'rate' or 'scale' but not both")
+  expect_error(dqrgamma(10, 2, rate = 5, scale = 0.5), "specify 'rate' or 'scale' but not both")
+})
+
+
 test_that("numbers are generated in the correct range", {
   dqset.seed(seed)
   u <- dqrunif(1e4, min = 10, max = 12)
