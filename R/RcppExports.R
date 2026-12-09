@@ -53,8 +53,8 @@ dqrexp <- function(n, rate = 1.0) {
     .Call(`_dqrng_dqrexp`, n, rate)
 }
 
-dqrgamma <- function(n, shape, rate = 1.0) {
-    .Call(`_dqrng_dqrgamma`, n, shape, rate)
+dqrgamma <- function(n, shape, scale = 1.0) {
+    .Call(`_dqrng_dqrgamma`, n, shape, scale)
 }
 
 #' @keywords internal

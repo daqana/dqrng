@@ -201,7 +201,7 @@ namespace dqrng {
         return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
     }
 
-    inline Rcpp::NumericVector dqrgamma(size_t n, double shape, double rate = 1.0) {
+    inline Rcpp::NumericVector dqrgamma(size_t n, double shape, double scale = 1.0) {
         typedef SEXP(*Ptr_dqrgamma)(SEXP,SEXP,SEXP);
         static Ptr_dqrgamma p_dqrgamma = NULL;
         if (p_dqrgamma == NULL) {
@@ -210,7 +210,7 @@ namespace dqrng {
         }
         RObject rcpp_result_gen;
         {
-            rcpp_result_gen = p_dqrgamma(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(shape)), Shield<SEXP>(Rcpp::wrap(rate)));
+            rcpp_result_gen = p_dqrgamma(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(shape)), Shield<SEXP>(Rcpp::wrap(scale)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();

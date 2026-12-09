@@ -89,6 +89,14 @@ test_that("setting seed produces identical lognormaly distributed numbers (user 
   restore_methods()
 })
 
+test_that("setting seed produces identical gamma distributed numbers", {
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 2)
+  dqset.seed(seed)
+  g2 <- dqrgamma(10, 2)
+  expect_equal(g1, g2)
+})
+
 test_that("numbers are generated in the correct range", {
   dqset.seed(seed)
   u <- dqrunif(1e4, min = 10, max = 12)

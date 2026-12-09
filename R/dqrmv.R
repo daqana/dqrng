@@ -30,7 +30,7 @@ dqrmvnorm <- function(n, ...) {
 #' @export
 #'
 #' @rdname dqrmv
-#' @examples
+#' @examplesIf requireNamespace("mvtnorm", quietly = TRUE)
 #' ## X ~ t_3(0, diag(2))
 #' register_methods()
 #' x <- dqrmvt(100, sigma = diag(2), df = 3) # t_3(0, diag(2)) sample

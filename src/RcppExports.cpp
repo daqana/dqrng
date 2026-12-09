@@ -317,21 +317,21 @@ RcppExport SEXP _dqrng_dqrexp(SEXP nSEXP, SEXP rateSEXP) {
     return rcpp_result_gen;
 }
 // dqrgamma
-Rcpp::NumericVector dqrgamma(size_t n, double shape, double rate);
-static SEXP _dqrng_dqrgamma_try(SEXP nSEXP, SEXP shapeSEXP, SEXP rateSEXP) {
+Rcpp::NumericVector dqrgamma(size_t n, double shape, double scale);
+static SEXP _dqrng_dqrgamma_try(SEXP nSEXP, SEXP shapeSEXP, SEXP scaleSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::traits::input_parameter< size_t >::type n(nSEXP);
     Rcpp::traits::input_parameter< double >::type shape(shapeSEXP);
-    Rcpp::traits::input_parameter< double >::type rate(rateSEXP);
-    rcpp_result_gen = Rcpp::wrap(dqrgamma(n, shape, rate));
+    Rcpp::traits::input_parameter< double >::type scale(scaleSEXP);
+    rcpp_result_gen = Rcpp::wrap(dqrgamma(n, shape, scale));
     return rcpp_result_gen;
 END_RCPP_RETURN_ERROR
 }
-RcppExport SEXP _dqrng_dqrgamma(SEXP nSEXP, SEXP shapeSEXP, SEXP rateSEXP) {
+RcppExport SEXP _dqrng_dqrgamma(SEXP nSEXP, SEXP shapeSEXP, SEXP scaleSEXP) {
     SEXP rcpp_result_gen;
     {
-        rcpp_result_gen = PROTECT(_dqrng_dqrgamma_try(nSEXP, shapeSEXP, rateSEXP));
+        rcpp_result_gen = PROTECT(_dqrng_dqrgamma_try(nSEXP, shapeSEXP, scaleSEXP));
     }
     Rboolean rcpp_isInterrupt_gen = Rf_inherits(rcpp_result_gen, "interrupted-error");
     if (rcpp_isInterrupt_gen) {
