@@ -90,10 +90,23 @@ test_that("setting seed produces identical lognormaly distributed numbers (user 
 })
 
 test_that("setting seed produces identical gamma distributed numbers", {
+  # shape > 1
   dqset.seed(seed)
   g1 <- dqrgamma(10, 2)
   dqset.seed(seed)
   g2 <- dqrgamma(10, 2)
+  expect_equal(g1, g2)
+  # shape < 1
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 0.5)
+  dqset.seed(seed)
+  g2 <- dqrgamma(10, 0.5)
+  expect_equal(g1, g2)
+  # shape == 1 is just the exponential distribution
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 1)
+  dqset.seed(seed)
+  g2 <- dqrexp(10)
   expect_equal(g1, g2)
 })
 
