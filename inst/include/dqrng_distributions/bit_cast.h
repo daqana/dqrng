@@ -1,6 +1,6 @@
+// Use this header until we can move to C++20 as default
 #ifndef DQRNG_DISTRIBUTION_BIT_CAST_H
 #define DQRNG_DISTRIBUTION_BIT_CAST_H 1
-
 
 #if __has_include(<bit>)
 #include <bit>

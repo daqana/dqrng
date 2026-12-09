@@ -45,7 +45,6 @@ Suggests:
     bench,
     sitmo
 VignetteBuilder: knitr
-SystemRequirements: C++17
 URL: https://daqana.github.io/dqrng/, https://github.com/daqana/dqrng
 BugReports: https://github.com/daqana/dqrng/issues
 Encoding: UTF-8

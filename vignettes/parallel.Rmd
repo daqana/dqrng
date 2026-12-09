@@ -146,7 +146,7 @@ Care has been taken to keep the global RNG `rng` usable outside of the parallel 
 ```{Rcpp}
 #include <Rcpp.h>
 // [[Rcpp::depends(dqrng)]]
-// [[Rcpp::plugins(cpp20)]]
+// [[Rcpp::plugins(cpp17)]]
 #include <dqrng_distribution.h>
 // [[Rcpp::plugins(openmp)]]
 #include <omp.h>
@@ -300,7 +300,7 @@ A simple way to use this template would be the following functions which generat
 // [[Rcpp::depends(dqrng, RcppParallel)]]
 // [[Rcpp::plugins(openmp)]]
 #include <dqrng_extra/parallel_generate.h>
-// [[Rcpp::plugins(cpp20)]]
+// [[Rcpp::plugins(cpp17)]]
 #include <dqrng_distribution.h>
 using dqrng::extra::parallel_generate;
 
