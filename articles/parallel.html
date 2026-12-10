@@ -89,7 +89,7 @@
                         <h4 data-toc-skip class="author">Ralf
 Stubner</h4>
             
-            <h4 data-toc-skip class="date">2026-12-08</h4>
+            <h4 data-toc-skip class="date">2026-12-10</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/daqana/dqrng/blob/main/vignettes/parallel.Rmd" class="external-link"><code>vignettes/parallel.Rmd</code></a></small>
       <div class="hidden name"><code>parallel.Rmd</code></div>
@@ -372,7 +372,7 @@ using OpenMP for parallelisation. Care has been taken to keep the global
 RNG <code>rng</code> usable outside of the parallel block.</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Rcpp.h&gt;</span></span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng)]]</span></span>
-<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(cpp20)]]</span></span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(cpp17)]]</span></span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_distribution.h&gt;</span></span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(openmp)]]</span></span>
 <span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;omp.h&gt;</span></span>
@@ -519,7 +519,7 @@ according to the uniform, normal, or exponential distribution:</p>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng, RcppParallel)]]</span></span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(openmp)]]</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_extra/parallel_generate.h&gt;</span></span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(cpp20)]]</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">// [[Rcpp::plugins(cpp17)]]</span></span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;dqrng_distribution.h&gt;</span></span>
 <span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="kw">using</span> dqrng<span class="op">::</span>extra<span class="op">::</span>parallel_generate<span class="op">;</span></span>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a></span>

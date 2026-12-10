@@ -118,7 +118,9 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 <span></span>
 <span><span class="fu">dqset.seed</span><span class="op">(</span><span class="va">seed</span>, stream <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">dqrng_get_saved_state</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">dqrng_get_saved_state</span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">dqrgamma</span><span class="op">(</span><span class="va">n</span>, <span class="va">shape</span>, rate <span class="op">=</span> <span class="fl">1</span>, scale <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="va">rate</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -166,7 +168,7 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 
 
 <dt id="arg-rate">rate<a class="anchor" aria-label="anchor" href="#arg-rate"></a></dt>
-<dd><p>rate of the exponential distribution</p></dd>
+<dd><p>rate of the exponential or gamma distribution</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
@@ -176,10 +178,18 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 <dt id="arg-stream">stream<a class="anchor" aria-label="anchor" href="#arg-stream"></a></dt>
 <dd><p>integer used for selecting the RNG stream; either a scalar or a vector of length 2</p></dd>
 
+
+<dt id="arg-shape">shape<a class="anchor" aria-label="anchor" href="#arg-shape"></a></dt>
+<dd><p>shape of the gamma distribution</p></dd>
+
+
+<dt id="arg-scale">scale<a class="anchor" aria-label="anchor" href="#arg-scale"></a></dt>
+<dd><p>another way of specifying the rate for the gamma distribution</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
-    <p><code>dqrunif</code>, <code>dqrnorm</code>, <code>dqrlnorm</code>, and <code>dqrexp</code> return a numeric vector
+    <p><code>dqrunif</code>, <code>dqrnorm</code>, <code>dqrlnorm</code>, <code>dqrexp</code>, and <code>dqrgamma</code> return a numeric vector
  of length <code>n</code>. <code>dqrrademacher</code> returns an integer vector of length <code>n</code>.
  <code>dqrng_get_state</code> returns a character vector representation of the RNG's internal state.</p>
     </div>
@@ -219,7 +229,7 @@ one can retrieve the state of the RNG right after this initialization.</p>
     <div id="see-also">
     <h2>See also</h2>
     <div class="dont-index"><p><code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></code>, <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">RNGkind</a></code>, <code><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></code>,
-         <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></code>, <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></code>, and <code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></code></p></div>
+         <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></code>, <code><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></code>, <code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></code> , and <code><a href="https://rdrr.io/r/stats/GammaDist.html" class="external-link">rgamma</a></code></p></div>
     </div>
 
     <div id="ref-examples">
