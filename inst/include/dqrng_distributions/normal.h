@@ -15,20 +15,30 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
 
+#ifndef DQRNG_DISTRIBUTION_NORMAL_H
+#define DQRNG_DISTRIBUTION_NORMAL_H 1
 #include <cstdint>
 #include <limits>
 #include <type_traits>
 #include "ziggurat.h"
-#ifndef DQRNG_DISTRIBUTION_NORMAL_H
-#define DQRNG_DISTRIBUTION_NORMAL_H 1
 
 namespace dqrng {
+namespace detail {
+template<class URNG>
+inline double normal_01(URNG& g) {
+static_assert(std::is_same<uint64_t, typename URNG::result_type>::value,
+                "Provided RNG has wrong result_type");
+static_assert(URNG::max() == UINT64_MAX, "Provided RNG has wrong maximum.");
+static_assert(URNG::min() == 0, "Provided RNG has wrong minimum.");
+  static NormalizedGaussian zigg;
+  return zigg.sample(g);
+}
+} // namespace detail
 
 class normal_distribution {
 public:
   // types
   using result_type = double;
-  NormalizedGaussian zigg;
   class param_type {
   private:
     result_type mean_{0.}, sd_{1.};
@@ -45,11 +55,6 @@ public:
 private:
   param_type param_;
 
-  template<class URNG>
-  result_type normal01(URNG& g) {
-    return zigg.sample(g);
-  }
-
 public:
   explicit normal_distribution(result_type mean = 0.0, result_type sd = 1.0) : param_{mean, sd} {}
   explicit normal_distribution(const param_type& param) : param_{param} {}
@@ -62,7 +67,7 @@ public:
                   "Provided RNG has wrong result_type");
     static_assert(URNG::max() == UINT64_MAX, "Provided RNG has wrong maximum.");
     static_assert(URNG::min() == 0, "Provided RNG has wrong minimum.");
-    return param_.sd() * normal01(g) + param_.mean();
+    return param_.sd() * detail::normal_01(g) + param_.mean();
   }
   template<class URNG>
   result_type operator()(URNG& g, const param_type& param) {
@@ -73,8 +78,8 @@ public:
   // property functions
   param_type param() const {return param_;}
   void param(const param_type& param) {param_ = param;}
-  result_type min() const {return std::numeric_limits<double>::min();}
-  result_type max() const {return std::numeric_limits<double>::max();}
+  result_type min() const {return -std::numeric_limits<double>::infinity();}
+  result_type max() const {return std::numeric_limits<double>::infinity();}
 };
 } // namespace dqrng
 #endif // DQRNG_DISTRIBUTION_NORMAL_H

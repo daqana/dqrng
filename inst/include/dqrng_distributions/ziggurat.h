@@ -65,10 +65,11 @@
 #ifndef DQRNG_DISTRIBUTION_ZIGGURAT_H
 #define DQRNG_DISTRIBUTION_ZIGGURAT_H 1
 
-#include <bit>
 #include <cmath>
 #include <cstdint>
 #include <type_traits>
+#include "bit_cast.h"
+
 class ZigguratSampler {
 private:
     /** Mask to extract the lowest 8-bits from an integer. */
@@ -268,7 +269,7 @@ private:
     template<class URNG>
     static int64_t nextLong(URNG& rng) {
         uint64_t x = rng();
-        return std::bit_cast<int64_t>(x);
+        return bit_cast<int64_t>(x);
     }
 
     /**

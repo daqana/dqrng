@@ -27,12 +27,14 @@
 #' @param max  upper limit of the uniform distribution
 #' @param mean  mean value of the normal distribution
 #' @param sd  standard deviation of the normal distribution
-#' @param rate  rate of the exponential distribution
+#' @param rate  rate of the exponential or gamma distribution
 #' @param meanlog  mean value of the distribution on the log scale
 #' @param sdlog  standard deviation of the distribution on the log scale
+#' @param shape  shape of the gamma distribution
+#' @param scale  another way of specifying the rate for the gamma distribution
 #' @param state  character vector representation of the RNG's internal state
 #'
-#' @return \code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} return a numeric vector
+#' @return \code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, \code{dqrexp}, and \code{dqrgamma} return a numeric vector
 #'  of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
 #'  \code{dqrng_get_state} returns a character vector representation of the RNG's internal state.
 #'
@@ -66,7 +68,7 @@
 #' one can retrieve the state of the RNG right after this initialization.
 #'
 #' @seealso \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-#'          \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}
+#'          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}} , and \code{\link{rgamma}}
 #'
 #' @examples
 #' library(dqrng)
@@ -114,4 +116,16 @@ save_state <- function() {
 #' @export
 dqrng_get_saved_state <- function() {
   state$random_state
+}
+
+#' @rdname dqrng-functions
+#' @export
+dqrgamma <- function(n, shape, rate = 1.0, scale = 1 / rate) {
+  if (!missing(rate) && !missing(scale)) {
+    if (abs(rate * scale - 1) < 1e-15)
+      warning("specify 'rate' or 'scale' but not both")
+    else
+      stop("specify 'rate' or 'scale' but not both")
+  }
+  .Call(`_dqrng_dqrgamma`, n, shape, scale)
 }

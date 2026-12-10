@@ -89,6 +89,33 @@ test_that("setting seed produces identical lognormaly distributed numbers (user 
   restore_methods()
 })
 
+test_that("setting seed produces identical gamma distributed numbers", {
+  # shape > 1
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 2)
+  dqset.seed(seed)
+  g2 <- dqrgamma(10, 2)
+  expect_equal(g1, g2)
+  # shape < 1
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 0.5)
+  dqset.seed(seed)
+  g2 <- dqrgamma(10, 0.5)
+  expect_equal(g1, g2)
+  # shape == 1 is just the exponential distribution
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 1)
+  dqset.seed(seed)
+  g2 <- dqrexp(10)
+  expect_equal(g1, g2)
+})
+
+test_that("gamma produces warning or error when both shape and rate are specified", {
+  expect_warning(dqrgamma(10, 2, rate = 2, scale = 0.5), "specify 'rate' or 'scale' but not both")
+  expect_error(dqrgamma(10, 2, rate = 5, scale = 0.5), "specify 'rate' or 'scale' but not both")
+})
+
+
 test_that("numbers are generated in the correct range", {
   dqset.seed(seed)
   u <- dqrunif(1e4, min = 10, max = 12)

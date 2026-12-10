@@ -1,4 +1,4 @@
-// [[Rcpp::plugins(cpp20)]]
+// [[Rcpp::plugins(cpp17)]]
 #include <Rcpp.h>
 // [[Rcpp::depends(dqrng)]]
 #include <dqrng.h>

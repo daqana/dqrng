@@ -3,6 +3,7 @@
 export(dqRNGkind)
 export(dqclusterSetRNGStream)
 export(dqrexp)
+export(dqrgamma)
 export(dqrlnorm)
 export(dqrmvnorm)
 export(dqrmvt)

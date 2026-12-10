@@ -15,12 +15,12 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
 
+#ifndef DQRNG_DISTRIBUTION_LOGNORMAL_H
+#define DQRNG_DISTRIBUTION_LOGNORMAL_H 1
 #include <cstdint>
 #include <limits>
 #include <type_traits>
-#include "ziggurat.h"
-#ifndef DQRNG_DISTRIBUTION_LOGNORMAL_H
-#define DQRNG_DISTRIBUTION_LOGNORMAL_H 1
+#include "normal.h"
 
 namespace dqrng {
 
@@ -28,7 +28,6 @@ class lognormal_distribution {
 public:
   // types
   using result_type = double;
-  NormalizedGaussian zigg;
   class param_type {
   private:
     result_type mean_{0.}, sd_{1.};
@@ -45,11 +44,6 @@ public:
 private:
   param_type param_;
 
-  template<class URNG>
-  result_type normal01(URNG& g) {
-    return zigg.sample(g);
-  }
-
 public:
   explicit lognormal_distribution(result_type meanlog = 0.0, result_type sdlog = 1.0) : param_{meanlog, sdlog} {}
   explicit lognormal_distribution(const param_type& param) : param_{param} {}
@@ -62,7 +56,7 @@ public:
                   "Provided RNG has wrong result_type");
     static_assert(URNG::max() == UINT64_MAX, "Provided RNG has wrong maximum.");
     static_assert(URNG::min() == 0, "Provided RNG has wrong minimum.");
-    return std::exp(param_.sd() * normal01(g) + param_.mean());
+    return std::exp(param_.sd() * detail::normal_01(g) + param_.mean());
   }
   template<class URNG>
   result_type operator()(URNG& g, const param_type& param) {
@@ -74,7 +68,7 @@ public:
   param_type param() const {return param_;}
   void param(const param_type& param) {param_ = param;}
   result_type min() const {return 0.0;}
-  result_type max() const {return std::numeric_limits<double>::max();}
+  result_type max() const {return std::numeric_limits<double>::infinity();}
 };
 } // namespace dqrng
-#endif // DQRNG_LOGDISTRIBUTION_NORMAL_H
+#endif // DQRNG_DISTRIBUTION_LOGNORMAL_H

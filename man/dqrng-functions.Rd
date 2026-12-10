@@ -11,6 +11,7 @@
 \alias{dqrrademacher}
 \alias{dqset.seed}
 \alias{dqrng_get_saved_state}
+\alias{dqrgamma}
 \title{R interface}
 \usage{
 dqRNGkind(kind, normal_kind = "ignored")
@@ -32,6 +33,8 @@ dqrrademacher(n)
 dqset.seed(seed, stream = NULL)
 
 dqrng_get_saved_state()
+
+dqrgamma(n, shape, rate = 1, scale = 1/rate)
 }
 \arguments{
 \item{kind}{string specifying the RNG (see details)}
@@ -54,14 +57,18 @@ dqrng_get_saved_state()
 
 \item{sdlog}{standard deviation of the distribution on the log scale}
 
-\item{rate}{rate of the exponential distribution}
+\item{rate}{rate of the exponential or gamma distribution}
 
 \item{seed}{integer scalar to seed the random number generator, or an integer vector of length 2 representing a 64-bit seed. Maybe \code{NULL}, see details.}
 
 \item{stream}{integer used for selecting the RNG stream; either a scalar or a vector of length 2}
+
+\item{shape}{shape of the gamma distribution}
+
+\item{scale}{another way of specifying the rate for the gamma distribution}
 }
 \value{
-\code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} return a numeric vector
+\code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, \code{dqrexp}, and \code{dqrgamma} return a numeric vector
  of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
  \code{dqrng_get_state} returns a character vector representation of the RNG's internal state.
 }
@@ -146,5 +153,5 @@ dqrunif(5)
 }
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-         \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}
+         \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}} , and \code{\link{rgamma}}
 }

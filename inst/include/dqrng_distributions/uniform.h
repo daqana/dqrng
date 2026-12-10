@@ -15,11 +15,12 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
 
-#include <bit>
-#include <cstdint>
-#include <type_traits>
 #ifndef DQRNG_DISTRIBUTION_UNIFORM_H
 #define DQRNG_DISTRIBUTION_UNIFORM_H 1
+
+#include <cstdint>
+#include <type_traits>
+#include "bit_cast.h"
 
 namespace dqrng {
 namespace detail {
@@ -42,7 +43,7 @@ static_assert(URNG::min() == 0, "Provided RNG has wrong minimum.");
   uint64_t u = g();
   uint64_t z = __builtin_clzll(u) + 1;
   if (z <= 12) {                         // 99.975% of cases
-    return std::bit_cast<double>((1023 - z) << 52 | u << z >> 12);
+    return bit_cast<double>((1023 - z) << 52 | u << z >> 12);
   }
   z--;
   uint64_t exp = 0;
@@ -55,9 +56,9 @@ static_assert(URNG::min() == 0, "Provided RNG has wrong minimum.");
   u = u << z | g() >> (64 - z);
   exp += z;
   if (exp < 1022) {
-    return std::bit_cast<double>((1022 - exp) << 52 | u << 1 >> 12);
+    return bit_cast<double>((1022 - exp) << 52 | u << 1 >> 12);
   }
-  return std::bit_cast<double>(u >> (exp - 1022) >> 12); // # nocov 2^52 subnormal floats
+  return bit_cast<double>(u >> (exp - 1022) >> 12); // # nocov 2^52 subnormal floats
 }
 
 }
