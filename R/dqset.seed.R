@@ -103,7 +103,7 @@
 #' @export
 dqset.seed <- function(seed, stream = NULL) {
   if (is.null(seed) && is_registered())
-    stop("You cannot re-initialize the RNG from R's RNG when the RNG is registered.")
+    warning("Re-initializing the RNG from R's RNG when the RNG is registered is not recommended.")
   dqset_seed(seed, stream)
   if (is.null(seed)) save_state()
 }

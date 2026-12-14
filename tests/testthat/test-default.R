@@ -147,8 +147,8 @@ test_that("is_registered works", {
 
   register_methods()
   expect_true(is_registered())
-  expect_error(dqset.seed(NULL),
-               "You cannot re-initialize the RNG from R's RNG when the RNG is registered.")
+  expect_warning(dqset.seed(NULL),
+                 "Re-initializing the RNG from R's RNG when the RNG is registered is not recommended.")
   restore_methods()
   expect_false(is_registered())
   expect_no_error(dqset.seed(NULL))
