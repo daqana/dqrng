@@ -47,12 +47,8 @@ public:
     result_type d(void) const {return d_;}
     result_type c(void) const {return c_;}
     param_type() = default;
-    explicit param_type(result_type shape) {
-      if (shape < 1.0) throw std::runtime_error("shape must be >= 1");
-      shape_ = shape;
-      d_ = shape - 1.0/3.0;
-      c_ = 1.0/std::sqrt(9.0*d_);
-    }
+    explicit param_type(result_type shape) : shape_(shape), d_(shape - 1.0/3.0), c_(1.0/std::sqrt(9.0 * d_))
+                        { if (shape < 1.0) throw std::runtime_error("shape must be >= 1"); }
   };
 // constructors and reset functions
 private:
@@ -82,7 +78,7 @@ public:
         return param_.d() * v;
       if(std::log(u) < 0.5 *x * x + param_.d() * (1.0 - v + std::log(v)) )
         return param_.d() * v;
-      }
+    }
   }
   template<class URNG>
   result_type operator()(URNG& g, const param_type& param) {
