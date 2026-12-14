@@ -8,16 +8,47 @@ fi
 
 CXX=$("${R_HOME}/bin/R" CMD config CXX)
 CXXFLAGS=$("${R_HOME}/bin/R" CMD config CXXFLAGS)
+echo "Default compiler: $CXX $CXXFLAGS"
 
-cat > cpp-std-test.cpp <<EOF
+CXX20=$("${R_HOME}/bin/R" CMD config CXX20)
+CXX20STD=$("${R_HOME}/bin/R" CMD config CXX20STD)
+CXXFLAGS20=$("${R_HOME}/bin/R" CMD config CXX20FLAGS)
+echo "C++20 compiler: $CXX20 $CXX20STD $CXXFLAGS20"
+
+CXX17=$("${R_HOME}/bin/R" CMD config CXX17)
+CXX17STD=$("${R_HOME}/bin/R" CMD config CXX17STD)
+CXXFLAGS17=$("${R_HOME}/bin/R" CMD config CXX17FLAGS)
+echo "C++17 compiler: $CXX17 $CXX17STD $CXXFLAGS17"
+
+cat > cpp-17-test.cpp <<EOF
 #if defined(__cpp_inline_variables) && __cpp_inline_variables >=	201606L
 int main(void) {return 0;}
 #endif
 EOF
 
-CXX_STD=""
-$CXX $CXXFLAGS -o cpp-std-test cpp-std-test.cpp 2>/dev/null || CXX_STD="CXX_STD = CXX17"
-rm -f cpp-std-test cpp-std-test.cpp
+cat > cpp-20-test.cpp <<EOF
+#if __has_include(<bit>)
+#include <bit>
+#endif
+
+#if defined(__cpp_lib_bit_cast) && (__cpp_lib_bit_cast >=	201806L)
+int main(void) {return 0;}
+#endif
+EOF
+
+if $CXX $CXXFLAGS -o cpp-20-test cpp-20-test.cpp 2>/dev/null ; then
+  CXX_STD=""
+elif $CXX20 $CXX20STD $CXXFLAGS20 -o cpp-20-test cpp-20-test.cpp 2>/dev/null; then
+  CXX_STD="CXX_STD = CXX20"
+elif $CXX $CXXFLAGS -o cpp-17-test cpp-17-test.cpp 2>/dev/null; then
+  CXX_STD=""
+elif $CXX17 $CXX17STD $CXX17FLAGS -o cpp-17-test cpp-17-test.cpp 2>/dev/null; then
+  CXX_STD="CXX_STD = CXX17"
+else
+  echo "FAIL: No C++17 or C++20 compiler found"
+  exit 1
+fi
+rm -f cpp-17-test cpp-17-test.cpp cpp-20-test cpp-20-test.cpp
 
 
 echo "Using C++ standard: \"$CXX_STD\" (default if empty)"
