@@ -113,7 +113,7 @@
 <span><span class="fu"><a href="reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">5</span>, min <span class="op">=</span> <span class="fl">2</span>, max <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 9.266963 4.644899 9.607483 3.635770 4.742639</span></span>
 <span><span class="fu"><a href="reference/dqrng-functions.html">dqrexp</a></span><span class="op">(</span><span class="fl">5</span>, rate <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.111103883 0.084289794 0.003414377 0.042012033 0.143914583</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.09339723 0.22462179 0.02179038 0.13413214 0.25341749</span></span></code></pre></div>
 <p>They are quite a bit faster, though:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">N</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
@@ -122,8 +122,8 @@
 <span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 rnorm(N)    606.2µs  654.7µs     1456.</span></span>
-<span><span class="co">#&gt; 2 dqrnorm(N)   82.8µs   85.9µs    10984.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 rnorm(N)    597.8µs  775.5µs     1190.</span></span>
+<span><span class="co">#&gt; 2 dqrnorm(N)   41.5µs   69.7µs    13239.</span></span></code></pre></div>
 <p>This is also true for the provided sampling functions with replacement:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e7</span></span>
@@ -137,10 +137,10 @@
 <span><span class="co">#&gt; # A tibble: 4 × 4</span></span>
 <span><span class="co">#&gt;   expression                                     min   median `itr/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt;                                &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 sample.int(m, n, replace = TRUE)            6.88ms   7.07ms      140.</span></span>
-<span><span class="co">#&gt; 2 sample.int(1000 * m, n, replace = TRUE)     8.57ms   8.81ms      112.</span></span>
-<span><span class="co">#&gt; 3 dqsample.int(m, n, replace = TRUE)        289.69µs 296.86µs     2834.</span></span>
-<span><span class="co">#&gt; 4 dqsample.int(1000 * m, n, replace = TRUE) 407.45µs 489.33µs     1645.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 sample.int(m, n, replace = TRUE)            5.56ms   6.52ms      150.</span></span>
+<span><span class="co">#&gt; 2 sample.int(1000 * m, n, replace = TRUE)     7.32ms   8.29ms      116.</span></span>
+<span><span class="co">#&gt; 3 dqsample.int(m, n, replace = TRUE)        523.69µs 708.96µs     1311.</span></span>
+<span><span class="co">#&gt; 4 dqsample.int(1000 * m, n, replace = TRUE) 572.72µs 839.27µs     1125.</span></span></code></pre></div>
 <p>And without replacement:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
@@ -155,11 +155,11 @@
 <span><span class="co">#&gt; # A tibble: 5 × 4</span></span>
 <span><span class="co">#&gt;   expression                            min   median `itr/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt;                       &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 sample.int(m, n)                  40.98ms   42.8ms      23.1</span></span>
-<span><span class="co">#&gt; 2 sample.int(1000 * m, n)           12.01ms   13.3ms      66.9</span></span>
-<span><span class="co">#&gt; 3 sample.int(m, n, useHash = TRUE)   9.35ms   10.4ms      92.4</span></span>
-<span><span class="co">#&gt; 4 dqsample.int(m, n)               616.34µs  679.1µs    1265. </span></span>
-<span><span class="co">#&gt; 5 dqsample.int(1000 * m, n)          1.42ms    1.7ms     501.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 sample.int(m, n)                  52.14ms  56.87ms      14.9</span></span>
+<span><span class="co">#&gt; 2 sample.int(1000 * m, n)           18.07ms  20.18ms      47.4</span></span>
+<span><span class="co">#&gt; 3 sample.int(m, n, useHash = TRUE)  14.26ms  18.72ms      51.9</span></span>
+<span><span class="co">#&gt; 4 dqsample.int(m, n)                 1.75ms    3.1ms     245. </span></span>
+<span><span class="co">#&gt; 5 dqsample.int(1000 * m, n)          1.85ms   4.07ms     209.</span></span></code></pre></div>
 <p>Note that sampling from <code>10^10</code> elements triggers “long-vector support” in R.</p>
 <p>In addition the RNGs provide support for multiple independent streams for parallel usage:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -169,7 +169,7 @@
 <span><span class="fu"><a href="reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">42</span>, <span class="fl">2</span><span class="op">)</span></span>
 <span><span class="va">u2</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/stats/cor.html" class="external-link">cor</a></span><span class="op">(</span><span class="va">u1</span>, <span class="va">u2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.0009574617</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] -0.0002188717</span></span></code></pre></div>
 <p>It is also possible to register the supplied generators as user-supplied RNGs. This way <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> and <code><a href="reference/dqrng-functions.html">dqset.seed()</a></code> influence both <code>(dq)runif</code> and <code>(dq)rnorm</code> in the same way. This is also true for other <code>r&lt;dist&gt;</code> functions, but note that <code>rexp</code> and <code>dqrexp</code> still give different results:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/user-supplied-rng.html">register_methods</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -178,17 +178,17 @@
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.3143534 0.7835753 0.1443660 0.1109871 0.6433407</span></span>
 <span><span class="fu"><a href="reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.3618122  0.8199887 -0.4075635  0.2073972 -0.8038326</span></span>
+<span><span class="co">#&gt; [1]  0.6654198 -0.8923028  0.4976067  0.3005745 -1.3271454</span></span>
 <span><span class="fu"><a href="reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="reference/dqrng-functions.html">dqrnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.3618122  0.8199887 -0.4075635  0.2073972 -0.8038326</span></span>
+<span><span class="co">#&gt; [1]  0.6654198 -0.8923028  0.4976067  0.3005745 -1.3271454</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">rt</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.3196113 -0.4095873 -1.2928241  0.2399470 -0.1068945</span></span>
+<span><span class="co">#&gt; [1]  0.88822324  0.46105715 -0.71982183  0.01101503  2.58380468</span></span>
 <span><span class="fu"><a href="reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">rt</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.3196113 -0.4095873 -1.2928241  0.2399470 -0.1068945</span></span>
+<span><span class="co">#&gt; [1]  0.88822324  0.46105715 -0.71982183  0.01101503  2.58380468</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 0.0950560698 0.0567150561 0.1541222748 0.2512966671 0.0002175758</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu"><a href="reference/dqrng-functions.html">dqrexp</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.03254731 0.06855303 0.06977124 0.02579004 0.07629535</span></span>
+<span><span class="co">#&gt; [1] 0.05629027 0.15690836 0.05865178 0.02995967 0.06641618</span></span>
 <span><span class="fu"><a href="reference/user-supplied-rng.html">restore_methods</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -238,11 +238,10 @@
 <ul class="list-unstyled">
 <li><a href="https://github.com/daqana/dqrng/actions" class="external-link"><img src="https://github.com/daqana/dqrng/workflows/R-CMD-check/badge.svg" alt="R build status"></a></li>
 <li><a href="https://cran.r-project.org/package=dqrng" class="external-link"><img src="https://www.r-pkg.org/badges/version/dqrng" alt="CRAN status"></a></li>
-<li><a href="https://rstub.r-universe.dev/dqrng" class="external-link"><img src="https://rstub.r-universe.dev/badges/dqrng" alt="dqrng status badge"></a></li>
+<li><a href="https://daqana.r-universe.dev/dqrng" class="external-link"><img src="https://daqana.r-universe.dev/badges/dqrng" alt="dqrng status badge"></a></li>
 <li><a href="https://app.codecov.io/github/daqana/dqrng?branch=main" class="external-link"><img src="https://codecov.io/gh/daqana/dqrng/branch/main/graph/badge.svg" alt="Coverage status"></a></li>
 <li><a href="https://www.r-pkg.org/pkg/dqrng" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/dqrng?color=brightgreen" alt="Downloads"></a></li>
 <li><a href="https://bestpractices.coreinfrastructure.org/projects/2157" class="external-link"><img src="https://bestpractices.coreinfrastructure.org/projects/2157/badge" alt="CII Best Practices"></a></li>
-<li><a href="https://cran.r-project.org/package=dqrng" class="external-link"><img src="https://tinyverse.netlify.app/badge/dqrng" alt="Dependencies"></a></li>
 </ul>
 </div>
 
