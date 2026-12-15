@@ -3,23 +3,13 @@ title: "Fast sampling methods"
 author: "Ralf Stubner"
 date: "2026-12-15"
 output: rmarkdown::html_vignette
-bibliography: bibliography.bib
 vignette: >
   %\VignetteIndexEntry{Fast sampling methods}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>"
-)
-#evaluate <- TRUE
-evaluate <- FALSE
-require(bench)
-#knitr::write_bib("wrswoR", file = "packages.bib")
-```
+
 
 Random sampling from a fixed set is used in many areas of statistical computing.
 The performance of this operation can be critical, especially when the sampled set is large.
@@ -44,12 +34,12 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                                 |     min|  median|   itr/sec| mem_alloc|
-|:------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(m, n, replace = TRUE)           | 307.6µs| 353.6µs|  2490.769|    39.1KB|
-|sample.int(10000 * m, n, replace = TRUE)   | 682.1µs| 798.7µs|  1094.989|    78.2KB|
-|dqsample.int(m, n, replace = TRUE)         |  54.7µs|  68.2µs| 12087.214|    39.1KB|
-|dqsample.int(10000 * m, n, replace = TRUE) |  60.6µs|  66.7µs| 11776.800|    82.9KB|
+|expression                                    |   min| median|  itr/sec| mem_alloc|
+|:---------------------------------------------|-----:|------:|--------:|---------:|
+|sample.int(n, size, replace = TRUE)           | 307µs|  366µs| 2385.931|    39.1KB|
+|sample.int(10000 * n, size, replace = TRUE)   | 678µs|  892µs| 1002.264|    78.2KB|
+|dqsample.int(n, size, replace = TRUE)         | 340µs|  387µs| 2331.523|    39.1KB|
+|dqsample.int(10000 * n, size, replace = TRUE) | 475µs|  544µs| 1645.065|    78.2KB|
 
 
 
@@ -73,10 +63,10 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression         |    min| median|  itr/sec| mem_alloc|
-|:------------------|------:|------:|--------:|---------:|
-|sample.int(m, n)   | 66.4ms| 73.6ms| 11.95449|     6.1MB|
-|dqsample.int(m, n) | 16.6ms| 18.8ms| 48.44048|     6.1MB|
+|expression            |    min| median|  itr/sec| mem_alloc|
+|:---------------------|------:|------:|--------:|---------:|
+|sample.int(n, size)   | 59.4ms| 67.1ms| 13.95513|     6.1MB|
+|dqsample.int(n, size) | 71.8ms| 78.2ms| 12.42431|     6.1MB|
 
 
 
@@ -96,11 +86,11 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                       |      min|  median|   itr/sec| mem_alloc|
-|:--------------------------------|--------:|-------:|---------:|---------:|
-|sample.int(m, n)                 |   1.13ms|   1.5ms|  492.6761|    3.85MB|
-|sample.int(m, n, useHash = TRUE) | 477.79µs| 619.8µs| 1279.5575|  167.16KB|
-|dqsample.int(m, n)               | 162.65µs|   185µs| 4279.1224|   39.11KB|
+|expression                          |      min|   median|   itr/sec| mem_alloc|
+|:-----------------------------------|--------:|--------:|---------:|---------:|
+|sample.int(n, size)                 |   2.85ms|   4.37ms|  233.9702|    3.85MB|
+|sample.int(n, size, useHash = TRUE) | 481.35µs| 568.64µs| 1468.2452|  167.16KB|
+|dqsample.int(n, size)               | 719.57µs| 797.67µs| 1056.1024|   39.11KB|
 
 
 
@@ -120,11 +110,11 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                       |      min|  median|    itr/sec| mem_alloc|
-|:--------------------------------|--------:|-------:|----------:|---------:|
-|sample.int(m, n)                 | 485.82µs| 773.8µs|   1094.621|    3.81MB|
-|sample.int(m, n, useHash = TRUE) |  12.49µs|  14.8µs|  49762.092|    1.48KB|
-|dqsample.int(m, n)               |   4.44µs|   5.1µs| 149144.624|      448B|
+|expression                          |    min|  median|    itr/sec| mem_alloc|
+|:-----------------------------------|------:|-------:|----------:|---------:|
+|sample.int(n, size)                 |  882µs|  2.67ms|   339.7746|    3.81MB|
+|sample.int(n, size, useHash = TRUE) | 12.2µs| 14.52µs| 55304.1799|    1.48KB|
+|dqsample.int(n, size)               | 12.7µs| 14.39µs| 53808.4386|      448B|
 
 
 
@@ -141,50 +131,66 @@ bm <- bench::mark(sample.int(n, size),
 knitr::kable(bm[, 1:5])
 ```
 
+
+
+|expression            |    min| median|  itr/sec| mem_alloc|
+|:---------------------|------:|------:|--------:|---------:|
+|sample.int(n, size)   |   15ms| 21.3ms| 45.42918|    1.76MB|
+|dqsample.int(n, size) | 14.3ms| 18.2ms| 53.54402|   781.3KB|
+
+
+
 The case of of weighted sampling is more complicated.
 In addition to with or without replacement, one also has to consider the distribution of weights:
 Is it fairly even as produced by `dqrunif()`?
 Or is the weight concentrated in one or only a few possibilities?
 Here only a few examples for weighted sampling both with replacement:
 
-```{r weighted-replacement, eval=evaluate}
+
+``` r
 n <- 1e6
 size <- 1e4
 prob <- dqrunif(n)
 bm <- bench::mark(sample.int(n, size, replace = TRUE, prob = prob),
                   dqsample.int(n, size, replace = TRUE, prob = prob),
                   check = FALSE)
-```
-```{r, echo=FALSE}
-if (evaluate) {
-  saveRDS(bm, "data/weighted-replacement.RDS")
-} else {
-  bm <- readRDS("data/weighted-replacement.RDS")
-}
 knitr::kable(bm[, 1:5])
 ```
+
+
+
+|expression                                         |    min| median|  itr/sec| mem_alloc|
+|:--------------------------------------------------|------:|------:|--------:|---------:|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 30.9ms| 33.9ms| 29.48453|    11.5MB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) | 11.4ms| 12.9ms| 77.82659|    39.1KB|
+
+
 
 And without replacement:
 
-```{r weighted-no-replacement, eval=evaluate}
+
+``` r
 bm <- bench::mark(sample.int(n, size, prob = prob),
                   dqsample.int(n, size, prob = prob),
                   check = FALSE)
-```
-```{r, echo=FALSE}
-if (evaluate) {
-  saveRDS(bm, "data/weighted-no-replacement.RDS")
-} else {
-  bm <- readRDS("data/weighted-no-replacement.RDS")
-}
 knitr::kable(bm[, 1:5])
 ```
+
+
+
+|expression                         |    min| median|    itr/sec| mem_alloc|
+|:----------------------------------|------:|------:|----------:|---------:|
+|sample.int(n, size, prob = prob)   |  21.1s|  21.1s|  0.0473249|    11.5MB|
+|dqsample.int(n, size, prob = prob) | 12.5ms| 13.5ms| 73.6000438|    39.1KB|
+
+
 
 Especially for weighted sampling without replacement the performance advantage compared with R's default methods can be particularly large.
 
 There are also specialized functions for the case `n = 2` with both weighted and un-weighted sampling:
 
-```{r n-2, eval=evaluate}
+
+``` r
 n <- 2
 prob <- dqrunif(n)
 bm <- bench::mark(sample.int(n, size, replace = TRUE),
@@ -192,22 +198,17 @@ bm <- bench::mark(sample.int(n, size, replace = TRUE),
                   sample.int(n, size, replace = TRUE, prob = prob),
                   dqsample.int(n, size, replace = TRUE, prob = prob),
                   check = FALSE)
-```
-```{r, echo=FALSE}
-if (evaluate) {
-  saveRDS(bm, "data/n-2.RDS")
-} else {
-  bm <- readRDS("data/n-2.RDS")
-}
 knitr::kable(bm[, 1:5])
 ```
 
 
 
-|expression         |    min|  median|   itr/sec| mem_alloc|
-|:------------------|------:|-------:|---------:|---------:|
-|sample.int(m, n)   | 15.3ms| 16.69ms|  57.93778|    1.76MB|
-|dqsample.int(m, n) | 1.74ms|  3.43ms| 235.78768|   781.3KB|
+|expression                                         |   min| median|  itr/sec| mem_alloc|
+|:--------------------------------------------------|-----:|------:|--------:|---------:|
+|sample.int(n, size, replace = TRUE)                | 220µs|  259µs| 3438.560|    39.1KB|
+|dqsample.int(n, size, replace = TRUE)              | 214µs|  247µs| 3851.118|    39.1KB|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 137µs|  159µs| 5837.720|    39.1KB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) | 424µs|  491µs| 1924.741|    39.1KB|
 
 
 
@@ -216,7 +217,8 @@ knitr::kable(bm[, 1:5])
 
 The following methods are used for sampling without replacement. The algorithms are presented in R-like pseudo code, even though the real implementation is in C++. For sampling rates above 50%, a partial [Fisher-Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) is used:
 
-```{r, eval=FALSE}
+
+``` r
 no_replace_shuffle <- function(n, size) {
   tmp <- seq_len(n)
   for (i in seq_len(size))
@@ -227,10 +229,11 @@ no_replace_shuffle <- function(n, size) {
 
 where `random_int(n-i)` returns a random integer in `[0, n-i]`. Since the full population is kept in memory, this method is only suitable for high selection rates. One could expect that [reservoir sampling](https://en.wikipedia.org/wiki/Reservoir_sampling) should work well for lower selection rates. However, in my tests set based algorithms were faster:
 
-```{r, eval=FALSE}
+
+``` r
 no_replace_set <- function(n, size) {
   result <- vector(mode = "...", length = size) # integer or numeric
-  elems <- new(set, n, size) # set object for storing n objects out of m possible values
+  elems <- new(set, n, size) # set object for storing size objects out of n possible values
   for (i in seq_len(size))
     while (TRUE) {
       v = random_int(n)
