@@ -3,6 +3,7 @@ title: "Fast sampling methods"
 author: "Ralf Stubner"
 date: "2026-12-15"
 output: rmarkdown::html_vignette
+bibliography: bibliography.bib
 vignette: >
   %\VignetteIndexEntry{Fast sampling methods}
   %\VignetteEngine{knitr::rmarkdown}
@@ -36,10 +37,10 @@ knitr::kable(bm[, 1:5])
 
 |expression                                    |   min| median|  itr/sec| mem_alloc|
 |:---------------------------------------------|-----:|------:|--------:|---------:|
-|sample.int(n, size, replace = TRUE)           | 307µs|  366µs| 2385.931|    39.1KB|
-|sample.int(10000 * n, size, replace = TRUE)   | 678µs|  892µs| 1002.264|    78.2KB|
-|dqsample.int(n, size, replace = TRUE)         | 340µs|  387µs| 2331.523|    39.1KB|
-|dqsample.int(10000 * n, size, replace = TRUE) | 475µs|  544µs| 1645.065|    78.2KB|
+|sample.int(n, size, replace = TRUE)           | 308µs|  355µs| 2380.576|    39.1KB|
+|sample.int(10000 * n, size, replace = TRUE)   | 682µs|  788µs| 1129.425|    78.2KB|
+|dqsample.int(n, size, replace = TRUE)         | 341µs|  386µs| 2302.485|    39.1KB|
+|dqsample.int(10000 * n, size, replace = TRUE) | 478µs|  537µs| 1614.842|    78.2KB|
 
 
 
@@ -65,8 +66,8 @@ knitr::kable(bm[, 1:5])
 
 |expression            |    min| median|  itr/sec| mem_alloc|
 |:---------------------|------:|------:|--------:|---------:|
-|sample.int(n, size)   | 59.4ms| 67.1ms| 13.95513|     6.1MB|
-|dqsample.int(n, size) | 71.8ms| 78.2ms| 12.42431|     6.1MB|
+|sample.int(n, size)   | 57.6ms| 65.8ms| 14.81552|     6.1MB|
+|dqsample.int(n, size) | 71.4ms| 80.9ms| 11.41279|     6.1MB|
 
 
 
@@ -88,9 +89,9 @@ knitr::kable(bm[, 1:5])
 
 |expression                          |      min|   median|   itr/sec| mem_alloc|
 |:-----------------------------------|--------:|--------:|---------:|---------:|
-|sample.int(n, size)                 |   2.85ms|   4.37ms|  233.9702|    3.85MB|
-|sample.int(n, size, useHash = TRUE) | 481.35µs| 568.64µs| 1468.2452|  167.16KB|
-|dqsample.int(n, size)               | 719.57µs| 797.67µs| 1056.1024|   39.11KB|
+|sample.int(n, size)                 |   1.11ms|   1.38ms|  513.7432|    3.85MB|
+|sample.int(n, size, useHash = TRUE) | 478.42µs|  538.5µs| 1468.8947|  167.16KB|
+|dqsample.int(n, size)               | 719.33µs| 787.07µs| 1066.4573|   39.11KB|
 
 
 
@@ -110,11 +111,11 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                          |    min|  median|    itr/sec| mem_alloc|
-|:-----------------------------------|------:|-------:|----------:|---------:|
-|sample.int(n, size)                 |  882µs|  2.67ms|   339.7746|    3.81MB|
-|sample.int(n, size, useHash = TRUE) | 12.2µs| 14.52µs| 55304.1799|    1.48KB|
-|dqsample.int(n, size)               | 12.7µs| 14.39µs| 53808.4386|      448B|
+|expression                          |    min| median|   itr/sec| mem_alloc|
+|:-----------------------------------|------:|------:|---------:|---------:|
+|sample.int(n, size)                 |  494µs|  775µs|  1097.182|    3.81MB|
+|sample.int(n, size, useHash = TRUE) | 12.3µs| 14.9µs| 47930.551|    1.48KB|
+|dqsample.int(n, size)               | 12.7µs| 14.9µs| 52188.105|      448B|
 
 
 
@@ -135,8 +136,8 @@ knitr::kable(bm[, 1:5])
 
 |expression            |    min| median|  itr/sec| mem_alloc|
 |:---------------------|------:|------:|--------:|---------:|
-|sample.int(n, size)   |   15ms| 21.3ms| 45.42918|    1.76MB|
-|dqsample.int(n, size) | 14.3ms| 18.2ms| 53.54402|   781.3KB|
+|sample.int(n, size)   | 14.4ms| 16.6ms| 58.89922|    1.76MB|
+|dqsample.int(n, size) | 12.9ms| 15.8ms| 62.59945|   781.3KB|
 
 
 
@@ -161,8 +162,8 @@ knitr::kable(bm[, 1:5])
 
 |expression                                         |    min| median|  itr/sec| mem_alloc|
 |:--------------------------------------------------|------:|------:|--------:|---------:|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 30.9ms| 33.9ms| 29.48453|    11.5MB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) | 11.4ms| 12.9ms| 77.82659|    39.1KB|
+|sample.int(n, size, replace = TRUE, prob = prob)   |   31ms| 32.2ms| 30.51473|    11.5MB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) | 11.5ms| 13.5ms| 72.70721|    39.1KB|
 
 
 
@@ -173,6 +174,8 @@ And without replacement:
 bm <- bench::mark(sample.int(n, size, prob = prob),
                   dqsample.int(n, size, prob = prob),
                   check = FALSE)
+#> Warning: Some expressions had a GC in every iteration; so filtering is
+#> disabled.
 knitr::kable(bm[, 1:5])
 ```
 
@@ -180,8 +183,8 @@ knitr::kable(bm[, 1:5])
 
 |expression                         |    min| median|    itr/sec| mem_alloc|
 |:----------------------------------|------:|------:|----------:|---------:|
-|sample.int(n, size, prob = prob)   |  21.1s|  21.1s|  0.0473249|    11.5MB|
-|dqsample.int(n, size, prob = prob) | 12.5ms| 13.5ms| 73.6000438|    39.1KB|
+|sample.int(n, size, prob = prob)   |  19.5s|  19.5s|  0.0513625|    11.5MB|
+|dqsample.int(n, size, prob = prob) | 12.5ms| 14.2ms| 68.7301504|    39.1KB|
 
 
 
@@ -203,12 +206,12 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                                         |   min| median|  itr/sec| mem_alloc|
-|:--------------------------------------------------|-----:|------:|--------:|---------:|
-|sample.int(n, size, replace = TRUE)                | 220µs|  259µs| 3438.560|    39.1KB|
-|dqsample.int(n, size, replace = TRUE)              | 214µs|  247µs| 3851.118|    39.1KB|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 137µs|  159µs| 5837.720|    39.1KB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) | 424µs|  491µs| 1924.741|    39.1KB|
+|expression                                         |     min| median|  itr/sec| mem_alloc|
+|:--------------------------------------------------|-------:|------:|--------:|---------:|
+|sample.int(n, size, replace = TRUE)                | 219.9µs|  253µs| 3189.039|    39.1KB|
+|dqsample.int(n, size, replace = TRUE)              | 214.3µs|  244µs| 3670.205|    39.1KB|
+|sample.int(n, size, replace = TRUE, prob = prob)   |  87.3µs|  108µs| 7603.852|    39.1KB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) | 377.9µs|  446µs| 1968.638|    39.1KB|
 
 
 

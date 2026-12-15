@@ -3,6 +3,7 @@ title: "Fast sampling methods"
 author: "Ralf Stubner"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
+bibliography: bibliography.bib
 vignette: >
   %\VignetteIndexEntry{Fast sampling methods}
   %\VignetteEngine{knitr::rmarkdown}

@@ -3,6 +3,7 @@ title: "Fast Pseudo Random Number Generators for R"
 author: "Ralf Stubner"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
+bibliography: bibliography.bib
 vignette: >
   %\VignetteIndexEntry{Fast Pseudo Random Number Generators for R}
   %\VignetteEngine{knitr::rmarkdown}
