@@ -262,3 +262,4 @@ vignettes/*.R
 compile_commands.json
 revdep
 src/Makevars
+docs
