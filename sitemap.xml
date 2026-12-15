@@ -1,20 +1,20 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>/404.html</loc></url>
-<url><loc>/articles/cpp-api.html</loc></url>
-<url><loc>/articles/dqrng.html</loc></url>
-<url><loc>/articles/index.html</loc></url>
-<url><loc>/articles/parallel.html</loc></url>
-<url><loc>/articles/sample.html</loc></url>
-<url><loc>/authors.html</loc></url>
-<url><loc>/index.html</loc></url>
-<url><loc>/news/index.html</loc></url>
-<url><loc>/reference/dqrmv.html</loc></url>
-<url><loc>/reference/dqrng-functions.html</loc></url>
-<url><loc>/reference/dqrng-package.html</loc></url>
-<url><loc>/reference/dqsample.html</loc></url>
-<url><loc>/reference/generateSeedVectors.html</loc></url>
-<url><loc>/reference/index.html</loc></url>
-<url><loc>/reference/parallel.html</loc></url>
-<url><loc>/reference/user-supplied-rng.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/404.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/articles/cpp-api.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/articles/dqrng.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/articles/index.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/articles/parallel.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/articles/sample.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/authors.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/index.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/news/index.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/dqrmv.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/dqrng-functions.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/dqrng-package.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/dqsample.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/generateSeedVectors.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/index.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/parallel.html</loc></url>
+<url><loc>https://daqana.github.io/dqrng/reference/user-supplied-rng.html</loc></url>
 </urlset>
 

@@ -3,97 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Fast sampling methods • dqrng</title>
-<!-- jquery --><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><!-- Bootstrap --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/css/bootstrap.min.css" integrity="sha256-bZLfwXAP04zRMK2BjiO8iu9pf4FbLqX6zitd+tIvLhE=" crossorigin="anonymous">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.4.1/js/bootstrap.min.js" integrity="sha256-nuL8/2cJ5NDSSwnKD8VqreErSWHtnEP9E7AySL+1ev4=" crossorigin="anonymous"></script><!-- bootstrap-toc --><link rel="stylesheet" href="../bootstrap-toc.css">
-<script src="../bootstrap-toc.js"></script><!-- Font Awesome icons --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/all.min.css" integrity="sha256-mmgLkCYLUQbXn0B1SRqzHar6dCnv9oZFPEC1g1cwlkk=" crossorigin="anonymous">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.12.1/css/v4-shims.min.css" integrity="sha256-wZjR52fzng1pJHwx4aV2AO3yyTOXrcDW7jBpJtTwVxw=" crossorigin="anonymous">
-<!-- clipboard.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><!-- headroom.js --><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/headroom.min.js" integrity="sha256-AsUX4SJE1+yuDu5+mAVzJbuYNPHj/WroHuZ8Ir/CkE0=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/headroom/0.11.0/jQuery.headroom.min.js" integrity="sha256-ZX/yNShbjqsohH1k95liqY9Gd8uOiE1S4vZc+9KQ1K4=" crossorigin="anonymous"></script><!-- pkgdown --><link href="../pkgdown.css" rel="stylesheet">
-<script src="../pkgdown.js"></script><meta property="og:title" content="Fast sampling methods">
-<!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js" integrity="sha256-nvJJv9wWKEm88qvoQl9ekL2J+k/RWIsaSScxxlsrv8k=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/config/TeX-AMS-MML_HTMLorMML.js" integrity="sha256-84DKXVJXs0/F8OTMzX4UR909+jtl4G7SPypPavF+GfA=" crossorigin="anonymous"></script><!--[if lt IE 9]>
-<script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-<![endif]-->
+<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fast sampling methods">
 </head>
-<body data-spy="scroll" data-target="#toc">
+<body>
+    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
-    <div class="container template-article">
-      <header><div class="navbar navbar-default navbar-fixed-top" role="navigation">
-  <div class="container">
-    <div class="navbar-header">
-      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false">
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </button>
-      <span class="navbar-brand">
-        <a class="navbar-link" href="../index.html">dqrng</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.1.9</span>
-      </span>
-    </div>
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <div id="navbar" class="navbar-collapse collapse">
-      <ul class="nav navbar-nav">
-<li>
-  <a href="../articles/dqrng.html">Get started</a>
-</li>
-<li>
-  <a href="../reference/index.html">Reference</a>
-</li>
-<li class="dropdown">
-  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-    Articles
+    <a class="navbar-brand me-2" href="../index.html">dqrng</a>
 
-    <span class="caret"></span>
-  </a>
-  <ul class="dropdown-menu" role="menu">
-<li>
-      <a href="../articles/cpp-api.html">C++ API</a>
-    </li>
-    <li>
-      <a href="../articles/parallel.html">Parallel RNG usage</a>
-    </li>
-    <li>
-      <a href="../articles/sample.html">Fast sampling methods</a>
-    </li>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.9</small>
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navbar" class="collapse navbar-collapse ms-3">
+      <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/dqrng.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="../articles/cpp-api.html">C++ API</a></li>
+    <li><a class="dropdown-item" href="../articles/parallel.html">Parallel RNG usage</a></li>
+    <li><a class="dropdown-item" href="../articles/sample.html">Fast sampling methods</a></li>
   </ul>
 </li>
-<li>
-  <a href="../news/index.html">Changelog</a>
-</li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
-<ul class="nav navbar-nav navbar-right">
-<li>
-  <a href="https://github.com/daqana/dqrng/" class="external-link">
-    <span class="fab fa-github fa-lg"></span>
-
-  </a>
-</li>
+<ul class="navbar-nav">
+<li class="nav-item"><form class="form-inline" role="search">
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
+</form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/daqana/dqrng/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
-<!--/.nav-collapse -->
+
+
   </div>
-<!--/.container -->
-</div>
-<!--/.navbar -->
+</nav><div class="container template-article">
 
 
 
-      </header><div class="row">
-  <div class="col-md-9 contents">
-    <div class="page-header toc-ignore">
-      <h1 data-toc-skip>Fast sampling methods</h1>
+
+<div class="row">
+  <main id="main" class="col-md-9"><div class="page-header">
+
+      <h1>Fast sampling methods</h1>
                         <h4 data-toc-skip class="author">Ralf
 Stubner</h4>
             
-            <h4 data-toc-skip class="date">2026-12-14</h4>
+            <h4 data-toc-skip class="date">2026-12-15</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/daqana/dqrng/blob/main/vignettes/sample.Rmd" class="external-link"><code>vignettes/sample.Rmd</code></a></small>
-      <div class="hidden name"><code>sample.Rmd</code></div>
-
+      <div class="d-none name"><code>sample.Rmd</code></div>
     </div>
 
     
@@ -109,14 +81,15 @@ algorithms.</p>
 <p>By combining fast RNGs with a fast methods for creating <a href="https://www.pcg-random.org/posts/bounded-rands.html" class="external-link">integers in a
 range</a> one gets good performance for sampling with replacement:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/" class="external-link">dqrng</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
 <span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">*</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">*</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="54%">
@@ -135,30 +108,30 @@ range</a> one gets good performance for sampling with replacement:</p>
 <tbody>
 <tr class="odd">
 <td align="left">sample.int(m, n, replace = TRUE)</td>
-<td align="right">433.3µs</td>
-<td align="right">475µs</td>
-<td align="right">1999.342</td>
-<td align="right">49.1KB</td>
+<td align="right">307.6µs</td>
+<td align="right">353.6µs</td>
+<td align="right">2490.769</td>
+<td align="right">39.1KB</td>
 </tr>
 <tr class="even">
 <td align="left">sample.int(10000 * m, n, replace = TRUE)</td>
-<td align="right">846µs</td>
-<td align="right">900.4µs</td>
-<td align="right">1072.688</td>
-<td align="right">80.7KB</td>
+<td align="right">682.1µs</td>
+<td align="right">798.7µs</td>
+<td align="right">1094.989</td>
+<td align="right">78.2KB</td>
 </tr>
 <tr class="odd">
 <td align="left">dqsample.int(m, n, replace = TRUE)</td>
-<td align="right">47.6µs</td>
-<td align="right">50µs</td>
-<td align="right">17170.274</td>
-<td align="right">58.2KB</td>
+<td align="right">54.7µs</td>
+<td align="right">68.2µs</td>
+<td align="right">12087.214</td>
+<td align="right">39.1KB</td>
 </tr>
 <tr class="even">
 <td align="left">dqsample.int(10000 * m, n, replace = TRUE)</td>
-<td align="right">53.3µs</td>
-<td align="right">57.5µs</td>
-<td align="right">14311.590</td>
+<td align="right">60.6µs</td>
+<td align="right">66.7µs</td>
+<td align="right">11776.800</td>
 <td align="right">82.9KB</td>
 </tr>
 </tbody>
@@ -171,12 +144,13 @@ more than 50% of the population are sampled, dqrng shuffles an
 appropriate part of the full list and returns that. The algorithm used
 in R is similar but dqrng has the edge with respect to performance:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/" class="external-link">dqrng</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">6e5</span></span>
 <span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  check <span class="op">=</span> <span class="cn">FALSE</span>, min_iterations <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span></code></pre></div>
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span>, min_iterations <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="left">expression</th>
@@ -188,16 +162,16 @@ in R is similar but dqrng has the edge with respect to performance:</p>
 <tbody>
 <tr class="odd">
 <td align="left">sample.int(m, n)</td>
-<td align="right">55.96ms</td>
-<td align="right">63.7ms</td>
-<td align="right">15.45168</td>
-<td align="right">6.11MB</td>
+<td align="right">66.4ms</td>
+<td align="right">73.6ms</td>
+<td align="right">11.95449</td>
+<td align="right">6.1MB</td>
 </tr>
 <tr class="even">
 <td align="left">dqsample.int(m, n)</td>
-<td align="right">8.16ms</td>
-<td align="right">10.3ms</td>
-<td align="right">90.04322</td>
+<td align="right">16.6ms</td>
+<td align="right">18.8ms</td>
+<td align="right">48.44048</td>
 <td align="right">6.1MB</td>
 </tr>
 </tbody>
@@ -209,18 +183,19 @@ though it is faster than the default method. The algorithm in dqrng,
 which is based on a <a href="https://lemire.me/blog/2012/11/13/fast-sets-of-integers/" class="external-link">bitset</a>,
 is even faster, though:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/" class="external-link">dqrng</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
 <span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, useHash <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="47%">
-<col width="11%">
 <col width="12%">
+<col width="11%">
 <col width="14%">
 <col width="14%">
 </colgroup>
@@ -234,23 +209,23 @@ is even faster, though:</p>
 <tbody>
 <tr class="odd">
 <td align="left">sample.int(m, n)</td>
-<td align="right">1.19ms</td>
-<td align="right">1.94ms</td>
-<td align="right">433.0223</td>
+<td align="right">1.13ms</td>
+<td align="right">1.5ms</td>
+<td align="right">492.6761</td>
 <td align="right">3.85MB</td>
 </tr>
 <tr class="even">
 <td align="left">sample.int(m, n, useHash = TRUE)</td>
-<td align="right">590.9µs</td>
-<td align="right">657.81µs</td>
-<td align="right">1427.8970</td>
-<td align="right">169.65KB</td>
+<td align="right">477.79µs</td>
+<td align="right">619.8µs</td>
+<td align="right">1279.5575</td>
+<td align="right">167.16KB</td>
 </tr>
 <tr class="odd">
 <td align="left">dqsample.int(m, n)</td>
-<td align="right">99.66µs</td>
-<td align="right">102.62µs</td>
-<td align="right">8678.4395</td>
+<td align="right">162.65µs</td>
+<td align="right">185µs</td>
+<td align="right">4279.1224</td>
 <td align="right">39.11KB</td>
 </tr>
 </tbody>
@@ -259,20 +234,21 @@ is even faster, though:</p>
 hashset based rejection sampling. Both hashset based methods have
 similar performance and are much faster than R’s default method.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/" class="external-link">dqrng</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e2</span></span>
 <span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, useHash <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<table style="width:100%;" class="table">
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
 <colgroup>
-<col width="45%">
+<col width="46%">
 <col width="12%">
-<col width="12%">
-<col width="16%">
-<col width="13%">
+<col width="11%">
+<col width="15%">
+<col width="14%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">expression</th>
@@ -284,23 +260,23 @@ similar performance and are much faster than R’s default method.</p>
 <tbody>
 <tr class="odd">
 <td align="left">sample.int(m, n)</td>
-<td align="right">478.87µs</td>
-<td align="right">692.85µs</td>
-<td align="right">799.9916</td>
-<td align="right">3.82MB</td>
+<td align="right">485.82µs</td>
+<td align="right">773.8µs</td>
+<td align="right">1094.621</td>
+<td align="right">3.81MB</td>
 </tr>
 <tr class="even">
 <td align="left">sample.int(m, n, useHash = TRUE)</td>
-<td align="right">14.64µs</td>
-<td align="right">16.57µs</td>
-<td align="right">56302.7572</td>
-<td align="right">3.98KB</td>
+<td align="right">12.49µs</td>
+<td align="right">14.8µs</td>
+<td align="right">49762.092</td>
+<td align="right">1.48KB</td>
 </tr>
 <tr class="odd">
 <td align="left">dqsample.int(m, n)</td>
-<td align="right">4.76µs</td>
-<td align="right">5.42µs</td>
-<td align="right">158618.5998</td>
+<td align="right">4.44µs</td>
+<td align="right">5.1µs</td>
+<td align="right">149144.624</td>
 <td align="right">448B</td>
 </tr>
 </tbody>
@@ -308,12 +284,13 @@ similar performance and are much faster than R’s default method.</p>
 <p>For larger sampling ranges R uses the hashset by default, though
 <code>dqsample.int</code> is still faster:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/" class="external-link">dqrng</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
 <span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e10</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e5</span></span>
 <span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr class="header">
 <th align="left">expression</th>
@@ -325,16 +302,16 @@ similar performance and are much faster than R’s default method.</p>
 <tbody>
 <tr class="odd">
 <td align="left">sample.int(m, n)</td>
-<td align="right">12.45ms</td>
-<td align="right">16.43ms</td>
-<td align="right">58.97732</td>
+<td align="right">15.3ms</td>
+<td align="right">16.69ms</td>
+<td align="right">57.93778</td>
 <td align="right">1.76MB</td>
 </tr>
 <tr class="even">
 <td align="left">dqsample.int(m, n)</td>
-<td align="right">1.98ms</td>
-<td align="right">3.04ms</td>
-<td align="right">302.74952</td>
+<td align="right">1.74ms</td>
+<td align="right">3.43ms</td>
+<td align="right">235.78768</td>
 <td align="right">781.3KB</td>
 </tr>
 </tbody>
@@ -381,7 +358,9 @@ for implementing such a set. For intermediate sampling rates (currently
 between 0.1% and 50%) dqrng uses a bitset, i.e. a vector of
 <code>m</code> bits each representing one of the possible values. For
 lower sampling rates the memory usage of this algorithm is to expensive,
-which is why a hashset<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a> is used, since there the used memory scales
+which is why a hashset<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;For the specialists: Open addressing with a power-of-two
+size between 1.5 and 3 times &lt;code&gt;n&lt;/code&gt;, identity hash function for
+the stored integers and quadratic probing.&lt;/p&gt;"><sup>1</sup></a> is used, since there the used memory scales
 with <code>n</code> and not with <code>m</code>. One could expect that
 <a href="https://stackoverflow.com/a/2394292/8416610" class="external-link">Robert Floyd’s
 sampling algorithm</a> would be superior, but this was not the case in
@@ -389,37 +368,23 @@ my tests, probably because it requires a final shuffling of the result
 to get a random <em>permutation</em> instead of a random
 <em>combination</em>.</p>
 </div>
-<div class="footnotes footnotes-end-of-document">
-<hr>
-<ol>
-<li id="fn1"><p>For the specialists: Open addressing with a power-of-two
-size between 1.5 and 3 times <code>n</code>, identity hash function for
-the stored integers and quadratic probing.<a href="#fnref1" class="footnote-back">↩︎</a></p></li>
-</ol>
-</div>
-  </div>
 
-  <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
-
-      </div>
-
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
 </div>
 
 
 
-      <footer><div class="copyright">
-  <p></p>
-<p>Developed by Ralf Stubner.</p>
+    <footer><div class="pkgdown-footer-left">
+  <p>Developed by Ralf Stubner.</p>
 </div>
 
-<div class="pkgdown">
-  <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
+<div class="pkgdown-footer-right">
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
 </div>
 
-      </footer>
+    </footer>
 </div>
-
 
 
 
