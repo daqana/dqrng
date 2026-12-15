@@ -9,8 +9,9 @@ state$RNGkind <- rep.int("default", 3)
 #'
 #' @param kind  Which methods should be registered? Either \code{"both"} or \code{"rng"}.
 #'
-#' @return Invisibly returns a three-element character vector of the RNG, normal
-#'  and sample kinds \emph{before} the call.
+#' @return Both \code{register_methods} and \code{restore_methods} invisibly return a
+#'  three-element character vector of the RNG, normal and sample kinds \emph{before}
+#'  the call. \code{is_registered} returns \code{TRUE} if the RNG has been registered.
 #'
 #' @details Caveats:
 #'   \itemize{
@@ -61,19 +62,27 @@ state$RNGkind <- rep.int("default", 3)
 #' # but (dq)rexp give different results
 #' set.seed(4711); rexp(5, 10)
 #' set.seed(4711); dqrexp(5, 10)
+#' is_registered()
 #' restore_methods()
+#' is_registered()
 
 #' @rdname user-supplied-rng
 #' @export
 register_methods <- function(kind = c("both", "rng")) {
   kind <- match.arg(kind)
   switch(kind,
-         both = state$RNGkind <-  RNGkind("user", "user"),
-         rng =     state$RNGkind <-  RNGkind("user"))
+         both = state$RNGkind <- RNGkind("user-supplied", "user-supplied"),
+         rng  = state$RNGkind <- RNGkind("user-supplied"))
 }
 
 #' @rdname user-supplied-rng
 #' @export
 restore_methods <- function() {
   RNGkind(state$RNGkind[1], state$RNGkind[2], state$RNGkind[3])
+}
+
+#' @rdname user-supplied-rng
+#' @export
+is_registered <-function() {
+  RNGkind()[1] == "user-supplied"
 }

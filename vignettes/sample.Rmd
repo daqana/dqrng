@@ -15,6 +15,7 @@ knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
+#evaluate <- TRUE
 evaluate <- FALSE
 require(bench)
 #knitr::write_bib("wrswoR", file = "packages.bib")

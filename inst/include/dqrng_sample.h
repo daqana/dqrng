@@ -19,9 +19,10 @@
 #ifndef DQRNG_SAMPLE_H
 #define DQRNG_SAMPLE_H 1
 
-#include <mystdint.h>
+#include <numeric>
 #include <queue>
 #include <Rcpp.h>
+#include <dqrng_generator.h>
 #include <dqrng_distribution.h>
 #include <minimal_int_set.h>
 

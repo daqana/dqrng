@@ -23,14 +23,16 @@ dqrng_set_state <- function(state) {
     invisible(.Call(`_dqrng_dqrng_set_state`, state))
 }
 
+#' @rdname parallel
+#' @export
+dqrng_advance_stream <- function(stream, use_substream = FALSE) {
+    invisible(.Call(`_dqrng_dqrng_advance_stream`, stream, use_substream))
+}
+
 #' @rdname dqrng-functions
 #' @export
 dqrunif <- function(n, min = 0.0, max = 1.0) {
     .Call(`_dqrng_dqrunif`, n, min, max)
-}
-
-runif <- function(min = 0.0, max = 1.0) {
-    .Call(`_dqrng_runif`, min, max)
 }
 
 #' @rdname dqrng-functions
@@ -39,8 +41,10 @@ dqrnorm <- function(n, mean = 0.0, sd = 1.0) {
     .Call(`_dqrng_dqrnorm`, n, mean, sd)
 }
 
-rnorm <- function(mean = 0.0, sd = 1.0) {
-    .Call(`_dqrng_rnorm`, mean, sd)
+#' @rdname dqrng-functions
+#' @export
+dqrlnorm <- function(n, meanlog = 0.0, sdlog = 1.0) {
+    .Call(`_dqrng_dqrlnorm`, n, meanlog, sdlog)
 }
 
 #' @rdname dqrng-functions
@@ -49,8 +53,8 @@ dqrexp <- function(n, rate = 1.0) {
     .Call(`_dqrng_dqrexp`, n, rate)
 }
 
-rexp <- function(rate = 1.0) {
-    .Call(`_dqrng_rexp`, rate)
+dqrgamma <- function(n, shape, scale = 1.0) {
+    .Call(`_dqrng_dqrgamma`, n, shape, scale)
 }
 
 #' @keywords internal

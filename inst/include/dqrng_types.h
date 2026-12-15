@@ -1,5 +1,5 @@
 // Copyright 2018-2019 Ralf Stubner (daqana GmbH)
-// Copyright 2023-2024 Ralf Stubner
+// Copyright 2023-2026 Ralf Stubner
 // Copyright 2023 Henrik Sloot
 //
 // This file is part of dqrng.
@@ -20,26 +20,13 @@
 #ifndef DQRNG_TYPES_H
 #define DQRNG_TYPES_H 1
 
-#include <mystdint.h>
+#include <cstdint>
 #include <stdexcept>
 #include <memory>
 #include <Rcpp/XPtr.h>
 #include <pcg_extras.hpp>
 
-#if defined(__GNUC__) || defined(__clang__)
-#  define DEPRECATED(func) func __attribute__ ((deprecated))
-#elif defined(_MSC_VER)
-#  define DEPRECATED(func) __declspec(deprecated) func
-#else
-#  define DEPRECATED(func) func
-#endif
-
 namespace dqrng {
-
-DEPRECATED(double runif(double min, double max));
-DEPRECATED(double rnorm(double mean, double sd));
-DEPRECATED(double rexp(double rate));
-DEPRECATED(double uniform01(uint64_t x));
 
 class random_64bit_generator {
 private:
@@ -73,7 +60,8 @@ public:
   virtual result_type operator() () = 0;
   virtual void seed(result_type seed) = 0;
   virtual void seed(result_type seed, result_type stream) = 0;
-  virtual std::unique_ptr<random_64bit_generator> clone(result_type stream) = 0;
+  virtual void advance_stream(result_type stream, bool use_substream = false) = 0;
+  virtual std::unique_ptr<random_64bit_generator> clone(result_type stream, bool use_substream = false) = 0;
   static constexpr result_type min() {return 0;};
   static constexpr result_type max() {return UINT64_MAX;};
 
@@ -116,7 +104,7 @@ public:
    * DEALINGS IN THE SOFTWARE.
    */
 
-  uint32_t operator() (uint32_t range) {
+  virtual uint32_t operator() (uint32_t range) {
     uint32_t x = this->bit32();
     uint64_t m = uint64_t(x) * uint64_t(range);
     uint32_t l = uint32_t(m);
@@ -137,7 +125,7 @@ public:
   }
 
 #ifdef LONG_VECTOR_SUPPORT
-  uint64_t operator() (uint64_t range) {
+  virtual uint64_t operator() (uint64_t range) {
     using pcg_extras::pcg128_t;
     uint64_t x = this->bit64();
     pcg128_t m = pcg128_t(x) * pcg128_t(range);
@@ -280,6 +268,16 @@ public:
     return (*gen)();
   };
 
+  virtual uint32_t operator() (uint32_t range) override {
+    return (*gen)(range);
+  }
+
+#ifdef LONG_VECTOR_SUPPORT
+  virtual uint64_t operator() (uint64_t range) override {
+    return (*gen)(range);
+  }
+#endif
+
   virtual void seed(result_type seed) override {
     throw std::runtime_error("Seed handling not supported for this class!");
   };
@@ -288,8 +286,12 @@ public:
     throw std::runtime_error("Seed handling not supported for this class!");
   };
 
-  virtual std::unique_ptr<random_64bit_generator> clone(result_type stream) override {
-    return gen->clone(stream);
+  virtual void advance_stream(result_type stream, bool use_substream) override {
+    gen->advance_stream(stream, use_substream);
+  };
+
+  virtual std::unique_ptr<random_64bit_generator> clone(result_type stream, bool use_substream = false) override {
+    return gen->clone(stream, use_substream);
   };
 };
 

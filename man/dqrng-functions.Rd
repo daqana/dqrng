@@ -6,9 +6,12 @@
 \alias{dqrng_set_state}
 \alias{dqrunif}
 \alias{dqrnorm}
+\alias{dqrlnorm}
 \alias{dqrexp}
 \alias{dqrrademacher}
 \alias{dqset.seed}
+\alias{dqrng_get_saved_state}
+\alias{dqrgamma}
 \title{R interface}
 \usage{
 dqRNGkind(kind, normal_kind = "ignored")
@@ -21,11 +24,17 @@ dqrunif(n, min = 0, max = 1)
 
 dqrnorm(n, mean = 0, sd = 1)
 
+dqrlnorm(n, meanlog = 0, sdlog = 1)
+
 dqrexp(n, rate = 1)
 
 dqrrademacher(n)
 
 dqset.seed(seed, stream = NULL)
+
+dqrng_get_saved_state()
+
+dqrgamma(n, shape, rate = 1, scale = 1/rate)
 }
 \arguments{
 \item{kind}{string specifying the RNG (see details)}
@@ -44,14 +53,22 @@ dqset.seed(seed, stream = NULL)
 
 \item{sd}{standard deviation of the normal distribution}
 
-\item{rate}{rate of the exponential distribution}
+\item{meanlog}{mean value of the distribution on the log scale}
+
+\item{sdlog}{standard deviation of the distribution on the log scale}
+
+\item{rate}{rate of the exponential or gamma distribution}
 
 \item{seed}{integer scalar to seed the random number generator, or an integer vector of length 2 representing a 64-bit seed. Maybe \code{NULL}, see details.}
 
 \item{stream}{integer used for selecting the RNG stream; either a scalar or a vector of length 2}
+
+\item{shape}{shape of the gamma distribution}
+
+\item{scale}{another way of specifying the rate for the gamma distribution}
 }
 \value{
-\code{dqrunif}, \code{dqrnorm}, and \code{dqrexp} return a numeric vector
+\code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, \code{dqrexp}, and \code{dqrgamma} return a numeric vector
  of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
  \code{dqrng_get_state} returns a character vector representation of the RNG's internal state.
 }
@@ -61,7 +78,10 @@ The \code{dqrng} package provides several fast random number
   according to a uniform, normal and exponential distribution. These
   functions are modeled after the \code{base} functions
   \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-  \code{\link{rnorm}}, and \code{\link{rexp}}.
+  \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}. However, note that the functions
+  provided here do not accept vector arguments for the number of observations
+  as well as the parameters describing the distribution functions. Please see
+  \code{\link{register_methods}} if you need this functionality.
 
   \code{dqrrademacher} uses a fast algorithm to generate random
   Rademacher variables (-1 and 1 with equal probability). To do so, it
@@ -77,9 +97,12 @@ Supported RNG kinds:
   \item{pcg64}{The default 64 bit variant from the PCG family developed by
    Melissa O'Neill. See \url{https://www.pcg-random.org/} for more details.}
   \item{Xoroshiro128++ and Xoshiro256++}{RNGs developed by David Blackman and
-   Sebastiano Vigna. See \url{https://xoshiro.di.unimi.it/} for more details.
+   Sebastiano Vigna. See \url{https://prng.di.unimi.it/} for more details.
    The older generators Xoroshiro128+ and Xoshiro256+ should be used only for
    backwards compatibility.}
+  \item{MWC192X}{A scrambled multiply-with-carry generator developed by
+   Sebastiano Vigna. Jumping ahead takes time logarithmic in the distance.
+   See \url{https://prng.di.unimi.it/} for more details.}
   \item{Threefry}{The 64 bit version of the 20 rounds Threefry engine as
    provided by \code{\link[sitmo]{sitmo-package}}}
 }
@@ -87,15 +110,16 @@ Supported RNG kinds:
 Xoroshiro128++ is the default since it is fast, small and has good statistical
 properties.
 
-The functions \code{dqrnorm} and \code{dqrexp} use the Ziggurat algorithm as
-provided by \code{boost.random}.
+The functions \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} use the Ziggurat algorithm.
 
 See \code{\link{generateSeedVectors}} for rapid generation of integer-vector
 seeds that provide 64 bits of entropy. These allow full exploration of
 the state space of the 64-bit RNGs provided in this package.
 
 If the provided \code{seed} is \code{NULL}, a seed is generated from R's RNG
-without state alteration.
+without state alteration. This happens automatically when the package is loaded,
+so that the RNG is always properly seeded. Using the function \code{dqrng_get_saved_state()}
+one can retrieve the state of the RNG right after this initialization.
 }
 \examples{
 library(dqrng)
@@ -129,5 +153,5 @@ dqrunif(5)
 }
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-         \code{\link{rnorm}}, and \code{\link{rexp}}
+         \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}} , and \code{\link{rgamma}}
 }

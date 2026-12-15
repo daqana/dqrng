@@ -26,6 +26,15 @@ test_that("saving state produces identical uniformly distributed numbers", {
   expect_identical(u1, u2)
 })
 
+test_that("random state is saved and can be restored", {
+  dqset.seed(NULL)
+  u1 <- dqrunif(10)
+  state <- dqrng_get_saved_state()
+  dqrng_set_state(state)
+  u2 <- dqrunif(10)
+  expect_identical(u1, u2)
+})
+
 test_that("setting seed produces identical uniformly distributed numbers (user defined RNG)", {
   register_methods()
   dqset.seed(seed)
@@ -62,6 +71,51 @@ test_that("setting seed produces identical exponenetially distributed numbers", 
   expect_equal(n1, n2)
 })
 
+test_that("setting seed produces identical lognormaly distributed numbers", {
+  dqset.seed(seed)
+  ln1 <- dqrlnorm(10)
+  dqset.seed(seed)
+  ln2 <- dqrlnorm(10)
+  expect_equal(ln1, ln2)
+})
+
+test_that("setting seed produces identical lognormaly distributed numbers (user defined RNG)", {
+  register_methods()
+  dqset.seed(seed)
+  n1 <- dqrlnorm(10)
+  set.seed(seed)
+  n2 <- stats::rlnorm(10)
+  expect_equal(n1, n2)
+  restore_methods()
+})
+
+test_that("setting seed produces identical gamma distributed numbers", {
+  # shape > 1
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 2)
+  dqset.seed(seed)
+  g2 <- dqrgamma(10, 2)
+  expect_equal(g1, g2)
+  # shape < 1
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 0.5)
+  dqset.seed(seed)
+  g2 <- dqrgamma(10, 0.5)
+  expect_equal(g1, g2)
+  # shape == 1 is just the exponential distribution
+  dqset.seed(seed)
+  g1 <- dqrgamma(10, 1)
+  dqset.seed(seed)
+  g2 <- dqrexp(10)
+  expect_equal(g1, g2)
+})
+
+test_that("gamma produces warning or error when both shape and rate are specified", {
+  expect_warning(dqrgamma(10, 2, rate = 2, scale = 0.5), "specify 'rate' or 'scale' but not both")
+  expect_error(dqrgamma(10, 2, rate = 5, scale = 0.5), "specify 'rate' or 'scale' but not both")
+})
+
+
 test_that("numbers are generated in the correct range", {
   dqset.seed(seed)
   u <- dqrunif(1e4, min = 10, max = 12)
@@ -85,4 +139,17 @@ test_that("min must not be larger than max", {
   dqset.seed(seed)
   expect_error(dqrunif(5, min = 10, max = 9),
                "'min' must not be larger than 'max'!")
+})
+
+test_that("is_registered works", {
+  expect_false(is_registered())
+  expect_no_error(dqset.seed(NULL))
+
+  register_methods()
+  expect_true(is_registered())
+  expect_warning(dqset.seed(NULL),
+                 "Re-initializing the RNG from R's RNG when the RNG is registered is not recommended.")
+  restore_methods()
+  expect_false(is_registered())
+  expect_no_error(dqset.seed(NULL))
 })

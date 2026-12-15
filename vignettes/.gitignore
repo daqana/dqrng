@@ -2,3 +2,6 @@
 *.R
 packages.bib
 *_files
+
+/.quarto/
+**/*.quarto_ipynb

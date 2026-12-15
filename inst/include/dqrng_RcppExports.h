@@ -102,6 +102,25 @@ namespace dqrng {
             throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
     }
 
+    inline void dqrng_advance_stream(Rcpp::IntegerVector stream, bool use_substream = false) {
+        typedef SEXP(*Ptr_dqrng_advance_stream)(SEXP,SEXP);
+        static Ptr_dqrng_advance_stream p_dqrng_advance_stream = NULL;
+        if (p_dqrng_advance_stream == NULL) {
+            validateSignature("void(*dqrng_advance_stream)(Rcpp::IntegerVector,bool)");
+            p_dqrng_advance_stream = (Ptr_dqrng_advance_stream)R_GetCCallable("dqrng", "_dqrng_dqrng_advance_stream");
+        }
+        RObject rcpp_result_gen;
+        {
+            rcpp_result_gen = p_dqrng_advance_stream(Shield<SEXP>(Rcpp::wrap(stream)), Shield<SEXP>(Rcpp::wrap(use_substream)));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (Rcpp::internal::isLongjumpSentinel(rcpp_result_gen))
+            throw Rcpp::LongjumpException(rcpp_result_gen);
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
+    }
+
     inline Rcpp::NumericVector dqrunif(size_t n, double min = 0.0, double max = 1.0) {
         typedef SEXP(*Ptr_dqrunif)(SEXP,SEXP,SEXP);
         static Ptr_dqrunif p_dqrunif = NULL;
@@ -120,26 +139,6 @@ namespace dqrng {
         if (rcpp_result_gen.inherits("try-error"))
             throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
         return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
-    }
-
-    inline double runif(double min = 0.0, double max = 1.0) {
-        typedef SEXP(*Ptr_runif)(SEXP,SEXP);
-        static Ptr_runif p_runif = NULL;
-        if (p_runif == NULL) {
-            validateSignature("double(*runif)(double,double)");
-            p_runif = (Ptr_runif)R_GetCCallable("dqrng", "_dqrng_runif");
-        }
-        RObject rcpp_result_gen;
-        {
-            rcpp_result_gen = p_runif(Shield<SEXP>(Rcpp::wrap(min)), Shield<SEXP>(Rcpp::wrap(max)));
-        }
-        if (rcpp_result_gen.inherits("interrupted-error"))
-            throw Rcpp::internal::InterruptedException();
-        if (Rcpp::internal::isLongjumpSentinel(rcpp_result_gen))
-            throw Rcpp::LongjumpException(rcpp_result_gen);
-        if (rcpp_result_gen.inherits("try-error"))
-            throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
-        return Rcpp::as<double >(rcpp_result_gen);
     }
 
     inline Rcpp::NumericVector dqrnorm(size_t n, double mean = 0.0, double sd = 1.0) {
@@ -162,16 +161,16 @@ namespace dqrng {
         return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
     }
 
-    inline double rnorm(double mean = 0.0, double sd = 1.0) {
-        typedef SEXP(*Ptr_rnorm)(SEXP,SEXP);
-        static Ptr_rnorm p_rnorm = NULL;
-        if (p_rnorm == NULL) {
-            validateSignature("double(*rnorm)(double,double)");
-            p_rnorm = (Ptr_rnorm)R_GetCCallable("dqrng", "_dqrng_rnorm");
+    inline Rcpp::NumericVector dqrlnorm(size_t n, double meanlog = 0.0, double sdlog = 1.0) {
+        typedef SEXP(*Ptr_dqrlnorm)(SEXP,SEXP,SEXP);
+        static Ptr_dqrlnorm p_dqrlnorm = NULL;
+        if (p_dqrlnorm == NULL) {
+            validateSignature("Rcpp::NumericVector(*dqrlnorm)(size_t,double,double)");
+            p_dqrlnorm = (Ptr_dqrlnorm)R_GetCCallable("dqrng", "_dqrng_dqrlnorm");
         }
         RObject rcpp_result_gen;
         {
-            rcpp_result_gen = p_rnorm(Shield<SEXP>(Rcpp::wrap(mean)), Shield<SEXP>(Rcpp::wrap(sd)));
+            rcpp_result_gen = p_dqrlnorm(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(meanlog)), Shield<SEXP>(Rcpp::wrap(sdlog)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -179,7 +178,7 @@ namespace dqrng {
             throw Rcpp::LongjumpException(rcpp_result_gen);
         if (rcpp_result_gen.inherits("try-error"))
             throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
-        return Rcpp::as<double >(rcpp_result_gen);
+        return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
     }
 
     inline Rcpp::NumericVector dqrexp(size_t n, double rate = 1.0) {
@@ -202,16 +201,16 @@ namespace dqrng {
         return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
     }
 
-    inline double rexp(double rate = 1.0) {
-        typedef SEXP(*Ptr_rexp)(SEXP);
-        static Ptr_rexp p_rexp = NULL;
-        if (p_rexp == NULL) {
-            validateSignature("double(*rexp)(double)");
-            p_rexp = (Ptr_rexp)R_GetCCallable("dqrng", "_dqrng_rexp");
+    inline Rcpp::NumericVector dqrgamma(size_t n, double shape, double scale = 1.0) {
+        typedef SEXP(*Ptr_dqrgamma)(SEXP,SEXP,SEXP);
+        static Ptr_dqrgamma p_dqrgamma = NULL;
+        if (p_dqrgamma == NULL) {
+            validateSignature("Rcpp::NumericVector(*dqrgamma)(size_t,double,double)");
+            p_dqrgamma = (Ptr_dqrgamma)R_GetCCallable("dqrng", "_dqrng_dqrgamma");
         }
         RObject rcpp_result_gen;
         {
-            rcpp_result_gen = p_rexp(Shield<SEXP>(Rcpp::wrap(rate)));
+            rcpp_result_gen = p_dqrgamma(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(shape)), Shield<SEXP>(Rcpp::wrap(scale)));
         }
         if (rcpp_result_gen.inherits("interrupted-error"))
             throw Rcpp::internal::InterruptedException();
@@ -219,7 +218,7 @@ namespace dqrng {
             throw Rcpp::LongjumpException(rcpp_result_gen);
         if (rcpp_result_gen.inherits("try-error"))
             throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
-        return Rcpp::as<double >(rcpp_result_gen);
+        return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
     }
 
     inline Rcpp::XPtr<dqrng::random_64bit_generator> get_rng() {

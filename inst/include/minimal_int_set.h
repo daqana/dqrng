@@ -1,4 +1,5 @@
 // Copyright 2019 Ralf Stubner (daqana GmbH)
+// Copyright 2026 Ralf Stubner
 //
 // This file is part of dqrng.
 //
@@ -18,9 +19,12 @@
 #ifndef MINIMAL_INT_SET_H
 #define MINIMAL_INT_SET_H 1
 
+#include <climits>
+#include <cmath>
 #include <cstdint>
+#include <cstddef>
+#include <vector>
 #include <stdexcept>
-#include <boost/dynamic_bitset.hpp>
 
 // Two set implementations meant to store n integers out of m possible values.
 // Common interface:
@@ -77,25 +81,30 @@ public:
 };
 
 class minimal_bit_set {
- private:
-    boost::dynamic_bitset<> entries;
+private:
+  std::vector<unsigned int> entries;
+  unsigned int word_size = CHAR_BIT * sizeof(unsigned int);
 
-    minimal_bit_set(std::size_t m) {
-        entries.resize(m);
-    };
+  minimal_bit_set(std::size_t m) {
+    std::size_t word_count = 1 + (m - 1) / word_size;
+    entries.resize(word_count);
+  };
 
- public:
-    minimal_bit_set(std::size_t m, std::size_t n) : minimal_bit_set(m) {};
+public:
+  minimal_bit_set(std::size_t m, std::size_t n) : minimal_bit_set(m) {};
 
-    ~minimal_bit_set() {};
+  ~minimal_bit_set() {};
 
-    bool insert(std::size_t entry, bool check = true) {
-        if (check)
-            return !entries.test_set(entry);
+  bool insert(std::size_t entry, bool check = true) {
+    std::size_t idx = entry / word_size;
+    unsigned int bitpattern = 1 << (entry % word_size);
 
-        entries.set(entry);
-        return true;
-    };
+    if (check && (entries[idx] & bitpattern))
+      return false;
+
+    entries[idx] |= bitpattern;
+    return true;
+  };
 };
 }
 #endif // MINIMAL_INT_SET_H

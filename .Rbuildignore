@@ -21,3 +21,7 @@
 ^\.cache$
 ^compile_commands\.json$
 ^touchstone$
+^\.vscode$
+^debug$
+^.git
+^src/Makevars$

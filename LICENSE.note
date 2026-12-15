@@ -8,7 +8,18 @@ Copyright: 2016, 2018 David Blackman and Sebastiano Vigna
            2018 Ralf Stubner (daqana GmbH)
            2023 Ralf Stubner
 License: CC0
-URL: http://xoshiro.di.unimi.it/.
+URL: https://prng.di.unimi.it/
+
+File: inst/include/mwc192x.h
+Copyright: 2023-2026 Sebastiano Vigna
+License: CC0
+URL: https://prng.di.unimi.it/
+
+File: inst/include/dqrng_distributions/ziggurat.h
+Copyright: 2016-2026 The Apache Software Foundation
+           2026 Ralf Stubner
+License: Apache-2.0
+URL: https://commons.apache.org/rng
 
 Files: inst/include/convert_seed.h, inst/include/R_randgen.h,
        src/generateSeedVector.cpp
@@ -17,5 +28,5 @@ License: AGPL-3
 
 Files: *
 Copyright: 2018-2019 Ralf Stubner (daqana GmbH)
-           2022-2024 Ralf Stubner
+           2022-2026 Ralf Stubner
 License: AGPL-3
