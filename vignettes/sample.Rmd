@@ -3,12 +3,14 @@ title: "Fast sampling methods"
 author: "Ralf Stubner"
 date: "2026-12-16"
 output: rmarkdown::html_vignette
-bibliography: bibliography.bib
+bibliography: ../inst/REFERENCES.bib
 vignette: >
   %\VignetteIndexEntry{Fast sampling methods}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+<!-- sample.Rmd is generated from orig/_sample.Rmd. Please edit that file -->
 
 
 
@@ -37,10 +39,10 @@ knitr::kable(bm[, 1:5])
 
 |expression                                    |     min|  median|   itr/sec| mem_alloc|
 |:---------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE)           |   326µs| 550.2µs|  1525.776|    39.1KB|
-|sample.int(10000 * n, size, replace = TRUE)   | 716.9µs| 851.2µs|  1041.986|    78.2KB|
-|dqsample.int(n, size, replace = TRUE)         |  50.5µs|  75.3µs| 11242.670|    39.1KB|
-|dqsample.int(10000 * n, size, replace = TRUE) |  55.7µs|  73.4µs| 11424.793|    82.9KB|
+|sample.int(n, size, replace = TRUE)           | 307.4µs| 349.6µs|  2473.740|    39.1KB|
+|sample.int(10000 * n, size, replace = TRUE)   | 677.5µs| 792.2µs|  1161.576|    78.2KB|
+|dqsample.int(n, size, replace = TRUE)         |  50.5µs|  66.9µs| 12968.986|    39.1KB|
+|dqsample.int(10000 * n, size, replace = TRUE) |  57.4µs|  68.4µs| 12487.263|    78.2KB|
 
 
 
@@ -66,8 +68,8 @@ knitr::kable(bm[, 1:5])
 
 |expression            |    min| median|  itr/sec| mem_alloc|
 |:---------------------|------:|------:|--------:|---------:|
-|sample.int(n, size)   | 62.3ms| 78.7ms| 12.84326|     6.1MB|
-|dqsample.int(n, size) | 17.1ms| 24.4ms| 39.35396|     6.1MB|
+|sample.int(n, size)   |   58ms| 67.3ms| 14.42876|     6.1MB|
+|dqsample.int(n, size) | 16.5ms| 19.1ms| 48.05866|     6.1MB|
 
 
 
@@ -89,9 +91,9 @@ knitr::kable(bm[, 1:5])
 
 |expression                          |      min|   median|   itr/sec| mem_alloc|
 |:-----------------------------------|--------:|--------:|---------:|---------:|
-|sample.int(n, size)                 |   1.17ms|   2.28ms|  420.1655|    3.85MB|
-|sample.int(n, size, useHash = TRUE) | 479.34µs| 623.07µs| 1273.8863|  167.16KB|
-|dqsample.int(n, size)               | 165.53µs| 231.39µs| 3549.3525|   39.11KB|
+|sample.int(n, size)                 |   1.15ms|   2.37ms|  392.8078|    3.85MB|
+|sample.int(n, size, useHash = TRUE) | 479.77µs| 660.07µs| 1199.6141|  167.16KB|
+|dqsample.int(n, size)               | 162.63µs| 186.94µs| 4532.7868|   39.11KB|
 
 
 
@@ -111,11 +113,11 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                          |      min|  median|    itr/sec| mem_alloc|
-|:-----------------------------------|--------:|-------:|----------:|---------:|
-|sample.int(n, size)                 | 617.77µs|  1.11ms|   528.2583|    3.81MB|
-|sample.int(n, size, useHash = TRUE) |  13.86µs| 31.51µs| 25869.0411|    1.48KB|
-|dqsample.int(n, size)               |   5.77µs| 12.54µs| 67802.3309|      448B|
+|expression                          |      min|   median|    itr/sec| mem_alloc|
+|:-----------------------------------|--------:|--------:|----------:|---------:|
+|sample.int(n, size)                 | 486.36µs| 831.08µs|   1079.899|    3.81MB|
+|sample.int(n, size, useHash = TRUE) |  12.31µs|  14.55µs|  50486.375|    1.48KB|
+|dqsample.int(n, size)               |   5.17µs|   6.02µs| 119953.914|      448B|
 
 
 
@@ -134,10 +136,10 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression            |    min| median|   itr/sec| mem_alloc|
-|:---------------------|------:|------:|---------:|---------:|
-|sample.int(n, size)   | 21.9ms| 27.3ms|  33.44502|    1.76MB|
-|dqsample.int(n, size) |  4.1ms| 10.1ms| 100.10843|   781.3KB|
+|expression            |     min|  median|   itr/sec| mem_alloc|
+|:---------------------|-------:|-------:|---------:|---------:|
+|sample.int(n, size)   | 14.12ms| 16.34ms|  58.85994|    1.76MB|
+|dqsample.int(n, size) |  1.96ms|  3.33ms| 241.92349|   781.3KB|
 
 
 
@@ -160,10 +162,10 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                                         |     min| median|   itr/sec| mem_alloc|
-|:--------------------------------------------------|-------:|------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 35.29ms| 44.8ms|  21.02325|    11.5MB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) |  5.89ms|  8.7ms| 108.90061|    39.1KB|
+|expression                                         |     min| median|  itr/sec| mem_alloc|
+|:--------------------------------------------------|-------:|------:|--------:|---------:|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 28.24ms| 31.2ms|  32.0072|    11.5MB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) |  5.17ms| 6.43ms| 155.7505|    39.1KB|
 
 
 
@@ -181,8 +183,8 @@ knitr::kable(bm[, 1:5])
 
 |expression                         |    min| median|     itr/sec| mem_alloc|
 |:----------------------------------|------:|------:|-----------:|---------:|
-|sample.int(n, size, prob = prob)   | 24.92s| 24.92s|   0.0401297|    11.5MB|
-|dqsample.int(n, size, prob = prob) | 5.99ms| 7.38ms| 134.8639690|    39.1KB|
+|sample.int(n, size, prob = prob)   | 25.04s| 25.04s|   0.0399311|    11.5MB|
+|dqsample.int(n, size, prob = prob) | 5.53ms| 6.86ms| 146.6848158|    39.1KB|
 
 
 
@@ -206,10 +208,10 @@ knitr::kable(bm[, 1:5])
 
 |expression                                         |     min|  median|   itr/sec| mem_alloc|
 |:--------------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE)                | 220.3µs| 322.1µs|  2738.644|    39.1KB|
-|dqsample.int(n, size, replace = TRUE)              |  20.2µs|  36.9µs| 22715.973|    39.1KB|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 147.4µs|   190µs|  4661.199|    39.1KB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) |  43.3µs|  66.7µs| 12974.918|    39.1KB|
+|sample.int(n, size, replace = TRUE)                | 219.9µs| 282.4µs|  3076.733|    39.1KB|
+|dqsample.int(n, size, replace = TRUE)              |    20µs|  21.6µs| 35464.063|    39.1KB|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 147.5µs|   165µs|  5580.372|    39.1KB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) |  38.7µs|    43µs| 17620.748|    39.1KB|
 
 
 

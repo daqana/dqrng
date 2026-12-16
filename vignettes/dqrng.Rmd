@@ -3,12 +3,14 @@ title: "Fast Pseudo Random Number Generators for R"
 author: "Ralf Stubner"
 date: "2026-12-16"
 output: rmarkdown::html_vignette
-bibliography: bibliography.bib
+bibliography: ../inst/REFERENCES.bib
 vignette: >
   %\VignetteIndexEntry{Fast Pseudo Random Number Generators for R}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
+
+<!-- dqrng.Rmd is generated from orig/_dgrng.Rmd. Please edit that file -->
 
 
 
@@ -22,16 +24,16 @@ Support for the following 64bit RNGs is currently included:
 
 * **pcg64**
 The default 64 bit variant from the PCG family developed by Melissa O'Neill.
-See https://www.pcg-random.org/ for more details.
+See @oneill2014 and https://www.pcg-random.org/ for more details.
 * **Xoroshiro128++** and **Xoshiro256++**
 RNGs developed by David Blackman and Sebastiano Vigna.
-See https://prng.di.unimi.it/ for more details.
+See @blackman2021 and https://prng.di.unimi.it/ for more details.
 The older generators Xoroshiro128+ and Xoshiro256+ should be used only for backwards compatibility.
 * **MWC192X**
-A scrambled multiply-with-carry generator developed by Sebastiano Vigna (2026).
+A scrambled multiply-with-carry generator developed by @vignaScrambledMultiplywithCarryPseudorandom2026.
 See https://prng.di.unimi.it/ for more details.
 * **Threefry**
-The 64 bit version of the 20 rounds Threefry engine (Salmon et al., 2011) as provided by the package 'sitmo'.
+The 64 bit version of the 20 rounds Threefry engine [@salmon2011] as provided by the package 'sitmo'.
 
 Of these RNGs Xoroshiro128++ is used as default since it is fast, small and has good statistical properties.
 
@@ -62,7 +64,7 @@ set.seed(42)
 system.time(cat("pi ~= ", piR(N), "\n"))
 #> pi ~=  3.140899
 #>    user  system elapsed 
-#>   1.558   0.241   1.846
+#>   1.564   0.231   1.795
 ```
 
 Using dqrng is about three times faster:
@@ -72,9 +74,9 @@ Using dqrng is about three times faster:
 library(dqrng)
 dqset.seed(42)
 system.time(cat("pi ~= ", piR(N, rng = dqrng::dqrunif), "\n"))
-#> pi ~=  3.141349
+#> pi ~=  3.141429
 #>    user  system elapsed 
-#>   0.462   0.190   0.652
+#>   0.618   0.167   0.788
 ```
 
 Since the calculations add a constant off-set, the speed-up for the RNGs alone has to be even greater:
@@ -83,10 +85,10 @@ Since the calculations add a constant off-set, the speed-up for the RNGs alone h
 ``` r
 system.time(stats::runif(N))
 #>    user  system elapsed 
-#>   0.389   0.051   0.444
+#>   0.364   0.052   0.416
 system.time(dqrng::dqrunif(N))
 #>    user  system elapsed 
-#>   0.075   0.038   0.113
+#>   0.087   0.049   0.135
 ```
 
 Similar for the exponential distribution:
@@ -95,10 +97,10 @@ Similar for the exponential distribution:
 ``` r
 system.time(stats::rexp(N))
 #>    user  system elapsed 
-#>   0.531   0.036   0.568
+#>   0.544   0.062   0.608
 system.time(dqrng::dqrexp(N))
 #>    user  system elapsed 
-#>   0.065   0.047   0.112
+#>   0.065   0.035   0.100
 ```
 
 And for the (log)normal distribution:
@@ -107,16 +109,16 @@ And for the (log)normal distribution:
 ``` r
 system.time(stats::rnorm(N))
 #>    user  system elapsed 
-#>   0.749   0.060   0.809
+#>   0.728   0.067   0.795
 system.time(dqrng::dqrnorm(N))
 #>    user  system elapsed 
-#>   0.138   0.027   0.166
+#>   0.056   0.038   0.095
 system.time(stats::rlnorm(N))
 #>    user  system elapsed 
-#>   0.983   0.071   1.076
+#>   0.939   0.059   0.997
 system.time(dqrng::dqrlnorm(N))
 #>    user  system elapsed 
-#>   0.227   0.044   0.271
+#>   0.154   0.045   0.200
 ```
 
 As well as for sampling with and without replacement:
@@ -125,16 +127,16 @@ As well as for sampling with and without replacement:
 ``` r
 system.time(for (i in 1:100)   sample.int(N, N/100, replace = TRUE))
 #>    user  system elapsed 
-#>   0.632   0.030   0.663
+#>   0.641   0.032   0.673
 system.time(for (i in 1:100) dqsample.int(N, N/100, replace = TRUE))
 #>    user  system elapsed 
-#>   0.065   0.022   0.086
+#>   0.071   0.000   0.071
 system.time(for (i in 1:100)   sample.int(N, N/100))
 #>    user  system elapsed 
-#>   3.191   2.099   5.287
+#>   3.108   0.810   4.004
 system.time(for (i in 1:100) dqsample.int(N, N/100))
 #>    user  system elapsed 
-#>   0.399   0.015   0.413
+#>   0.358   0.004   0.361
 ```
 
 It is also possible to register the supplied generators as user-supplied RNGs. This way `set.seed()` and `dqset.seed()` influence both `(dq)runif` and `(dq)rnorm` in the same way. This is also true for other `r<dist>` functions, but note that `rexp` and `dqrexp` still give different results:
@@ -143,25 +145,25 @@ It is also possible to register the supplied generators as user-supplied RNGs. T
 ``` r
 register_methods()
 set.seed(4711);   stats::runif(5)
-#> [1] 0.3143534 0.7835753 0.1443660 0.1109871 0.6433407
+#> [1] 0.9495984 0.1481275 0.9879830 0.9037571 0.6526855
 set.seed(4711);   dqrng::dqrunif(5)
-#> [1] 0.3143534 0.7835753 0.1443660 0.1109871 0.6433407
+#> [1] 0.9495984 0.1481275 0.9879830 0.9037571 0.6526855
 dqset.seed(4711); stats::rnorm(5)
-#> [1]  0.6654198 -0.8923028  0.4976067  0.3005745 -1.3271454
+#> [1] -0.20305155  0.40314056 -0.03886119 -0.26321993 -1.06612807
 dqset.seed(4711); dqrng::dqrnorm(5)
-#> [1]  0.6654198 -0.8923028  0.4976067  0.3005745 -1.3271454
+#> [1] -0.20305155  0.40314056 -0.03886119 -0.26321993 -1.06612807
 dqset.seed(4711); stats::rlnorm(5)
-#> [1] 1.9453071 0.4097112 1.6447801 1.3506345 0.2652333
+#> [1] 0.8162362 1.4965172 0.9618842 0.7685728 0.3443392
 dqset.seed(4711); dqrng::dqrlnorm(5)
-#> [1] 1.9453071 0.4097112 1.6447801 1.3506345 0.2652333
+#> [1] 0.8162362 1.4965172 0.9618842 0.7685728 0.3443392
 set.seed(4711);   stats::rt(5, 10)
-#> [1]  0.88822324  0.46105715 -0.71982183  0.01101503  2.58380468
+#> [1] -0.19546209 -0.04367282  0.15811721  0.19180189  0.74262854
 dqset.seed(4711); stats::rt(5, 10)
-#> [1]  0.88822324  0.46105715 -0.71982183  0.01101503  2.58380468
+#> [1] -0.19546209 -0.04367282  0.15811721  0.19180189  0.74262854
 set.seed(4711);   stats::rexp(5, 10)
-#> [1] 0.0950560698 0.0567150561 0.1541222748 0.2512966671 0.0002175758
+#> [1] 0.010267415 0.002531207 0.037844201 0.263555844 0.212631434
 set.seed(4711);   dqrng::dqrexp(5, 10)
-#> [1] 0.05629027 0.15690836 0.05865178 0.02995967 0.06641618
+#> [1] 0.23898145 0.04031779 0.17779823 0.11080481 0.05091730
 restore_methods()
 ```
 
@@ -172,13 +174,14 @@ For some workflows it is helpful to save and restore the RNG's type and state, s
 
 ``` r
 (state <- dqrng_get_state())
-#> [1] "default"             "7442421893577288217" "2933090096537006399"
+#> [1] "mwc192x"              "5639280075473633075"  "12036229845900085848"
+#> [4] "1691540285220788982"
 dqrunif(5)
-#> [1] 0.850198175 0.184318214 0.003138956 0.071103977 0.430195275
+#> [1] 0.68922100 0.09725731 0.06542955 0.26350838 0.22791305
 # many other operations, that could even change the used RNG type
 dqrng_set_state(state)
 dqrunif(5)
-#> [1] 0.850198175 0.184318214 0.003138956 0.071103977 0.430195275
+#> [1] 0.68922100 0.09725731 0.06542955 0.26350838 0.22791305
 ```
 
 Note that the state is represented by a character vector, since the unsigned 64 and 128 bit integers used by the supported RNGs cannot be represented in R otherwise. Generally this state should be treated as an implementation detail and not manipulated directly.
@@ -226,9 +229,9 @@ double piCpp(const int n) {
 
 ``` r
 system.time(cat("pi ~= ", piCpp(1e7), "\n"))
-#> pi ~=  3.141349
+#> pi ~=  3.141429
 #>    user  system elapsed 
-#>   0.539   0.129   0.666
+#>   0.635   0.124   0.763
 ```
 
 Note that in C++ you have to use `dqrng::dqset_seed()`, whereas the analogue function in the R interface is called `dqrng::dqset.seed()`.
@@ -251,7 +254,7 @@ void sampleCpp(const int n) {
 
 ``` r
 sampleCpp(1000)
-#> 908 934 330 647 950 802 204 248 342 103
+#> 436 754 736 492 649 534 175 743 270 364
 ```
 
 
@@ -312,11 +315,11 @@ Rcpp::NumericVector splitmix_rnorm(const int n, const double mean = 0.0, const d
 
 ``` r
 splitmix_rnorm(10)
-#>  [1] -0.71716518  1.02676002  1.03668729  0.95973357  0.04410489 -0.79508892  0.77545194
-#>  [8] -0.51307647  0.62463554 -0.92950052
+#>  [1] -0.71716518  1.02676002  1.03668729  0.95973357  0.04410489 -0.79508892
+#>  [7]  0.77545194 -0.51307647  0.62463554 -0.92950052
 system.time(splitmix_rnorm(1e7))
 #>    user  system elapsed 
-#>   0.076   0.043   0.120
+#>   0.075   0.043   0.117
 ```
 
 Since SplitMix is a very fast RNG, the speed of this function is comparable to `dqrnorm`.
@@ -346,11 +349,11 @@ Rcpp::NumericVector threefry_rnorm(const int n, const double mean = 0.0, const d
 
 ``` r
 threefry_rnorm(10)
-#>  [1]  0.1596638  0.8278577 -0.8418446 -2.6928457 -0.3516602 -1.4707476 -0.9927389  0.4987719
-#>  [9] -0.3958559 -0.8024005
+#>  [1]  0.1596638  0.8278577 -0.8418446 -2.6928457 -0.3516602 -1.4707476
+#>  [7] -0.9927389  0.4987719 -0.3958559 -0.8024005
 system.time(threefry_rnorm(1e7))
 #>    user  system elapsed 
-#>   0.193   0.041   0.234
+#>   0.182   0.039   0.221
 ```
 
 Note that for the (recommended) Threefry engine with 20 rounds some additional integration is provided in the `dqrng_threefry.h` header file.
@@ -378,11 +381,11 @@ Rcpp::NumericVector std_rnorm(const int n, const double mean = 0.0, const double
 
 ``` r
 std_rnorm(10)
-#>  [1] -0.26880424  0.64805041 -0.68335332 -0.26321337 -0.94099335 -0.02346213 -0.75671470
-#>  [8] -1.04353248  1.06100816  0.26056680
+#>  [1] -0.26880424  0.64805041 -0.68335332 -0.26321337 -0.94099335 -0.02346213
+#>  [7] -0.75671470 -1.04353248  1.06100816  0.26056680
 system.time(std_rnorm(1e7))
 #>    user  system elapsed 
-#>   0.270   0.046   0.315
+#>   0.244   0.045   0.288
 ```
 
 
@@ -412,14 +415,14 @@ Rcpp::NumericVector boost_pcg_rnorm(const int n, const double mean = 0.0, const 
 
 ``` r
 boost_pcg_rnorm(10)
-#>  [1] -0.3150422  0.1752942  0.3376786 -1.5319224 -2.8926040  0.2010261 -0.6661484  0.8822286
-#>  [9] -0.3259150  0.1027345
+#>  [1] -0.3150422  0.1752942  0.3376786 -1.5319224 -2.8926040  0.2010261
+#>  [7] -0.6661484  0.8822286 -0.3259150  0.1027345
 system.time(boost_pcg_rnorm(1e7))
 #>    user  system elapsed 
-#>   0.120   0.043   0.163
+#>   0.108   0.038   0.147
 ```
 
-This is quite fast since `boost::random::normal_distribution` uses the fast Ziggurat algorithm.
+This is quite fast since `boost::random::normal_distribution` uses the fast Ziggurat algorithm [@marsaglia2000].
 For some applications it is necessary to draw random numbers from multiple distributions with varying parameters.
 The following function uses a binomial distribution (from `boost.random`) as well as the normal distribution from `dqrng`.
 The parameters of the distributions are adjusted for every draw using `<distribution>::param_type`:
@@ -509,3 +512,5 @@ multiple_distributions(5)
 #> [4,]         0 -1.1584171 2.0178426
 #> [5,]         1  0.9545029 5.9704623
 ```
+
+## References

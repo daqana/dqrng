@@ -9,6 +9,8 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
+<!-- parallel.Rmd is generated from orig/_parallel.Rmd. Please edit that file -->
+
 
 
 # Overview
@@ -196,10 +198,10 @@ bm <- bench::mark(
 )
 bm[,1:4]
 #> # A tibble: 2 × 4
-#>   expression                            min   median `itr/sec`
-#>   <bch:expr>                       <bch:tm> <bch:tm>     <dbl>
-#> 1 parallel_random_sum(1e+07, 8, 4)    234ms    252ms      3.96
-#> 2 random_sum(1e+07, 8)                555ms    555ms      1.80
+#>   expression                            min median `itr/sec`
+#>   <bch:expr>                       <bch:tm> <bch:>     <dbl>
+#> 1 parallel_random_sum(1e+07, 8, 4)    249ms  259ms      3.86
+#> 2 random_sum(1e+07, 8)                547ms  547ms      1.83
 ```
 
 Note that the thread local RNG uses `std::unique_ptr` instead of `Rcpp::Xptr` since it is used in parallel code.
@@ -337,47 +339,185 @@ bench::mark(stats::runif(n),
             runif_para(n, threads = 1L),
             check = FALSE)[, 1:6]
 #> # A tibble: 4 × 6
-#>   expression                       min   median `itr/sec` mem_alloc `gc/sec`
-#>   <bch:expr>                  <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 stats::runif(n)              41.41ms  47.99ms      21.4    7.63MB     0   
-#> 2 dqrng::dqrunif(n)            10.81ms  13.42ms      73.9    7.63MB     4.48
-#> 3 runif_para(n, threads = 2L)   5.54ms   8.31ms     123.     7.63MB     7.40
-#> 4 runif_para(n, threads = 1L)   9.18ms  12.21ms      80.2    7.63MB     4.58
+#>   expression        min  median `itr/sec` mem_alloc `gc/sec`
+#>   <bch:expr>    <bch:t> <bch:t>     <dbl> <bch:byt>    <dbl>
+#> 1 stats::runif… 33.72ms 37.33ms      26.8    7.63MB     0   
+#> 2 dqrng::dqrun…  5.76ms 10.96ms      92.3    7.63MB     4.40
+#> 3 runif_para(n…  2.48ms  5.18ms     182.     7.63MB     6.90
+#> 4 runif_para(n…  4.65ms  9.29ms     115.     7.63MB     4.50
 bench::mark(stats::rnorm(n),
             dqrng::dqrnorm(n),
             rnorm_para(n, threads = 2L),
             rnorm_para(n, threads = 1L),
             check = FALSE)[, 1:6]
 #> # A tibble: 4 × 6
-#>   expression                       min   median `itr/sec` mem_alloc `gc/sec`
-#>   <bch:expr>                  <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 stats::rnorm(n)              79.33ms  81.71ms      11.8    7.63MB     0   
-#> 2 dqrng::dqrnorm(n)             8.36ms  11.47ms      87.4    7.63MB     4.48
-#> 3 rnorm_para(n, threads = 2L)   4.66ms   7.56ms     136.     7.63MB    10.1 
-#> 4 rnorm_para(n, threads = 1L)   9.29ms  11.14ms      88.7    7.63MB     4.55
+#>   expression        min  median `itr/sec` mem_alloc `gc/sec`
+#>   <bch:expr>    <bch:t> <bch:t>     <dbl> <bch:byt>    <dbl>
+#> 1 stats::rnorm… 77.44ms 80.35ms      12.0    7.63MB     0   
+#> 2 dqrng::dqrno…  4.21ms  8.95ms     120.     7.63MB     4.43
+#> 3 rnorm_para(n…  2.53ms  5.36ms     185.     7.63MB     6.93
+#> 4 rnorm_para(n…  4.62ms  9.32ms     117.     7.63MB     4.41
 bench::mark(stats::rexp(n),
             dqrng::dqrexp(n),
             rexp_para(n, threads = 2L),
             rexp_para(n, threads = 1L),
             check = FALSE)[, 1:6]
 #> # A tibble: 4 × 6
-#>   expression                      min   median `itr/sec` mem_alloc `gc/sec`
-#>   <bch:expr>                 <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 stats::rexp(n)              56.52ms   59.3ms      16.9    7.63MB     0   
-#> 2 dqrng::dqrexp(n)              7.9ms   11.3ms      88.1    7.63MB     4.52
-#> 3 rexp_para(n, threads = 2L)   5.48ms    8.7ms     116.     7.63MB     7.26
-#> 4 rexp_para(n, threads = 1L)  11.01ms   12.6ms      78.5    7.63MB     4.62
+#>   expression        min  median `itr/sec` mem_alloc `gc/sec`
+#>   <bch:expr>    <bch:t> <bch:t>     <dbl> <bch:byt>    <dbl>
+#> 1 stats::rexp(… 49.51ms 51.72ms      19.0    7.63MB     2.11
+#> 2 dqrng::dqrex…  4.15ms  5.47ms     180.     7.63MB     6.28
+#> 3 rexp_para(n,…   3.2ms  4.14ms     219.     7.63MB     8.69
+#> 4 rexp_para(n,…  5.97ms  7.84ms     124.     7.63MB     4.20
 ```
 
 Here the actual implementation of the template function:
 
 
+``` cpp
+// Copyright 2024 Ralf Stubner
+// Copyright 2024 Philippe Grosjean
+//
+// This file is part of dqrng.
+//
+// dqrng is free software: you can redistribute it and/or modify it
+// under the terms of the GNU Affero General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// dqrng is distributed in the hope that it will be useful, but
+// WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
+
+#include <dqrng.h>
+#include <RcppParallel/RVector.h>
+#include <omp.h>
+
+namespace dqrng {
+namespace extra {
+template<typename Dist, typename... Params>
+Rcpp::NumericVector parallel_generate(std::size_t n,
+                                      std::size_t threads,
+                                      std::size_t streams,
+                                      bool use_substream = false,
+                                      Params&&... params) {
+  if (n < streams)
+    streams = n;
+  std::size_t stream_size = n / streams;
+  std::size_t remainder = n % streams;
+
+  // use RcppParallel::RVector as thread safe accessor
+  Rcpp::NumericVector res(Rcpp::no_init(n));
+  RcppParallel::RVector<double> work(res);
+
+  // use global RNG from dqrng
+  dqrng::random_64bit_accessor rng{};
+
+#ifdef _OPENMP
+  std::size_t maxthreads = omp_get_num_procs();
+  if (threads > maxthreads)
+    threads = maxthreads;
+  // No need for more threads than there are streams
+  if (threads > streams)
+    threads = streams;
+#endif
+
+#pragma omp parallel num_threads(threads)
+{
+  std::size_t start,end;
+
+#pragma omp for schedule(static,1)
+  for (std::size_t i = 0; i < streams; ++i) {
+    if (i < remainder) {
+      start = i * stream_size + i;
+      end = start + stream_size + 1;
+    } else {
+      start = i * stream_size + remainder;
+      end = start + stream_size;
+    }
+    // private RNG in each stream; RNG with i == 0 is identical to global RNG
+    auto prng = rng.clone(i, use_substream);
+    prng->generate<Dist>(std::begin(work) + start, std::begin(work) + end,
+                         std::forward<Params>(params)...);
+  }
+}
+  // Make sure that the global RNG advances as well.
+  rng.advance_stream(streams, use_substream);
+  return res;
+}
+} // namespace extra
+} // namespace dqrng
+```
+
+Besides the distribution of the work into (about) equal streams, the pattern for RNG access is similar to the OpenMP example above with the important difference that the local RNGs are not *thread-* but *stream-specific*.
+This way, the result becomes independent of the used amount of parallelism.
 
 
+``` r
+dqset.seed(153)
+runif_para(30)
+#>  [1] 0.87693642 0.14323366 0.33129746 0.07856319 0.80991119
+#>  [6] 0.37524485 0.90387542 0.38746776 0.30473153 0.01102334
+#> [11] 0.21272306 0.11975609 0.98440547 0.13373340 0.82823735
+#> [16] 0.87196225 0.14920422 0.27723804 0.59308120 0.07853078
+#> [21] 0.63040483 0.21707435 0.25876379 0.81296194 0.53645030
+#> [26] 0.29976254 0.37159454 0.38683266 0.03737063 0.03359113
+runif_para(30) # Different values, as expected
+#>  [1] 0.646831542 0.378089116 0.493795112 0.214934597
+#>  [5] 0.501976654 0.128367803 0.012745952 0.669304282
+#>  [9] 0.421289455 0.580001266 0.985460064 0.093296834
+#> [13] 0.595594108 0.067344204 0.738176741 0.059677902
+#> [17] 0.191877203 0.425571240 0.535212161 0.777199535
+#> [21] 0.462971481 0.222718199 0.418285869 0.620787219
+#> [25] 0.566432541 0.094250313 0.861051406 0.009309542
+#> [29] 0.350106622 0.759479294
+```
+
+Pitfall: should you use `parallel_generate()` in concurrent threads or streams, make sure to seed each of them with enough separate streams to avoid overlap. For instance, with `parallel_generate(..., stream = 4)`, you could seed first thread with something like `dqset.seed(546, 1)`, but you must seed second thread at least on stream 5 (previous stream plus the number of streams you reserve for `parallel_generate()`). If you use `dqset.seed(546, 2)` on the second thread, there will be an overlap like this:
 
 
+``` r
+# Seed used in the first thread
+dqset.seed(546, 1); (v1 <- rnorm_para(8, streams = 4))
+#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721
+#> [5] -0.49830640 -1.46674595 -0.27593870 -0.88079283
+# Seed used in the second thread
+dqset.seed(546, 2); (v2 <- rnorm_para(8, streams = 4))
+#> [1]  1.05301689 -0.08166721 -0.49830640 -1.46674595
+#> [5] -0.27593870 -0.88079283  1.40041447  0.26961801
+```
+
+Note how values 1-6 of v2 are identical to values 3-8 of v1 because of an overlap of the streams consumed in each call to `parallel_generate()`. You will get the same result if the two lines of code were run in separate threads or even, separate R processes. Here, if second `dqset.seed()` is shifted by 4 streams or more from first one, then there is no overlap any more:
 
 
+``` r
+# Seed used in the first thread
+dqset.seed(546, 1); (v1 <- rnorm_para(8, streams = 4))
+#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721
+#> [5] -0.49830640 -1.46674595 -0.27593870 -0.88079283
+# Seed used in the second thread
+dqset.seed(546, 5); (v2 <- rnorm_para(8, streams = 4))
+#> [1]  1.40041447  0.26961801 -0.72690546 -1.52798602
+#> [5] -0.05317573 -0.38756318  1.61645953  0.68748132
+```
+
+As an alternative, when can also use a generator with support for substreams like MWC192X:
 
 
+``` r
+dqRNGkind("MWC192X")
+# Seed used in the first thread
+dqset.seed(546, 1); (v1 <- rnorm_para(8, use_substream = TRUE, streams = 4))
+#> [1] -0.2819264  0.8860270 -0.4054610 -0.1912802  1.6875880
+#> [6]  0.7256085  0.8589592 -0.3075975
+# Seed used in the second thread
+dqset.seed(546, 2); (v2 <- rnorm_para(8, use_substream = TRUE, streams = 4))
+#> [1]  0.92057053  1.11869229 -0.58498807 -0.02014048
+#> [5] -2.26198514  0.65587865  0.94747013 -1.24540426
+```
 
+Here the results stay independent, even though the two RNG states are only one stream appart.
