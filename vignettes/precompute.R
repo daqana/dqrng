@@ -3,6 +3,14 @@
 # * the files start with an '_' so that {pkgdown} ignores them
 library(dqrng)
 dqRNGkind("default")
-knitr::knit("vignettes/orig/_dqrng.Rmd", output = "vignettes/dqrng.Rmd")
-knitr::knit("vignettes/orig/_parallel.Rmd", output = "vignettes/parallel.Rmd")
-knitr::knit("vignettes/orig/_sample.Rmd", output = "vignettes/sample.Rmd")
+
+precompute <- function(source, target) {
+  if (!file.exists(target) || file.mtime(source) > file.mtime(target)) {
+    message("Precomputing ", target)
+    knitr::knit(source, output = target)
+  }
+}
+
+precompute("vignettes/orig/_dqrng.Rmd", "vignettes/dqrng.Rmd")
+precompute("vignettes/orig/_parallel.Rmd", "vignettes/parallel.Rmd")
+precompute("vignettes/orig/_sample.Rmd", "vignettes/sample.Rmd")
