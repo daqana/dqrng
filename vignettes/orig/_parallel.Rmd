@@ -314,7 +314,7 @@ bench::mark(stats::rexp(n),
 
 Here the actual implementation of the template function:
 
-```{Rcpp, eval=FALSE, file="../inst/include/dqrng_extra/parallel_generate.h"}
+```{Rcpp, eval=FALSE, file="../../inst/include/dqrng_extra/parallel_generate.h"}
 ```
 
 Besides the distribution of the work into (about) equal streams, the pattern for RNG access is similar to the OpenMP example above with the important difference that the local RNGs are not *thread-* but *stream-specific*.

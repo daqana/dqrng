@@ -27,3 +27,4 @@
 ^src/Makevars$
 ^_pkgdown\.yml$
 ^pkgdown$
+^vignettes/orig$
