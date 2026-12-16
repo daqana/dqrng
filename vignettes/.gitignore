@@ -1,5 +1,6 @@
 *.html
 *.R
+packages.bib
 *_files
 
 /.quarto/
