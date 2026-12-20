@@ -261,14 +261,12 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
       return dqrng::sample::biased_coin<VEC, INT>(rng, n, size, prob, offset, 1 + offset);
 
     double prob_sum = std::accumulate(prob.begin(), prob.end(), 0.0);
-    if (size >= n)
-      return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob, prob_sum, offset);
-
     double *max_prob = std::max_element(prob.begin(), prob.end());
-    if (*max_prob * n / prob_sum < 3.)
-      return dqrng::sample::replacement_prob<VEC, INT>(rng, n, size, prob, *max_prob, offset);
-    else
+    // https://stubner.me/post/2026-12-20-roulette-wheel-selection-for-dqrng-part-3/
+    if (size * *max_prob * n / prob_sum > size + n)
       return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob, prob_sum, offset);
+    else
+      return dqrng::sample::replacement_prob<VEC, INT>(rng, n, size, prob, *max_prob, offset);
   } else {
     if (!(n >= size))
       Rcpp::stop("Argument requirements not fulfilled: n >= size");
