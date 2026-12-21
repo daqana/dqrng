@@ -222,11 +222,8 @@ test_that("dqsample_num w/ replacement and w/ weights works", {
   expect_true(all(result >= 1) && all(result <= n))
 })
 
-test_that("error cases", {
-    dqset.seed(seed)
+test_that("error cases unweighted", {
     expect_error(dqsample(10, 20), "Argument requirements not fulfilled: n >= size")
-    expect_error(dqsample(10, 20, prob = 1:10), "Argument requirements not fulfilled: n >= size")
-    expect_error(dqsample(10, 20, prob = 1:20), "n == length(prob) is not TRUE", fixed = TRUE)
     expect_silent(dqsample(10, 20, replace = TRUE))
     expect_error(dqsample(10, -20), "Argument requirements not fulfilled: n > 0 && size >= 0")
     expect_error(dqsample(-10, -20), "Argument requirements not fulfilled: n > 0 && size >= 0")
@@ -236,4 +233,15 @@ test_that("error cases", {
 
     skip_if(.Machine$sizeof.pointer <= 4, "No long-vector support")
     expect_error(dqsample(1e10, -20), "Argument requirements not fulfilled: n > 0 && size >= 0")
+})
+
+test_that("error cases weighted", {
+    expect_error(dqsample(10, 20, prob = rep.int(0, 10)), "Too few positive weights.")
+    expect_error(dqsample(10, 20, prob = rep.int(-1, 10)), "Weights must be finite and >= 0")
+    expect_error(dqsample(10, 20, prob = rep.int(Inf, 10)), "Weights must be finite and >= 0")
+    expect_error(dqsample(10, 20, prob = rep.int(-Inf, 10)), "Weights must be finite and >= 0")
+    expect_error(dqsample(10, 20, prob = rep.int(NaN, 10)), "Weights must be finite and >= 0")
+    expect_error(dqsample(10, 20, prob = 1:10), "Too few positive weights.")
+    expect_error(dqsample(15, 12, prob = c(1:10, rep.int(0, 5))), "Too few positive weights.")
+    expect_error(dqsample(10, 20, prob = 1:20), "n == length(prob) is not TRUE", fixed = TRUE)
 })
