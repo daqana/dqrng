@@ -19,6 +19,7 @@
 #ifndef DQRNG_SAMPLE_H
 #define DQRNG_SAMPLE_H 1
 
+#include <cmath>
 #include <numeric>
 #include <limits>
 #include <queue>
@@ -226,7 +227,9 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
                 std::is_integral<typename VEC::value_type>::value ||
                 std::is_reference<typename VEC::value_type>::value,
                 "Provided VEC has the wrong type.");
-  if (replace || size <= 1) {
+  if (size == 0)
+    return VEC(0);
+  if (replace || size == 1) {
     if (n == 2)
       return dqrng::sample::fair_coin<VEC, INT>(rng, n, size, offset, 1 + offset);
 
@@ -263,7 +266,8 @@ inline weight_properties<INT> analyze_weights(FVEC prob) {
                 "Provided FVEC has the wrong type.");
   weight_properties<INT> properties;
   for (auto element: prob) {
-    if (element < 0.0) throw std::runtime_error("Weights must be >= 0");
+    if (element < 0.0 || !std::isfinite(element))
+      throw std::runtime_error("Weights must be finite and >= 0");
     if (element == 0.0) continue;
     properties.non_zero_count++;
     properties.sum += element;
@@ -286,6 +290,8 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
                 "Provided FVEC has the wrong type.");
   if (n != INT(prob.size()))
     throw std::runtime_error("Argument requirements not fulfilled: n == prob.size()");
+  if (size == 0)
+    return VEC(0);
   auto properties = analyze_weights<INT>(prob);
   if (replace || size <= 1) {
     if (n == 2)
