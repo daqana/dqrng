@@ -293,7 +293,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
                 std::is_reference<typename FVEC::value_type>::value,
                 "Provided FVEC has the wrong type.");
   if (n != INT(prob.size()))
-    throw std::runtime_error("Argument requirements not fulfilled: n == prob.size()");
+    throw std::runtime_error("Argument requirements not fulfilled: n == prob.size()"); // # nocov
   if (size == 0)
     return VEC(0);
   auto properties = analyze_weights<INT>(prob);
