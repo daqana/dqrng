@@ -1,5 +1,5 @@
 // Copyright 2018-2019 Ralf Stubner (daqana GmbH)
-// Copyright 2022-2024 Ralf Stubner
+// Copyright 2022-2026 Ralf Stubner
 //
 // This file is part of dqrng.
 //
@@ -24,9 +24,9 @@
 #include <limits>
 #include <queue>
 #include <stdexcept>
-#include <dqrng_generator.h>
-#include <dqrng_distribution.h>
-#include <minimal_int_set.h>
+#include "dqrng_types.h"
+#include "dqrng_distributions/exponential.h"
+#include "minimal_int_set.h"
 
 namespace dqrng {
 namespace sample {
@@ -237,9 +237,9 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
   } else {
     if (!(n >= size))
       throw std::runtime_error("Argument requirements not fulfilled: n >= size");
-    if (n < 2 * size) {
+    if (n / 2 < size) {
       return dqrng::sample::no_replacement_shuffle<VEC, INT>(rng, n, size, offset);
-    } else if (n < 1000 * size) {
+    } else if (n / 1000 < size) {
       return dqrng::sample::no_replacement_set<VEC, INT, dqrng::minimal_bit_set>(rng, n, size, offset);
     } else {
       return dqrng::sample::no_replacement_set<VEC, INT, dqrng::minimal_hash_set<INT>>(rng, n, size, offset);
@@ -275,7 +275,6 @@ inline weight_properties<INT> analyze_weights(FVEC prob) {
   }
   if (properties.maximum == 0.0) return properties;
   for (auto element: prob) {
-    if (element == 0.0) continue;
     properties.scaled_sum += element / properties.maximum;
   }
   return properties;
@@ -314,7 +313,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
     if (properties.non_zero_count / 2 < size || properties.minimum / properties.maximum < 1e-8) // check this factor
       return dqrng::sample::no_replacement_exp<VEC, INT>(rng, n, size, prob, offset);
 
-    if (n < 1000 * size) {// check this factor
+    if (n / 1000 < size) {// check this factor
       using set_t = dqrng::minimal_bit_set;
       if (n / properties.scaled_sum < 3.) // check this factor
         return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
