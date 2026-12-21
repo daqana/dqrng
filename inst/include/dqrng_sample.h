@@ -293,7 +293,9 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
   if (size == 0)
     return VEC(0);
   auto properties = analyze_weights<INT>(prob);
-  if (replace || size <= 1) {
+  if (properties.non_zero_count == 0)
+    throw std::runtime_error("Too few positive weights.");
+  if (replace || size == 1) {
     if (n == 2)
       return dqrng::sample::biased_coin<VEC, INT>(rng, n, size, prob, offset, 1 + offset);
 
