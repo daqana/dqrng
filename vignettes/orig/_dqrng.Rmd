@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 ```
 
 The dqrng package provides fast random number generators (RNG) with good statistical properties for usage with R.
-It combines these RNGs with fast distribution functions to sample from uniform, normal, lognormal, or exponential distributions.
+It combines these RNGs with fast distribution functions to sample from uniform, normal, log-normal, or exponential distributions.
 Both the RNGs and the distribution functions are distributed as C++ header-only library.
 
 ## Supported Random Number Generators

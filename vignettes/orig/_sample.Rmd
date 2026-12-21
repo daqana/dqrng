@@ -174,8 +174,8 @@ So far only un-weighted sampling was considered.
 However, the some of the algorithms can be used for weighted sampling, when `random_int(n)`, which uniformly selects one of `n` elements, is replaced with a function that selects one of `n` elements based on their weights.
 One such algorithm is stochastic acceptance [@lipowski2012], which is particularly well suited in combination with fast RNGs:
 
-> 1. Select randomly one of the individuals (say, $i$). The selection is done with uniform probability $1/N$, which does not depend on the individual’s fitness $w_i$.
-> 2. With probability $w_i/w_\max$, where $w_\max = \max\{w_i\}_{i=1}^N$ is the maximal fitness in the population, the selection is accepted. Otherwise, the procedure is repeated from step 1 (i.e., in the case of rejection, another selection attempt is made).
+> 1. Select randomly one of the individuals (say, $i$). The selection is done with uniform probability $1/n$, which does not depend on the individual’s fitness $w_i$.
+> 2. With probability $w_i/w_\max$, where $w_\max = \max\{w_i\}_{i=1}^n$ is the maximal fitness in the population, the selection is accepted. Otherwise, the procedure is repeated from step 1 (i.e., in the case of rejection, another selection attempt is made).
 
 For sampling with replacement the above algorithm can be directly applied.
 For sampling without replacement together with the set based rejection sampling, one might consider updating $w_\max$ whenever the element with the maximum weight has been selected.
@@ -185,8 +185,22 @@ The stochastic acceptance method works well when the weights are more or less un
 However, the performance degrades quickly when the weight is concentrated on one or only a few items.
 In this case, the alias method is used, which has been originally suggested by Walker [-@walker1974; -@walker1977] in the efficient formulation of @vose1991, which is also used by R in certain cases.
 @keithschwarz2011 gives a detailed introduction into this method.
+At a high level one takes the given weight distribution and reallocates weight above the average weight to other entries, keeping track of these via an alias table.
+The next steps are than almost the same as previously:
+
+> 1. Select randomly one of the individuals (say, $i$). The selection is done with uniform probability $1/n$, which does not depend on the individual’s fitness $w_i$.
+> 2. With probability $w_i/w_\mathrm{mean}$, where $w_\mathrm{mean} = \mathrm{mean}\{w_i\}_{i=1}^n$ is the average fitness in the population, the selection is accepted. Otherwise, the individual from the alias table is accepted.
+
+This algorithm can also be combined with set-based rejection sampling in the case of sampling without replacement.
 
 The final case would be high sampling rates without replacement.
 For this Algorithm A from @efraimidis2006 in the exponential formulation of Müller [-@R-wrswoR; -@muller2016] has been implemented.
+A very simple implementation of this method can be given in R directly:
+
+```{r}
+sample_exponential_rank <- function (size, prob) {
+  head(order(rexp(prob)/prob), size)
+}
+```
 
 ## Refernces
