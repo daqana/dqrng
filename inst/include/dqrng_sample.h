@@ -20,7 +20,9 @@
 #define DQRNG_SAMPLE_H 1
 
 #include <numeric>
+#include <limits>
 #include <queue>
+#include <stdexcept>
 #include <dqrng_generator.h>
 #include <dqrng_distribution.h>
 #include <minimal_int_set.h>
@@ -242,6 +244,35 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
   }
 }
 
+template<typename INT>
+struct weight_properties {
+  static_assert(std::is_integral<INT>::value && std::is_unsigned<INT>::value,
+                "Provided INT has the wrong type.");
+  double minimum{std::numeric_limits<double>::max()};
+  double maximum{0.0};
+  double sum{0.0};
+  INT non_zero_count{0};
+};
+
+template<typename INT, typename FVEC>
+inline weight_properties<INT> analyze_weights(FVEC prob) {
+  static_assert(std::is_integral<INT>::value && std::is_unsigned<INT>::value,
+                "Provided INT has the wrong type.");
+  static_assert(std::is_floating_point<typename FVEC::value_type>::value ||
+                std::is_reference<typename FVEC::value_type>::value,
+                "Provided FVEC has the wrong type.");
+  weight_properties<INT> properties;
+  for (auto element: prob) {
+    if (element < 0.0) throw std::runtime_error("Weights must be >= 0");
+    if (element == 0.0) continue;
+    properties.non_zero_count++;
+    properties.sum += element;
+    if (element > properties.maximum) properties.maximum = element;
+    if (element < properties.minimum) properties.minimum = element;
+  }
+  return properties;
+}
+
 template<typename VEC, typename INT, typename FVEC>
 inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool replace, FVEC prob, int offset = 0) {
   static_assert(std::is_integral<INT>::value && std::is_unsigned<INT>::value,
@@ -255,37 +286,34 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
                 "Provided FVEC has the wrong type.");
   if (n != INT(prob.size()))
     throw std::runtime_error("Argument requirements not fulfilled: n == prob.size()");
+  auto properties = analyze_weights<INT>(prob);
   if (replace || size <= 1) {
     if (n == 2)
       return dqrng::sample::biased_coin<VEC, INT>(rng, n, size, prob, offset, 1 + offset);
 
-    double prob_sum = std::accumulate(prob.begin(), prob.end(), 0.0);
-    double *max_prob = std::max_element(prob.begin(), prob.end());
     // https://stubner.me/post/2026-12-20-roulette-wheel-selection-for-dqrng-part-3/
-    if (size * *max_prob * n / prob_sum > size + n)
-      return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob, prob_sum, offset);
+    if (size * properties.maximum * n / properties.sum > size + n)
+      return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob, properties.sum, offset);
     else
-      return dqrng::sample::replacement_prob<VEC, INT>(rng, n, size, prob, *max_prob, offset);
+      return dqrng::sample::replacement_prob<VEC, INT>(rng, n, size, prob, properties.maximum, offset);
   } else {
-    if (!(n >= size))
-      throw std::runtime_error("Argument requirements not fulfilled: n >= size");
-    if (n < 2 * size)
+    if (properties.non_zero_count < size)
+      throw std::runtime_error("Too few positive weights.");
+    if (properties.non_zero_count / 2 < size || properties.minimum / properties.maximum < 1e-8) // check this factor
       return dqrng::sample::no_replacement_exp<VEC, INT>(rng, n, size, prob, offset);
 
-    double prob_sum = std::accumulate(prob.begin(), prob.end(), 0.0);
-    double *max_prob = std::max_element(prob.begin(), prob.end());
     if (n < 1000 * size) {// check this factor
       using set_t = dqrng::minimal_bit_set;
-      if (*max_prob * n / prob_sum < 3.)
-        return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, *max_prob, offset);
+      if (properties.maximum * n / properties.sum < 3.) // check this factor
+        return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
       else
-        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob, prob_sum, offset);
+        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob, properties.sum, offset);
     } else {
       using set_t = dqrng::minimal_hash_set<INT>;
-      if (*max_prob * n / prob_sum < 3.)
-        return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, *max_prob, offset);
+      if (properties.maximum * n / properties.sum < 3.) // check this factor
+        return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
       else
-        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob, prob_sum, offset);
+        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob, properties.sum, offset);
     }
   }
 }
