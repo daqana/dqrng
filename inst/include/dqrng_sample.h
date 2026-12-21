@@ -21,7 +21,6 @@
 
 #include <numeric>
 #include <queue>
-#include <Rcpp.h>
 #include <dqrng_generator.h>
 #include <dqrng_distribution.h>
 #include <minimal_int_set.h>
@@ -232,7 +231,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
     return dqrng::sample::replacement<VEC, INT>(rng, n, size, offset);
   } else {
     if (!(n >= size))
-      Rcpp::stop("Argument requirements not fulfilled: n >= size");
+      throw std::runtime_error("Argument requirements not fulfilled: n >= size");
     if (n < 2 * size) {
       return dqrng::sample::no_replacement_shuffle<VEC, INT>(rng, n, size, offset);
     } else if (n < 1000 * size) {
@@ -255,7 +254,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
                 std::is_reference<typename FVEC::value_type>::value,
                 "Provided FVEC has the wrong type.");
   if (n != INT(prob.size()))
-    Rcpp::stop("Argument requirements not fulfilled: n == prob.size()");
+    throw std::runtime_error("Argument requirements not fulfilled: n == prob.size()");
   if (replace || size <= 1) {
     if (n == 2)
       return dqrng::sample::biased_coin<VEC, INT>(rng, n, size, prob, offset, 1 + offset);
@@ -269,7 +268,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
       return dqrng::sample::replacement_prob<VEC, INT>(rng, n, size, prob, *max_prob, offset);
   } else {
     if (!(n >= size))
-      Rcpp::stop("Argument requirements not fulfilled: n >= size");
+      throw std::runtime_error("Argument requirements not fulfilled: n >= size");
     if (n < 2 * size)
       return dqrng::sample::no_replacement_exp<VEC, INT>(rng, n, size, prob, offset);
 
