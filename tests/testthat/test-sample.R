@@ -230,7 +230,6 @@ test_that("error cases unweighted", {
     # -10 is treated as a one-element vector by dqsample but not by dqsample.int
     expect_error(dqsample(-10, 20), "Argument requirements not fulfilled: n >= size")
     expect_error(dqsample.int(-10, 20), "Argument requirements not fulfilled: n > 0 && size >= 0")
-
     skip_if(.Machine$sizeof.pointer <= 4, "No long-vector support")
     expect_error(dqsample(1e10, -20), "Argument requirements not fulfilled: n > 0 && size >= 0")
 })
@@ -244,4 +243,18 @@ test_that("error cases weighted", {
     expect_error(dqsample(10, 20, prob = 1:10), "Too few positive weights.")
     expect_error(dqsample(15, 12, prob = c(1:10, rep.int(0, 5))), "Too few positive weights.")
     expect_error(dqsample(10, 20, prob = 1:20), "n == length(prob) is not TRUE", fixed = TRUE)
+})
+
+test_that("special cases", {
+  v <- dqsample(10, 0)
+  expect_equal(length(v), 0L)
+  expect_type(v, "integer")
+  v <- dqsample(10, 0, prob = 1:10)
+  expect_equal(length(v), 0L)
+  expect_type(v, "integer")
+
+  skip_if(.Machine$sizeof.pointer <= 4, "No long-vector support")
+  v <- dqsample(1e10, 0)
+  expect_equal(length(v), 0L)
+  expect_type(v, "double")
 })
