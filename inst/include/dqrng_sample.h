@@ -58,9 +58,9 @@ inline VEC biased_coin(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC
   // smaller probability scaled by 2^64 in order to compare directly with RNG output
   uint64_t p;
   if (prob[0] <= prob[1])
-    p = 0x1p64 * prob[0] / (prob[0] + prob[1]);
+    p = 0x1p64 * (prob[0] / prob[1]) / (prob[0] / prob[1] + 1.0);
   else {
-    p = 0x1p64 * prob[1] / (prob[0] + prob[1]);
+    p = 0x1p64 * (prob[1] / prob[0]) / (1.0 + prob[1] / prob[0]);
     std::swap(head, tail);
   }
   std::generate(result.begin(), result.end(),
