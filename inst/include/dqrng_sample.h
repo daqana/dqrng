@@ -115,8 +115,8 @@ inline std::vector<std::pair<double,INT>> create_alias_table(INT n, FVEC prob, d
     low.pop();
   }
   while (!high.empty()) {
-    prob_alias[high.front()].first = 1.0;
-    high.pop();
+    prob_alias[high.front()].first = 1.0; // # nocov
+    high.pop();                           // # nocov
   }
   return prob_alias;
 }
