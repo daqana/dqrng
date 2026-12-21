@@ -39,7 +39,7 @@ inline VEC replacement(dqrng::random_64bit_generator &rng, INT n, INT size, int 
 }
 
 template<typename VEC, typename INT>
-inline VEC fair_coin(dqrng::random_64bit_generator &rng, INT n, INT size, int head, int tail) {
+inline VEC fair_coin(dqrng::random_64bit_generator &rng, INT size, int head, int tail) {
   VEC result(size);
   INT k = 0;
   while (k < size) {
@@ -53,7 +53,7 @@ inline VEC fair_coin(dqrng::random_64bit_generator &rng, INT n, INT size, int he
 
 
 template<typename VEC, typename INT, typename FVEC>
-inline VEC biased_coin(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, int head, int tail) {
+inline VEC biased_coin(dqrng::random_64bit_generator &rng, INT size, FVEC prob, int head, int tail) {
   VEC result(size);
 
   // smaller probability scaled by 2^64 in order to compare directly with RNG output
@@ -231,7 +231,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
     return VEC(0);
   if (replace || size == 1) {
     if (n == 2)
-      return dqrng::sample::fair_coin<VEC, INT>(rng, n, size, offset, 1 + offset);
+      return dqrng::sample::fair_coin<VEC, INT>(rng, size, offset, 1 + offset);
 
     return dqrng::sample::replacement<VEC, INT>(rng, n, size, offset);
   } else {
@@ -300,7 +300,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
     throw std::runtime_error("Too few positive weights.");
   if (replace || size == 1) {
     if (n == 2)
-      return dqrng::sample::biased_coin<VEC, INT>(rng, n, size, prob, offset, 1 + offset);
+      return dqrng::sample::biased_coin<VEC, INT>(rng, size, prob, offset, 1 + offset);
 
     // https://stubner.me/post/2026-12-20-roulette-wheel-selection-for-dqrng-part-3/
     if (n / properties.scaled_sum > 1 + static_cast<double>(n) / static_cast<double>(size))
