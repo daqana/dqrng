@@ -88,12 +88,12 @@ inline VEC replacement_prob(dqrng::random_64bit_generator &rng, INT n, INT size,
 
 // create table for alias method (Walker/Voss)
 template<typename INT, typename FVEC>
-inline std::vector<std::pair<double,INT>> create_alias_table(INT n, FVEC prob, double prob_sum) {
+inline std::vector<std::pair<double,INT>> create_alias_table(INT n, FVEC prob, double prob_scaled_sum, double prob_max) {
   std::vector<std::pair<double,INT>> prob_alias(n);
   std::queue<INT> high;
   std::queue<INT> low;
   for(INT i = 0; i < n; ++i) {
-    prob_alias[i].first = prob[i] * n / prob_sum;
+    prob_alias[i].first = (prob[i] / prob_max) * n / prob_scaled_sum;
     if (prob_alias[i].first < 1.0)
       low.push(i);
     else
@@ -123,9 +123,9 @@ inline std::vector<std::pair<double,INT>> create_alias_table(INT n, FVEC prob, d
 
 // alias method (Walker/Voss)
 template<typename VEC, typename INT, typename FVEC>
-inline VEC replacement_alias(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, double prob_sum, int offset) {
+inline VEC replacement_alias(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, double prob_scaled_sum, double prob_max, int offset) {
   VEC result(size);
-  std::vector<std::pair<double,INT>> prob_alias = create_alias_table(n, prob, prob_sum);
+  std::vector<std::pair<double,INT>> prob_alias = create_alias_table(n, prob, prob_scaled_sum, prob_max);
   std::generate(result.begin(), result.end(),
                 [&n, &prob_alias, &rng, &offset] () {
                   INT index = rng(n);
@@ -203,9 +203,9 @@ inline VEC no_replacement_prob_set(dqrng::random_64bit_generator &rng, INT n, IN
 
 // set-based rejection sampling with alias selection
 template<typename VEC, typename INT, typename SET, typename FVEC>
-inline VEC no_replacement_alias_set(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, double prob_sum, int offset) {
+inline VEC no_replacement_alias_set(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, double prob_scaled_sum, double prob_max, int offset) {
   VEC result(size);
-  std::vector<std::pair<double,INT>> prob_alias = create_alias_table(n, prob, prob_sum);
+  std::vector<std::pair<double,INT>> prob_alias = create_alias_table(n, prob, prob_scaled_sum, prob_max);
   SET elems(n, size);
   for (INT i = 0; i < size; ++i) {
     INT v;
@@ -253,7 +253,7 @@ struct weight_properties {
                 "Provided INT has the wrong type.");
   double minimum{std::numeric_limits<double>::max()};
   double maximum{0.0};
-  double sum{0.0};
+  double scaled_sum{0.0};
   INT non_zero_count{0};
 };
 
@@ -270,9 +270,13 @@ inline weight_properties<INT> analyze_weights(FVEC prob) {
       throw std::runtime_error("Weights must be finite and >= 0");
     if (element == 0.0) continue;
     properties.non_zero_count++;
-    properties.sum += element;
     if (element > properties.maximum) properties.maximum = element;
     if (element < properties.minimum) properties.minimum = element;
+  }
+  if (properties.maximum == 0.0) return properties;
+  for (auto element: prob) {
+    if (element == 0.0) continue;
+    properties.scaled_sum += element / properties.maximum;
   }
   return properties;
 }
@@ -300,8 +304,8 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
       return dqrng::sample::biased_coin<VEC, INT>(rng, n, size, prob, offset, 1 + offset);
 
     // https://stubner.me/post/2026-12-20-roulette-wheel-selection-for-dqrng-part-3/
-    if (size * properties.maximum * n / properties.sum > size + n)
-      return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob, properties.sum, offset);
+    if (n / properties.scaled_sum > 1 + static_cast<double>(n) / static_cast<double>(size))
+      return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
     else
       return dqrng::sample::replacement_prob<VEC, INT>(rng, n, size, prob, properties.maximum, offset);
   } else {
@@ -312,16 +316,16 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
 
     if (n < 1000 * size) {// check this factor
       using set_t = dqrng::minimal_bit_set;
-      if (properties.maximum * n / properties.sum < 3.) // check this factor
+      if (n / properties.scaled_sum < 3.) // check this factor
         return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
       else
-        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob, properties.sum, offset);
+        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
     } else {
       using set_t = dqrng::minimal_hash_set<INT>;
-      if (properties.maximum * n / properties.sum < 3.) // check this factor
+      if (n / properties.scaled_sum < 3.) // check this factor
         return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
       else
-        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob, properties.sum, offset);
+        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
     }
   }
 }
