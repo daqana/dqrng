@@ -303,10 +303,10 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
       return dqrng::sample::biased_coin<VEC, INT>(rng, size, prob, offset, 1 + offset);
 
     // https://stubner.me/post/2026-12-20-roulette-wheel-selection-for-dqrng-part-3/
-    if (n / properties.scaled_sum > 1 + static_cast<double>(n) / static_cast<double>(size))
-      return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
-    else
+    if (static_cast<double>(n) / properties.scaled_sum < 1.0 + static_cast<double>(n) / static_cast<double>(size))
       return dqrng::sample::replacement_prob<VEC, INT>(rng, n, size, prob, properties.maximum, offset);
+    else
+      return dqrng::sample::replacement_alias<VEC, INT>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
   } else {
     if (properties.non_zero_count < size)
       throw std::runtime_error("Too few positive weights.");
@@ -315,13 +315,13 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
 
     if (n / 1000 < size) {// check this factor
       using set_t = dqrng::minimal_bit_set;
-      if (n / properties.scaled_sum < 3.) // check this factor
+      if (static_cast<double>(n) / properties.scaled_sum < 1.0 + static_cast<double>(n) / static_cast<double>(size)) // check this factor
         return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
       else
         return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
     } else {
       using set_t = dqrng::minimal_hash_set<INT>;
-      if (n / properties.scaled_sum < 3.) // check this factor
+      if (static_cast<double>(n) / properties.scaled_sum < 1.0 + static_cast<double>(n) / static_cast<double>(size)) // check this factor
         return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
       else
         return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
