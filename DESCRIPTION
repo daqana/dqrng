@@ -26,7 +26,7 @@ Description: Several fast random number generators are provided as C++
   are included. The Ziggurat algorithm originally proposed by Marsaglia and
   Tsang (2000 <doi:10.18637/jss.v005.i08>) in the reformulation of
   McFarland (2016 <doi:10.1080/00949655.2015.1060234>) is used for normal,
-  log-normal, and exponential random draws. The gama distribution uses the
+  log-normal, and exponential random draws. The gamma distribution uses the
   algorithm by Marsaglia and Tsang (2000 <doi:10.1145/358407.358414>)
   The fast sampling methods support unweighted sampling both with and without
   replacement. These functions are exported to R and as a C++ interface and are
@@ -39,12 +39,10 @@ Depends: R (>= 3.5.0)
 Imports: Rcpp (>= 0.12.16)
 LinkingTo: Rcpp, sitmo (>= 2.0.0)
 Suggests:
-    BH,
     testthat,
     knitr,
     rmarkdown,
     mvtnorm (>= 1.2-3),
-    bench,
     sitmo
 VignetteBuilder: knitr
 URL: https://daqana.github.io/dqrng/, https://github.com/daqana/dqrng
