@@ -1,4 +1,4 @@
-@article{bentley1987,
+@article{bentleyProgrammingPearlsSample1987,
   title = {Programming Pearls: A Sample of Brilliance},
   shorttitle = {Programming Pearls},
   author = {Bentley, Jon and Floyd, Bob},
@@ -16,7 +16,7 @@
   file = {/home/ralf/Documents/Zotero/Bentley_Floyd/Bentley_Floyd_1987_Programming pearls.pdf}
 }
 
-@article{blackman2021,
+@article{blackmanScrambledLinearPseudorandom2021,
   title = {Scrambled {{Linear Pseudorandom Number Generators}}},
   author = {Blackman, David and Vigna, Sebastiano},
   year = 2021,
@@ -37,7 +37,7 @@
   file = {/home/ralf/Documents/Zotero/Blackman_Vigna/Blackman_Vigna_2018_Scrambled Linear Pseudorandom Number Generators.pdf;/home/ralf/Documents/Zotero/Blackman_Vigna/Blackman_Vigna_2019_Scrambled Linear Pseudorandom Number Generators.pdf;/home/ralf/Documents/Zotero/Blackman_Vigna/Blackman_Vigna_2021_Scrambled Linear Pseudorandom Number Generators.pdf;/home/ralf/Zotero/storage/A4JNZH9I/1805.html}
 }
 
-@article{efraimidis2006,
+@article{efraimidisWeightedRandomSampling2006,
   title = {Weighted Random Sampling with a Reservoir},
   author = {Efraimidis, Pavlos S. and Spirakis, Paul G.},
   year = 2006,
@@ -54,7 +54,7 @@
   file = {/home/ralf/Documents/Zotero/Efraimidis_Spirakis_2006_Weighted random sampling with a reservoir.pdf}
 }
 
-@misc{keithschwarz2011,
+@misc{keithschwarzDartsDiceCoins2011,
   title = {Darts, {{Dice}}, and {{Coins}}},
   author = {{Keith Schwarz}},
   year = 2011,
@@ -63,7 +63,7 @@
   urldate = {2023-09-07}
 }
 
-@article{lipowski2012,
+@article{lipowskiRoulettewheelSelectionStochastic2012,
   title = {Roulette-Wheel Selection via Stochastic Acceptance},
   author = {Lipowski, Adam and Lipowska, Dorota},
   year = 2012,
@@ -84,21 +84,6 @@
   file = {/home/ralf/Documents/Zotero/Lipowski_Lipowska_2012_Roulette-wheel selection via stochastic acceptance.pdf;/home/ralf/Zotero/storage/WLTX3HLD/1109.html}
 }
 
-@article{marsaglia2000,
-  title = {The {{Ziggurat Method}} for {{Generating Random Variables}}},
-  author = {Marsaglia, George and Tsang, Wai Wan},
-  year = 2000,
-  journal = {Journal of Statistical Software},
-  volume = {5},
-  number = {8},
-  issn = {1548-7660},
-  doi = {10.18637/jss.v005.i08},
-  url = {http://www.jstatsoft.org/v05/i08/},
-  urldate = {2018-06-14},
-  langid = {english},
-  file = {/home/ralf/Documents/Zotero/Marsaglia_Tsang/Marsaglia_Tsang_2000_The Ziggurat Method for Generating Random Variables2.pdf;/home/ralf/Zotero/storage/UQGB4P7C/v005i08.html}
-}
-
 @article{marsagliaSimpleMethodGenerating2000,
   title = {A Simple Method for Generating Gamma Variables},
   author = {Marsaglia, George and Tsang, Wai Wan},
@@ -115,6 +100,21 @@
   abstract = {We offer a procedure for generating a gamma variate as the cube of a suitably scaled normal variate. It is fast and simple, assuming one has a fast way to generate normal variables. In brief: generate a normal variate               x               and a uniform variate               U               until In (               U               ){$<$}0.5               x               2               +               d               -               dv               +               d               ln(               v               ), then return               dv               . Here, the gamma parameter is {$\alpha$} {$\geq$} 1, and               v               = (1 +               x               / *** with               d               = {$\alpha$} - 1/3. The efficiency is high, exceeding 0.951, 0.981, 0.992, 0.996 at {$\alpha$} = 1,2,4,8. The procedure can be made to run faster by means of a simple squeeze that avoids the two logarithms most of the time; return               dv               if               U               {$<$} 1-0.0331               x               4               . We give a short C program for any {$\alpha$} {$\geq$} 1, and show how to boost an {$\alpha$} {$<$}1 into an {$\alpha$} {$>$} 1. The gamma procedure is particularly fst for C implementation if the normal variate is generated in-line, via the \#define feature. We include such an inline version, based on our ziggurat method. With it, and an inline uniform generator, gamma variates can be produced in 400MHz CPUs at better than 1.3 million per second, with the parameter {$\alpha$} changing from call to call.},
   langid = {english},
   file = {/home/ralf/Documents/Zotero/IT/dqrng/Marsaglia and Tsang - 2000 - A simple method for generating gamma variables.pdf}
+}
+
+@article{marsagliaZigguratMethodGenerating2000,
+  title = {The {{Ziggurat Method}} for {{Generating Random Variables}}},
+  author = {Marsaglia, George and Tsang, Wai Wan},
+  year = 2000,
+  journal = {Journal of Statistical Software},
+  volume = {5},
+  number = {8},
+  issn = {1548-7660},
+  doi = {10.18637/jss.v005.i08},
+  url = {http://www.jstatsoft.org/v05/i08/},
+  urldate = {2018-06-14},
+  langid = {english},
+  file = {/home/ralf/Documents/Zotero/Marsaglia_Tsang/Marsaglia_Tsang_2000_The Ziggurat Method for Generating Random Variables2.pdf;/home/ralf/Zotero/storage/UQGB4P7C/v005i08.html}
 }
 
 @article{mcfarlandModifiedZigguratAlgorithm2016,
@@ -134,7 +134,7 @@
   file = {/home/ralf/Documents/Zotero/IT/dqrng/McFarland - 2016 - A modified ziggurat algorithm for generating exponentially and normally distributed pseudorandom num.pdf}
 }
 
-@misc{muller2016,
+@misc{mullerAcceleratingWeightedRandom2016,
   title = {Accelerating Weighted Random Sampling without Replacement},
   author = {M{\"u}ller, Kirill},
   year = 2016,
@@ -144,7 +144,7 @@
   file = {/home/ralf/Documents/Zotero/Müller/Müller_Accelerating weighted random sampling without replacement.pdf}
 }
 
-@misc{oneill2014,
+@misc{oneillPCGFamilySimple2014,
   title = {{{PCG}}: {{A Family}} of {{Simple Fast Space-Efficient Statistically Good Algorithms}} for {{Random Number Generation}}},
   author = {O'Neill, Melissa},
   year = 2014,
@@ -155,7 +155,18 @@
   file = {/home/ralf/Documents/Zotero/O'Neill/O'Neill_2014_PCG.pdf}
 }
 
-@inproceedings{salmon2011,
+@misc{pulkkinenApproximatingStandardUniform2020,
+  title = {Approximating the Standard Uniform Distribution by Floating Point Numbers},
+  author = {Pulkkinen, Pekka},
+  year = 2020,
+  url = {https://github.com/pekkizen/prng/wiki/uniFloats},
+  urldate = {2026-12-10},
+  abstract = {This article presents,     how to discretize the standard uniform distribution by floating-point numbers,     the concept of the Complete Uniform Distribution of Floating-point numbers in [0, 1),     the concept of the perfect random floating-point number generator,     the method of Random Bisection to draw random numbers from the complete uniform distribution,     the modification of the Random Bisection method for rounding "real numbers",     the equivalence of the Random Bisection method and the perfect random floating-point number generator,     three different rounding methods producing the same result,     the effect of rounding in probabilities and distributions and     a set of fast functions, which partly or fully implement the Random Bisection method.},
+  langid = {english},
+  file = {/home/ralf/Zotero/storage/WUX9I9ZK/uniFloats.html}
+}
+
+@inproceedings{salmonParallelRandomNumbers2011,
   title = {Parallel {{Random Numbers}}: {{As Easy As}} 1, 2, 3},
   shorttitle = {Parallel {{Random Numbers}}},
   booktitle = {Proceedings of 2011 {{International Conference}} for {{High Performance Computing}}, {{Networking}}, {{Storage}} and {{Analysis}}},
@@ -176,15 +187,15 @@
   file = {/home/ralf/Documents/Zotero/Salmon et al/Salmon et al_2011_Parallel Random Numbers.pdf}
 }
 
-@misc{UniFloats,
-  title = {Approximating the Standard Uniform Distribution by Floating Point Numbers},
-  author = {{Pekka Pulkkinen}},
-  year = 2020,
-  url = {https://github.com/pekkizen/prng/wiki/uniFloats},
-  urldate = {2026-12-10},
-  abstract = {This article presents,     how to discretize the standard uniform distribution by floating-point numbers,     the concept of the Complete Uniform Distribution of Floating-point numbers in [0, 1),     the concept of the perfect random floating-point number generator,     the method of Random Bisection to draw random numbers from the complete uniform distribution,     the modification of the Random Bisection method for rounding "real numbers",     the equivalence of the Random Bisection method and the perfect random floating-point number generator,     three different rounding methods producing the same result,     the effect of rounding in probabilities and distributions and     a set of fast functions, which partly or fully implement the Random Bisection method.},
-  langid = {english},
-  file = {/home/ralf/Zotero/storage/WUX9I9ZK/uniFloats.html}
+@misc{vieiraGumbelMaxTrickWeighted2014,
+  title = {Gumbel-{{Max Trick}} and {{Weighted Reservoir Sampling}}},
+  author = {Vieira, Tim},
+  year = 2014,
+  month = aug,
+  journal = {Graduate Descent},
+  url = {https://timvieira.github.io/blog/gumbel-max-trick-and-weighted-reservoir-sampling/},
+  urldate = {2026-12-23},
+  file = {/home/ralf/Zotero/storage/3G6WB2ZS/gumbel-max-trick-and-weighted-reservoir-sampling.html}
 }
 
 @misc{vignaScrambledMultiplywithCarryPseudorandom2026,
@@ -205,7 +216,7 @@
   file = {/home/ralf/Documents/Zotero/Vigna - 2026 - Scrambled Multiply-with-Carry Pseudorandom Number Generators.pdf;/home/ralf/Zotero/storage/BGRN6M32/2610.html}
 }
 
-@article{vose1991,
+@article{voseLinearAlgorithmGenerating1991,
   title = {A Linear Algorithm for Generating Random Numbers with a given Distribution},
   author = {Vose, M.D.},
   year = 1991,
@@ -221,22 +232,7 @@
   file = {/home/ralf/Documents/Zotero/Vose/Vose_1991_A linear algorithm for generating random numbers with a given distribution.pdf}
 }
 
-@article{walker1974,
-  title = {New Fast Method for Generating Discrete Random Numbers with Arbitrary Frequency Distributions},
-  author = {Walker, Alastair J.},
-  year = 1974,
-  journal = {Electronics Letters},
-  volume = {10},
-  number = {8},
-  pages = {127},
-  issn = {00135194},
-  doi = {10.1049/el:19740097},
-  url = {https://digital-library.theiet.org/content/journals/10.1049/el_19740097},
-  urldate = {2023-09-07},
-  langid = {english}
-}
-
-@article{walker1977,
+@article{walkerEfficientMethodGenerating1977,
   title = {An {{Efficient Method}} for {{Generating Discrete Random Variables}} with {{General Distributions}}},
   author = {Walker, Alastair J.},
   year = 1977,
@@ -251,4 +247,36 @@
   urldate = {2023-09-07},
   langid = {english},
   file = {/home/ralf/Documents/Zotero/Walker_1977_An Efficient Method for Generating Discrete Random Variables with General.pdf}
+}
+
+@article{walkerNewFastMethod1974,
+  title = {New Fast Method for Generating Discrete Random Numbers with Arbitrary Frequency Distributions},
+  author = {Walker, Alastair J.},
+  year = 1974,
+  journal = {Electronics Letters},
+  volume = {10},
+  number = {8},
+  pages = {127},
+  issn = {00135194},
+  doi = {10.1049/el:19740097},
+  url = {https://digital-library.theiet.org/content/journals/10.1049/el_19740097},
+  urldate = {2023-09-07},
+  langid = {english}
+}
+
+@article{yellottRelationshipLucesChoice1977,
+  title = {The Relationship between {{Luce}}'s {{Choice Axiom}}, {{Thurstone}}'s {{Theory}} of {{Comparative Judgment}}, and the Double Exponential Distribution},
+  author = {Yellott, John I.},
+  year = 1977,
+  month = apr,
+  journal = {Journal of Mathematical Psychology},
+  volume = {15},
+  number = {2},
+  pages = {109--144},
+  issn = {0022-2496},
+  doi = {10.1016/0022-2496(77)90026-8},
+  url = {https://www.sciencedirect.com/science/article/pii/0022249677900268},
+  urldate = {2026-12-23},
+  abstract = {Holman and Marley have shown that Thurstone's Case V model becomes equivalent to the Choice Axiom if its discriminal processes are assumed to be independent double exponential random variables instead of normal ones. It is shown here that for pair comparisons, this representation is not unique; other discriminal process distributions (specifiable only in terms of their characteristic functions) also yield a model equivalent to the Choice Axiom. However, none of these models is equivalent to the Choice Axiom for triple comparisons: There the double exponential representation is unique. It is also shown that within the framework of Thurstone's theory, the double exponential distribution, and hence the Choice Axiom, is implied by a weaker assumption, called ``invariance under uniform expansions of the choice set.''},
+  file = {/home/ralf/Zotero/storage/8DLYEZYP/0022249677900268.html}
 }

@@ -30,16 +30,16 @@ Support for the following 64bit RNGs is currently included:
 
 * **pcg64**
 The default 64 bit variant from the PCG family developed by Melissa O'Neill.
-See @oneill2014 and https://www.pcg-random.org/ for more details.
+See @oneillPCGFamilySimple2014 and https://www.pcg-random.org/ for more details.
 * **Xoroshiro128++** and **Xoshiro256++**
 RNGs developed by David Blackman and Sebastiano Vigna.
-See @blackman2021 and https://prng.di.unimi.it/ for more details.
+See @blackmanScrambledLinearPseudorandom2021 and https://prng.di.unimi.it/ for more details.
 The older generators Xoroshiro128+ and Xoshiro256+ should be used only for backwards compatibility.
 * **MWC192X**
 A scrambled multiply-with-carry generator developed by @vignaScrambledMultiplywithCarryPseudorandom2026.
 See https://prng.di.unimi.it/ for more details.
 * **Threefry**
-The 64 bit version of the 20 rounds Threefry engine [@salmon2011] as provided by the package 'sitmo'.
+The 64 bit version of the 20 rounds Threefry engine [@salmonParallelRandomNumbers2011] as provided by the package 'sitmo'.
 
 Of these RNGs Xoroshiro128++ is used as default since it is fast, small and has good statistical properties.
 
@@ -344,7 +344,7 @@ boost_pcg_rnorm(10)
 system.time(boost_pcg_rnorm(1e7))
 ```
 
-This is quite fast since `boost::random::normal_distribution` uses the fast Ziggurat algorithm [@marsaglia2000].
+This is quite fast since `boost::random::normal_distribution` uses the fast Ziggurat algorithm [@marsagliaZigguratMethodGenerating2000].
 For some applications it is necessary to draw random numbers from multiple distributions with varying parameters.
 The following function uses a binomial distribution (from `boost.random`) as well as the normal distribution from `dqrng`.
 The parameters of the distributions are adjusted for every draw using `<distribution>::param_type`:

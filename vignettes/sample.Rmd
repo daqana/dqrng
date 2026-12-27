@@ -1,9 +1,9 @@
 ---
 title: "Fast sampling methods"
 author: "Ralf Stubner"
-date: "2026-12-16"
+date: "2026-12-27"
 output: rmarkdown::html_vignette
-bibliography: ../inst/REFERENCES.bib
+bibliography: [../inst/REFERENCES.bib, packages.bib]
 vignette: >
   %\VignetteIndexEntry{Fast sampling methods}
   %\VignetteEngine{knitr::rmarkdown}
@@ -14,9 +14,7 @@ vignette: >
 
 
 
-Random sampling from a fixed set is used in many areas of statistical computing.
-The performance of this operation can be critical, especially when the sampled set is large.
-The fast RNGs provided in this package make very fast sampling possible when combined with suitably fast algorithms.
+Random sampling from a fixed set is used in many areas of statistical computing. The performance of this operation can be critical, especially when the sampled set is large. The fast RNGs provided in this package make very fast sampling possible when combined with suitably fast algorithms.
 
 ## Benchmarks
 
@@ -39,19 +37,16 @@ knitr::kable(bm[, 1:5])
 
 |expression                                    |     min|  median|   itr/sec| mem_alloc|
 |:---------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE)           | 307.4µs| 349.6µs|  2473.740|    39.1KB|
-|sample.int(10000 * n, size, replace = TRUE)   | 677.5µs| 792.2µs|  1161.576|    78.2KB|
-|dqsample.int(n, size, replace = TRUE)         |  50.5µs|  66.9µs| 12968.986|    39.1KB|
-|dqsample.int(10000 * n, size, replace = TRUE) |  57.4µs|  68.4µs| 12487.263|    78.2KB|
-
-
-
+|sample.int(n, size, replace = TRUE)           |   307µs| 406.7µs|  1983.789|    39.1KB|
+|sample.int(10000 * n, size, replace = TRUE)   | 677.3µs| 834.4µs|  1115.969|    78.2KB|
+|dqsample.int(n, size, replace = TRUE)         |  49.2µs|  51.6µs| 16012.401|    39.1KB|
+|dqsample.int(10000 * n, size, replace = TRUE) |  57.4µs|  60.4µs| 13705.779|    78.2KB|
 
 
 
 Note that sampling from `10^10` integers triggers "[long-vector support](https://stat.ethz.ch/R-manual/R-devel/library/base/html/LongVectors.html)" in R.
 
-When sampling _without_ replacement one has to consider an appropriate algorithm for making sure that no entry is repeated. When more than 50% of the population are sampled, dqrng shuffles an appropriate part of the full list and returns that. The algorithm used in R is similar but dqrng has the edge with respect to performance:
+When sampling *without* replacement one has to consider an appropriate algorithm for making sure that no entry is repeated. When more than 50% of the population are sampled, dqrng shuffles an appropriate part of the full list and returns that. The algorithm used in R is similar but dqrng has the edge with respect to performance:
 
 
 ``` r
@@ -68,8 +63,8 @@ knitr::kable(bm[, 1:5])
 
 |expression            |    min| median|  itr/sec| mem_alloc|
 |:---------------------|------:|------:|--------:|---------:|
-|sample.int(n, size)   |   58ms| 67.3ms| 14.42876|     6.1MB|
-|dqsample.int(n, size) | 16.5ms| 19.1ms| 48.05866|     6.1MB|
+|sample.int(n, size)   | 55.9ms|   63ms| 15.84276|     6.1MB|
+|dqsample.int(n, size) | 13.8ms| 16.6ms| 58.63540|     6.1MB|
 
 
 
@@ -89,11 +84,11 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                          |      min|   median|   itr/sec| mem_alloc|
-|:-----------------------------------|--------:|--------:|---------:|---------:|
-|sample.int(n, size)                 |   1.15ms|   2.37ms|  392.8078|    3.85MB|
-|sample.int(n, size, useHash = TRUE) | 479.77µs| 660.07µs| 1199.6141|  167.16KB|
-|dqsample.int(n, size)               | 162.63µs| 186.94µs| 4532.7868|   39.11KB|
+|expression                          |     min|   median|   itr/sec| mem_alloc|
+|:-----------------------------------|-------:|--------:|---------:|---------:|
+|sample.int(n, size)                 |   1.1ms|   1.65ms|  523.3639|    3.85MB|
+|sample.int(n, size, useHash = TRUE) | 479.2µs| 733.66µs| 1205.6887|  167.16KB|
+|dqsample.int(n, size)               | 160.5µs| 187.22µs| 4610.0628|   39.11KB|
 
 
 
@@ -113,15 +108,15 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                          |      min|   median|    itr/sec| mem_alloc|
-|:-----------------------------------|--------:|--------:|----------:|---------:|
-|sample.int(n, size)                 | 486.36µs| 831.08µs|   1079.899|    3.81MB|
-|sample.int(n, size, useHash = TRUE) |  12.31µs|  14.55µs|  50486.375|    1.48KB|
-|dqsample.int(n, size)               |   5.17µs|   6.02µs| 119953.914|      448B|
+|expression                          |      min|  median|     itr/sec| mem_alloc|
+|:-----------------------------------|--------:|-------:|-----------:|---------:|
+|sample.int(n, size)                 | 494.68µs|  1.03ms|    668.3638|    3.81MB|
+|sample.int(n, size, useHash = TRUE) |  12.16µs| 14.71µs|  57585.4533|    1.48KB|
+|dqsample.int(n, size)               |   5.01µs|  5.68µs| 143972.7679|      448B|
 
 
 
-For larger sampling ranges R uses the hashset by default, though `dqsample.int`  is still faster:
+For larger sampling ranges R uses the hashset by default, though `dqsample.int` is still faster:
 
 
 ``` r
@@ -138,16 +133,12 @@ knitr::kable(bm[, 1:5])
 
 |expression            |     min|  median|   itr/sec| mem_alloc|
 |:---------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size)   | 14.12ms| 16.34ms|  58.85994|    1.76MB|
-|dqsample.int(n, size) |  1.96ms|  3.33ms| 241.92349|   781.3KB|
+|sample.int(n, size)   | 11.55ms| 15.56ms|  63.99049|    1.76MB|
+|dqsample.int(n, size) |  1.68ms|  2.65ms| 286.37121|   781.3KB|
 
 
 
-The case of of weighted sampling is more complicated.
-In addition to with or without replacement, one also has to consider the distribution of weights:
-Is it fairly even as produced by `dqrunif()`?
-Or is the weight concentrated in one or only a few possibilities?
-Here only a few examples for weighted sampling both with replacement:
+The case of of weighted sampling is more complicated. In addition to with or without replacement, one also has to consider the distribution of weights: Is it fairly even as produced by `dqrunif()`? Or is the weight concentrated in one or only a few possibilities? Here only a few examples for weighted sampling both with replacement:
 
 
 ``` r
@@ -162,10 +153,10 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                                         |     min| median|  itr/sec| mem_alloc|
-|:--------------------------------------------------|-------:|------:|--------:|---------:|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 28.24ms| 31.2ms|  32.0072|    11.5MB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) |  5.17ms| 6.43ms| 155.7505|    39.1KB|
+|expression                                         |     min|  median|   itr/sec| mem_alloc|
+|:--------------------------------------------------|-------:|-------:|---------:|---------:|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 26.07ms| 32.16ms|  32.55126|    11.5MB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) |  5.73ms|  6.56ms| 148.73090|    39.1KB|
 
 
 
@@ -183,8 +174,8 @@ knitr::kable(bm[, 1:5])
 
 |expression                         |    min| median|     itr/sec| mem_alloc|
 |:----------------------------------|------:|------:|-----------:|---------:|
-|sample.int(n, size, prob = prob)   | 25.04s| 25.04s|   0.0399311|    11.5MB|
-|dqsample.int(n, size, prob = prob) | 5.53ms| 6.86ms| 146.6848158|    39.1KB|
+|sample.int(n, size, prob = prob)   | 21.56s| 21.56s|   0.0463918|    11.5MB|
+|dqsample.int(n, size, prob = prob) | 6.03ms| 7.19ms| 134.6852017|    39.1KB|
 
 
 
@@ -208,11 +199,10 @@ knitr::kable(bm[, 1:5])
 
 |expression                                         |     min|  median|   itr/sec| mem_alloc|
 |:--------------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE)                | 219.9µs| 282.4µs|  3076.733|    39.1KB|
-|dqsample.int(n, size, replace = TRUE)              |    20µs|  21.6µs| 35464.063|    39.1KB|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 147.5µs|   165µs|  5580.372|    39.1KB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) |  38.7µs|    43µs| 17620.748|    39.1KB|
-
+|sample.int(n, size, replace = TRUE)                | 219.7µs| 250.7µs|  3503.351|    39.1KB|
+|dqsample.int(n, size, replace = TRUE)              |  20.6µs|  24.7µs| 28724.543|    39.1KB|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 118.8µs| 133.1µs|  6672.065|    39.1KB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) |  38.9µs|  42.1µs| 19765.299|    39.1KB|
 
 
 
@@ -249,25 +239,36 @@ no_replace_set <- function(n, size) {
 }
 ```
 
-Here `elems.insert(v)` returns `TRUE` if the insert was successful, i.e. `v` was not in `elems` before, and `FALSE` otherwise. There are different strategies for implementing such a set. For intermediate sampling rates (currently between 0.1% and 50%) dqrng uses a bitset, i.e. a vector of `n` bits each representing one of the possible values. For lower sampling rates the memory usage of this algorithm is to expensive, which is why a hashset^[For the specialists: Open addressing with a power-of-two size between 1.5 and 3 times `size`, identity hash function for the stored integers and quadratic probing.] is used, since there the used memory scales with `size` and not with `n`. One could expect that [Robert Floyd's sampling algorithm](https://stackoverflow.com/a/2394292/8416610) [@bentley1987] would be superior, but this was not the case in my tests, probably because it requires a final shuffling of the result to get a random _permutation_ instead of a random _combination_.^[That is true for algorithm F2. There is also algorithm P, which would produce a random permutation, but that requires some specialized data structure.]
+Here `elems.insert(v)` returns `TRUE` if the insert was successful, i.e. `v` was not in `elems` before, and `FALSE` otherwise. There are different strategies for implementing such a set. For intermediate sampling rates (currently between 0.1% and 50%) dqrng uses a bitset, i.e. a vector of `n` bits each representing one of the possible values. For lower sampling rates the memory usage of this algorithm is to expensive, which is why a hashset[^1] is used, since there the used memory scales with `size` and not with `n`. One could expect that [Robert Floyd's sampling algorithm](https://stackoverflow.com/a/2394292/8416610) [@bentleyProgrammingPearlsSample1987] would be superior, but this was not the case in my tests, probably because it requires a final shuffling of the result to get a random *permutation* instead of a random *combination*.[^2]
 
-So far only un-weighted sampling was considered.
-However, the some of the algorithms can be used for weighted sampling, when `random_int(n)`, which uniformly selects one of `n` elements, is replaced with a function that selects one of `n` elements based on their weights.
-One such algorithm is stochastic acceptance [@lipowski2012], which is particularly well suited in combination with fast RNGs:
+[^1]: For the specialists: Open addressing with a power-of-two size between 1.5 and 3 times `size`, identity hash function for the stored integers and quadratic probing.
 
-> 1. Select randomly one of the individuals (say, $i$). The selection is done with uniform probability $1/N$, which does not depend on the individual’s fitness $w_i$.
-> 2. With probability $w_i/w_\max$, where $w_\max = \max\{w_i\}_{i=1}^N$ is the maximal fitness in the population, the selection is accepted. Otherwise, the procedure is repeated from step 1 (i.e., in the case of rejection, another selection attempt is made).
+[^2]: That is true for algorithm F2. There is also algorithm P, which would produce a random permutation, but that requires some specialized data structure.
 
-For sampling with replacement the above algorithm can be directly applied.
-For sampling without replacement together with the set based rejection sampling, one might consider updating $w_\max$ whenever the element with the maximum weight has been selected.
-However, this is not necessary since one can stick to the original $w_\max$ at the cost of a slightly reduced acceptance rate.
+So far only un-weighted sampling was considered. However, the some of the algorithms can be used for weighted sampling, when `random_int(n)`, which uniformly selects one of `n` elements, is replaced with a function that selects one of `n` elements based on their weights. One such algorithm is stochastic acceptance [@lipowskiRoulettewheelSelectionStochastic2012], which is particularly well suited in combination with fast RNGs:
 
-The stochastic acceptance method works well when the weights are more or less uniform.
-However, the performance degrades quickly when the weight is concentrated on one or only a few items.
-In this case, the alias method is used, which has been originally suggested by Walker [-@walker1974; -@walker1977] in the efficient formulation of @vose1991, which is also used by R in certain cases.
-@keithschwarz2011 gives a detailed introduction into this method.
+> 1.  Select randomly one of the individuals (say, $i$). The selection is done with uniform probability $1/n$, which does not depend on the individual’s fitness $w_i$.
+> 2.  With probability $w_i/w_\max$, where $w_\max = \max\{w_i\}_{i=1}^n$ is the maximal fitness in the population, the selection is accepted. Otherwise, the procedure is repeated from step 1 (i.e., in the case of rejection, another selection attempt is made).
 
-The final case would be high sampling rates without replacement.
-For this Algorithm A from @efraimidis2006 in the exponential formulation of Müller [-@R-wrswoR; -@muller2016] has been implemented.
+For sampling with replacement the above algorithm can be directly applied. For sampling without replacement together with the set based rejection sampling, one might consider updating $w_\max$ whenever the element with the maximum weight has been selected. However, this is not necessary since one can stick to the original $w_\max$ at the cost of a slightly reduced acceptance rate.
+
+The stochastic acceptance method works well when the weights are more or less uniform. However, the performance degrades quickly when the weight is concentrated on one or only a few items. In this case, the alias method is used, which has been originally suggested by Walker [-@walkerNewFastMethod1974; -@walkerEfficientMethodGenerating1977] in the efficient formulation of @voseLinearAlgorithmGenerating1991, which is also used by R in certain cases. @keithschwarzDartsDiceCoins2011 gives a detailed introduction into this method. At a high level one takes the given weight distribution and reallocates weight above the average weight to other entries, keeping track of these via an alias table. The next steps are than almost the same as previously:
+
+> 1.  Select randomly one of the individuals (say, $i$). The selection is done with uniform probability $1/n$, which does not depend on the individual’s fitness $w_i$.
+> 2.  With probability $w_i/w_\mathrm{mean}$, where $w_\mathrm{mean} = \mathrm{mean}\{w_i\}_{i=1}^n$ is the average fitness in the population, the selection is accepted. Otherwise, the individual from the alias table is accepted.
+
+This algorithm could also be combined with set-based rejection sampling in the case of sampling without replacement. In my tests I have not really seen a huge difference between the two methods when combined with set-based rejection sampling, though. This does make intuitive sense, since once the weight distribution becomes uneven, the likely elements will get selected quickly. Any further hits on these elements, which are still very likely, will be blocked by the set of already selected values. So while stochastic acceptance plus set-based rejection should work for even weight distribution and low selection ratios, we will need something else for uneven weight distribution and high selection ratios.
+
+An obvious choice is the streaming Algorithm A from @efraimidisWeightedRandomSampling2006 in the exponential formulation of Müller [-@R-wrswoR; -@mullerAcceleratingWeightedRandom2016], which is sometimes referred to as Gumbel-Max-Trick [@yellottRelationshipLucesChoice1977; @vieiraGumbelMaxTrickWeighted2014]. A very simple implementation of this method can be given in R directly:
+
+
+``` r
+sample_exponential_rank <- function (size, prob) {
+  head(order(rexp(prob)/prob), size)
+}
+```
+
+
+
 
 ## Refernces

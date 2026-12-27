@@ -11,6 +11,6 @@ precompute <- function(source, target) {
   }
 }
 
-precompute("vignettes/orig/_dqrng.Rmd", "vignettes/dqrng.Rmd")
-precompute("vignettes/orig/_parallel.Rmd", "vignettes/parallel.Rmd")
-precompute("vignettes/orig/_sample.Rmd", "vignettes/sample.Rmd")
+precompute("vignettes/_dqrng.Rmd", "vignettes/dqrng.Rmd")
+precompute("vignettes/_parallel.Rmd", "vignettes/parallel.Rmd")
+precompute("vignettes/_sample.Rmd", "vignettes/sample.Rmd")
