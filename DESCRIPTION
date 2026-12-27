@@ -1,7 +1,7 @@
 Package: dqrng
 Type: Package
 Title: Fast Pseudo Random Number Generators
-Version: 0.4.1.9
+Version: 0.4.1.10
 Authors@R: c(
     person("Ralf", "Stubner", email = "ralf.stubner@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0009-0009-1908-106X")),
     person("daqana GmbH", role = "cph"),
@@ -13,7 +13,8 @@ Authors@R: c(
     person("Henrik", "Sloot", role = "ctb"),
     person("Philippe", "Grosjean", role = c("ctb"), comment = c(ORCID = "0000-0002-2694-9471")),
     person("Apache Software Foundation", role = "cph", comment = "Ziggurat implementation"),
-    person("Pekka Pulkkinen", role = "cph", comment = "Float64full")
+    person("Pekka Pulkkinen", role = "cph", comment = "Float64full"),
+    person("Valerio Gherardi", role = "cph", comment = c(ORCID = "0000-0002-8215-3013"))
   )
 Description: Several fast random number generators are provided as C++
   header only libraries: The PCG family by O'Neill (2014
@@ -28,7 +29,7 @@ Description: Several fast random number generators are provided as C++
   McFarland (2016 <doi:10.1080/00949655.2015.1060234>) is used for normal,
   log-normal, and exponential random draws. The gamma distribution uses the
   algorithm by Marsaglia and Tsang (2000 <doi:10.1145/358407.358414>)
-  The fast sampling methods support unweighted sampling both with and without
+  The fast sampling methods support weighted and unweighted sampling both with and without
   replacement. These functions are exported to R and as a C++ interface and are
   enabled for use with the default 64 bit generator from the PCG family,
   Xoroshiro128+/++/**, Xoshiro256+/++/** and MWC192X as well as the 64 bit version of the

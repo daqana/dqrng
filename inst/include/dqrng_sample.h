@@ -20,8 +20,8 @@
 #define DQRNG_SAMPLE_H 1
 
 #include <cmath>
-#include <numeric>
 #include <limits>
+#include <numeric>
 #include <queue>
 #include <stdexcept>
 #include "dqrng_types.h"
@@ -165,23 +165,60 @@ inline VEC no_replacement_set(dqrng::random_64bit_generator &rng, INT n, INT siz
   return result;
 }
 
-// exponential rank (Efraimidis/Spirakis)
-template<typename VEC, typename INT, typename FVEC>
-inline VEC no_replacement_exp(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, int offset) {
-  VEC index(n);
-  std::iota(index.begin(), index.end(), 0);
-  FVEC weight(n);
-  dqrng::exponential_distribution exponential;
-  std::transform(prob.begin(), prob.end(), weight.begin(),
-                 [&rng, &exponential] (double x) {return exponential(rng) / x;});
-  std::partial_sort(index.begin(), index.begin() + size, index.end(),
-                    [&weight](size_t i1, size_t i2) {return weight[i1] < weight[i2];});
 
-  VEC result(size);
-  std::transform(index.begin(), index.begin() + size, result.begin(),
-                 [&offset] (INT x) {return x + offset;});
-  return result;
+struct IndexScorePair {
+  size_t index;
+  double score;
+  IndexScorePair (size_t i, double s) : index(i), score(s) {}
+  friend bool operator<(const IndexScorePair& l, const IndexScorePair & r)
+    {return l.score > r.score;}
+};
+
+// exponential rank (Efraimidis/Spirakis), a.k.a. Gumbel-Max-Trick
+// original implementation by Valerio Gherardi in wrswoR, GPL-3
+template<typename VEC, typename INT, typename FVEC>
+inline VEC  no_replacement_gumbel(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, int offset) {
+  // Generate  g[k] = prob[k] / E[k], with E[k] ~ Exp(rate = 1)
+  // Keep a heap of constant size 'size' with the largest values,
+  // and corresponding indexes, obtained so far.
+  // N.B.: This is a min-heap, as operator< for IndexScorePair is defined
+  // with inverted comparison
+  std::priority_queue<IndexScorePair> H;
+  // Initialize the heap with the first 'size' indexes 0:(size-1), and
+  // associated scores g[k]
+  // T ~ O(size * log(size))
+  // S ~ O(S)
+  dqrng::exponential_distribution exponential;
+  for (int k = 0; k < size; k++) {
+      H.push(IndexScorePair(k, prob[k] / exponential(rng)));
+  }
+  // Update the heap iff g[k] > H.min();
+  // T ~ O(N) [generate g[k]'s] + O(N * log(size)) [update heap]
+  // S ~ O(1)
+  // N.B. here the hidden constant of the second term in T can be small on
+  // average, if few heap updates are made.
+  double g;
+  for (int k = size; k < n; k++) {
+    g = prob[k] / exponential(rng);
+    if (g > H.top().score) {
+      H.pop();
+      H.push(IndexScorePair(k, g));
+    }
+  }
+
+  // Fill result with 'size' indexes k with largest g[k] - equivalent to
+  // sampling w/o replacement (Gumbel-Max trick).
+  // T ~ O(size * log(size))
+  // N.B.: popping iteratively from H returns sampled indexes in *inverse*
+  // order of sampling, so the array 'res' must be filled in reverse order.
+  VEC res(size);
+  for (int k = 0; k < size; ++k) {
+    res[size - 1 - k] = H.top().index + 1;
+    H.pop();
+  }
+  return res;
 }
+
 
 // set-based rejection sampling with stochastic acceptance
 template<typename VEC, typename INT, typename SET, typename FVEC>
@@ -195,24 +232,6 @@ inline VEC no_replacement_prob_set(dqrng::random_64bit_generator &rng, INT n, IN
       do {
         v = rng(n);
       } while (rng.uniform01() >= prob[v] / max_prob);
-    } while (!elems.insert(v));
-    result[i] = (offset + v);
-  }
-  return result;
-}
-
-// set-based rejection sampling with alias selection
-template<typename VEC, typename INT, typename SET, typename FVEC>
-inline VEC no_replacement_alias_set(dqrng::random_64bit_generator &rng, INT n, INT size, FVEC prob, double prob_scaled_sum, double prob_max, int offset) {
-  VEC result(size);
-  std::vector<std::pair<double,INT>> prob_alias = create_alias_table(n, prob, prob_scaled_sum, prob_max);
-  SET elems(n, size);
-  for (INT i = 0; i < size; ++i) {
-    INT v;
-    do {
-      INT index = rng(n);
-      v = (rng.uniform01() < prob_alias[index].first) ?
-                            index : prob_alias[index].second;
     } while (!elems.insert(v));
     result[i] = (offset + v);
   }
@@ -310,21 +329,15 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
   } else {
     if (properties.non_zero_count < size)
       throw std::runtime_error("Too few positive weights.");
-    if (properties.non_zero_count / 2 < size || properties.minimum / properties.maximum < 1e-8) // check this factor
-      return dqrng::sample::no_replacement_exp<VEC, INT>(rng, n, size, prob, offset);
-
-    if (n / 1000 < size) {// check this factor
+    // https://stubner.me/post/2026-12-27-algorithms-for-weighted-sampling-without-replacement-part-2/
+    if (properties.scaled_sum < size)
+      return dqrng::sample::no_replacement_gumbel<VEC, INT>(rng, n, size, prob, offset);
+    else if (n / 1000 < size) {// check this factor
       using set_t = dqrng::minimal_bit_set;
-      if (static_cast<double>(n) / properties.scaled_sum < 1.0 + static_cast<double>(n) / static_cast<double>(size)) // check this factor
-        return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
-      else
-        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
+      return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
     } else {
       using set_t = dqrng::minimal_hash_set<INT>;
-      if (static_cast<double>(n) / properties.scaled_sum < 1.0 + static_cast<double>(n) / static_cast<double>(size)) // check this factor
-        return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
-      else
-        return dqrng::sample::no_replacement_alias_set<VEC, INT, set_t>(rng, n, size, prob,  properties.scaled_sum, properties.maximum, offset);
+      return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
     }
   }
 }
