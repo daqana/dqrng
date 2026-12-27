@@ -332,7 +332,9 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
     // https://stubner.me/post/2026-12-27-algorithms-for-weighted-sampling-without-replacement-part-2/
     if (properties.scaled_sum < size)
       return dqrng::sample::no_replacement_gumbel<VEC, INT>(rng, n, size, prob, offset);
-    else if (n / 1000 < size) {// check this factor
+    // no significant performance difference between hash and bit set
+    // required memory: hash set size * 50-200 bits; bit set n * 1 bit
+    else if (n / 200 < size) {
       using set_t = dqrng::minimal_bit_set;
       return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
     } else {
