@@ -57,6 +57,30 @@ dqrgamma <- function(n, shape, scale = 1.0) {
     .Call(`_dqrng_dqrgamma`, n, shape, scale)
 }
 
+#' @rdname dqrng-functions
+#' @export
+dqrchisq <- function(n, df) {
+    .Call(`_dqrng_dqrchisq`, n, df)
+}
+
+#' @rdname dqrng-functions
+#' @export
+dqrbeta <- function(n, shape1, shape2) {
+    .Call(`_dqrng_dqrbeta`, n, shape1, shape2)
+}
+
+#' @rdname dqrng-functions
+#' @export
+dqrt <- function(n, df) {
+    .Call(`_dqrng_dqrt`, n, df)
+}
+
+#' @rdname dqrng-functions
+#' @export
+dqrf <- function(n, df1, df2) {
+    .Call(`_dqrng_dqrf`, n, df1, df2)
+}
+
 #' @keywords internal
 get_rng <- function() {
     .Call(`_dqrng_get_rng`)

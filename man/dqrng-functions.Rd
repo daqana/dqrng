@@ -8,6 +8,10 @@
 \alias{dqrnorm}
 \alias{dqrlnorm}
 \alias{dqrexp}
+\alias{dqrchisq}
+\alias{dqrbeta}
+\alias{dqrt}
+\alias{dqrf}
 \alias{dqrrademacher}
 \alias{dqset.seed}
 \alias{dqrng_get_saved_state}
@@ -27,6 +31,14 @@ dqrnorm(n, mean = 0, sd = 1)
 dqrlnorm(n, meanlog = 0, sdlog = 1)
 
 dqrexp(n, rate = 1)
+
+dqrchisq(n, df)
+
+dqrbeta(n, shape1, shape2)
+
+dqrt(n, df)
+
+dqrf(n, df1, df2)
 
 dqrrademacher(n)
 
@@ -59,6 +71,12 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 
 \item{rate}{rate of the exponential or gamma distribution}
 
+\item{df}{degrees of freedom of the chi-squared and the student t distribution}
+
+\item{shape1, shape2}{non-negative shape parameters of the beta distribution}
+
+\item{df1, df2}{degrees of freedom of the fisher f distribution}
+
 \item{seed}{integer scalar to seed the random number generator, or an integer vector of length 2 representing a 64-bit seed. Maybe \code{NULL}, see details.}
 
 \item{stream}{integer used for selecting the RNG stream; either a scalar or a vector of length 2}
@@ -75,10 +93,11 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 \description{
 The \code{dqrng} package provides several fast random number
   generators together with fast functions for generating random numbers
-  according to a uniform, normal and exponential distribution. These
-  functions are modeled after the \code{base} functions
-  \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-  \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}. However, note that the functions
+  according to several standard distributions. The functions \code{dqset.seed}
+  and \code{dqRNGkind} are modeled after the \code{base} functions
+  \code{\link{set.seed}} and \code{\link{RNGkind}}. The functions \code{dqr<dist>}
+  are modeled after the functions \code{r<dist>} from the \code{stats} package.
+  However, note that the functions
   provided here do not accept vector arguments for the number of observations
   as well as the parameters describing the distribution functions. Please see
   \code{\link{register_methods}} if you need this functionality.
@@ -153,5 +172,7 @@ dqrunif(5)
 }
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-         \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}} , and \code{\link{rgamma}}
+         \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
+         \code{\link{rchisq}}, \code{\link{rbeta}}, \code{\link{rt}}, \code{\link{rf}},
+         and \code{\link{Distributions}}
 }

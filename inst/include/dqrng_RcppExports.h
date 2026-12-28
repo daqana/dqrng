@@ -221,6 +221,86 @@ namespace dqrng {
         return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
     }
 
+    inline Rcpp::NumericVector dqrchisq(size_t n, double df) {
+        typedef SEXP(*Ptr_dqrchisq)(SEXP,SEXP);
+        static Ptr_dqrchisq p_dqrchisq = NULL;
+        if (p_dqrchisq == NULL) {
+            validateSignature("Rcpp::NumericVector(*dqrchisq)(size_t,double)");
+            p_dqrchisq = (Ptr_dqrchisq)R_GetCCallable("dqrng", "_dqrng_dqrchisq");
+        }
+        RObject rcpp_result_gen;
+        {
+            rcpp_result_gen = p_dqrchisq(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(df)));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (Rcpp::internal::isLongjumpSentinel(rcpp_result_gen))
+            throw Rcpp::LongjumpException(rcpp_result_gen);
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
+        return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
+    }
+
+    inline Rcpp::NumericVector dqrbeta(size_t n, double shape1, double shape2) {
+        typedef SEXP(*Ptr_dqrbeta)(SEXP,SEXP,SEXP);
+        static Ptr_dqrbeta p_dqrbeta = NULL;
+        if (p_dqrbeta == NULL) {
+            validateSignature("Rcpp::NumericVector(*dqrbeta)(size_t,double,double)");
+            p_dqrbeta = (Ptr_dqrbeta)R_GetCCallable("dqrng", "_dqrng_dqrbeta");
+        }
+        RObject rcpp_result_gen;
+        {
+            rcpp_result_gen = p_dqrbeta(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(shape1)), Shield<SEXP>(Rcpp::wrap(shape2)));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (Rcpp::internal::isLongjumpSentinel(rcpp_result_gen))
+            throw Rcpp::LongjumpException(rcpp_result_gen);
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
+        return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
+    }
+
+    inline Rcpp::NumericVector dqrt(size_t n, double df) {
+        typedef SEXP(*Ptr_dqrt)(SEXP,SEXP);
+        static Ptr_dqrt p_dqrt = NULL;
+        if (p_dqrt == NULL) {
+            validateSignature("Rcpp::NumericVector(*dqrt)(size_t,double)");
+            p_dqrt = (Ptr_dqrt)R_GetCCallable("dqrng", "_dqrng_dqrt");
+        }
+        RObject rcpp_result_gen;
+        {
+            rcpp_result_gen = p_dqrt(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(df)));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (Rcpp::internal::isLongjumpSentinel(rcpp_result_gen))
+            throw Rcpp::LongjumpException(rcpp_result_gen);
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
+        return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
+    }
+
+    inline Rcpp::NumericVector dqrf(size_t n, double df1, double df2) {
+        typedef SEXP(*Ptr_dqrf)(SEXP,SEXP,SEXP);
+        static Ptr_dqrf p_dqrf = NULL;
+        if (p_dqrf == NULL) {
+            validateSignature("Rcpp::NumericVector(*dqrf)(size_t,double,double)");
+            p_dqrf = (Ptr_dqrf)R_GetCCallable("dqrng", "_dqrng_dqrf");
+        }
+        RObject rcpp_result_gen;
+        {
+            rcpp_result_gen = p_dqrf(Shield<SEXP>(Rcpp::wrap(n)), Shield<SEXP>(Rcpp::wrap(df1)), Shield<SEXP>(Rcpp::wrap(df2)));
+        }
+        if (rcpp_result_gen.inherits("interrupted-error"))
+            throw Rcpp::internal::InterruptedException();
+        if (Rcpp::internal::isLongjumpSentinel(rcpp_result_gen))
+            throw Rcpp::LongjumpException(rcpp_result_gen);
+        if (rcpp_result_gen.inherits("try-error"))
+            throw Rcpp::exception(Rcpp::as<std::string>(rcpp_result_gen).c_str());
+        return Rcpp::as<Rcpp::NumericVector >(rcpp_result_gen);
+    }
+
     inline Rcpp::XPtr<dqrng::random_64bit_generator> get_rng() {
         typedef SEXP(*Ptr_get_rng)();
         static Ptr_get_rng p_get_rng = NULL;
