@@ -189,7 +189,7 @@ inline VEC  no_replacement_gumbel(dqrng::random_64bit_generator &rng, INT n, INT
   // T ~ O(size * log(size))
   // S ~ O(S)
   dqrng::exponential_distribution exponential;
-  for (int k = 0; k < size; k++) {
+  for (INT k = 0; k < size; k++) {
       H.push(IndexScorePair(k, prob[k] / exponential(rng)));
   }
   // Update the heap iff g[k] > H.min();
@@ -198,7 +198,7 @@ inline VEC  no_replacement_gumbel(dqrng::random_64bit_generator &rng, INT n, INT
   // N.B. here the hidden constant of the second term in T can be small on
   // average, if few heap updates are made.
   double g;
-  for (int k = size; k < n; k++) {
+  for (INT k = size; k < n; k++) {
     g = prob[k] / exponential(rng);
     if (g > H.top().score) {
       H.pop();
@@ -212,7 +212,7 @@ inline VEC  no_replacement_gumbel(dqrng::random_64bit_generator &rng, INT n, INT
   // N.B.: popping iteratively from H returns sampled indexes in *inverse*
   // order of sampling, so the array 'res' must be filled in reverse order.
   VEC res(size);
-  for (int k = 0; k < size; ++k) {
+  for (INT k = 0; k < size; ++k) {
     res[size - 1 - k] = H.top().index + 1;
     H.pop();
   }
