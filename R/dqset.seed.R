@@ -33,6 +33,7 @@
 #' @param shape  shape of the gamma distribution
 #' @param scale  another way of specifying the rate for the gamma distribution
 #' @param state  character vector representation of the RNG's internal state
+#' @param df  degrees of freedom of the chi-squarred distribution
 #'
 #' @return \code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, \code{dqrexp}, and \code{dqrgamma} return a numeric vector
 #'  of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
@@ -68,7 +69,8 @@
 #' one can retrieve the state of the RNG right after this initialization.
 #'
 #' @seealso \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-#'          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}} , and \code{\link{rgamma}}
+#'          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
+#'          \code{\link{rchisq}}
 #'
 #' @examples
 #' library(dqrng)

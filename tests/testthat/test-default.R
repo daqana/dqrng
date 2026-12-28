@@ -110,6 +110,22 @@ test_that("setting seed produces identical gamma distributed numbers", {
   expect_equal(g1, g2)
 })
 
+test_that("setting seed produces identical chi-squared distributed numbers", {
+  dqset.seed(seed)
+  r1 <- dqrchisq(10, 4)
+  dqset.seed(seed)
+  r2 <- dqrchisq(10, 4)
+  expect_equal(r1, r2)
+})
+
+test_that("chi-squared produces expected results", {
+  df <- 4
+  r1 <- dqrchisq(1e6, df)
+  expect_equal(mean(r1), df, tolerance = 0.005)
+  expect_equal(var(r1), 2 * df, tolerance = 0.05)
+})
+
+
 test_that("gamma produces warning or error when both shape and rate are specified", {
   expect_warning(dqrgamma(10, 2, rate = 2, scale = 0.5), "specify 'rate' or 'scale' but not both")
   expect_error(dqrgamma(10, 2, rate = 5, scale = 0.5), "specify 'rate' or 'scale' but not both")

@@ -24,5 +24,6 @@
 #include <dqrng_distributions/exponential.h>
 #include <dqrng_distributions/lognormal.h>
 #include <dqrng_distributions/gamma.h>
+#include <dqrng_distributions/chi_squared.h>
 
 #endif // DQRNG_DISTRIBUTION_H

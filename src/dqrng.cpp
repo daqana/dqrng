@@ -16,6 +16,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
 
+#include "dqrng_distributions/chi_squared.h"
 #include <Rcpp.h>
 #include <dqrng_generator.h>
 #include <dqrng_distribution.h>
@@ -158,6 +159,15 @@ Rcpp::NumericVector dqrexp(size_t n, double rate = 1.0) {
 Rcpp::NumericVector dqrgamma(size_t n, double shape, double scale = 1.0) {
   auto out = Rcpp::NumericVector(Rcpp::no_init(n));
   rng->generate<dqrng::gamma_distribution>(out, shape, scale);
+  return out;
+}
+
+//' @rdname dqrng-functions
+//' @export
+// [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrchisq(size_t n, double df) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::chi_squared_distribution>(out, df);
   return out;
 }
 

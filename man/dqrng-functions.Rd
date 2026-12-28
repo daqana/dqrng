@@ -8,6 +8,7 @@
 \alias{dqrnorm}
 \alias{dqrlnorm}
 \alias{dqrexp}
+\alias{dqrchisq}
 \alias{dqrrademacher}
 \alias{dqset.seed}
 \alias{dqrng_get_saved_state}
@@ -27,6 +28,8 @@ dqrnorm(n, mean = 0, sd = 1)
 dqrlnorm(n, meanlog = 0, sdlog = 1)
 
 dqrexp(n, rate = 1)
+
+dqrchisq(n, df)
 
 dqrrademacher(n)
 
@@ -58,6 +61,8 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 \item{sdlog}{standard deviation of the distribution on the log scale}
 
 \item{rate}{rate of the exponential or gamma distribution}
+
+\item{df}{degrees of freedom of the chi-squarred distribution}
 
 \item{seed}{integer scalar to seed the random number generator, or an integer vector of length 2 representing a 64-bit seed. Maybe \code{NULL}, see details.}
 
@@ -153,5 +158,6 @@ dqrunif(5)
 }
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-         \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}} , and \code{\link{rgamma}}
+         \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
+         \code{\link{rchisq}}
 }

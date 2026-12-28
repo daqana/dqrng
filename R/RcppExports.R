@@ -57,6 +57,12 @@ dqrgamma <- function(n, shape, scale = 1.0) {
     .Call(`_dqrng_dqrgamma`, n, shape, scale)
 }
 
+#' @rdname dqrng-functions
+#' @export
+dqrchisq <- function(n, df) {
+    .Call(`_dqrng_dqrchisq`, n, df)
+}
+
 #' @keywords internal
 get_rng <- function() {
     .Call(`_dqrng_get_rng`)
