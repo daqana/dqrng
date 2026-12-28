@@ -20,6 +20,7 @@
 * Implement `is_registered` and `dqrmvt`, which requires the RNG to be registered in order to work properly ([#121](https://github.com/daqana/dqrng/pull/121) fixing [#120](https://github.com/daqana/dqrng/issues/120)).
 * New method `dqrgamma` for generating random variates following a gamma distribution ([#122](https://github.com/daqana/dqrng/pull/122)).
 * Implement weighted sampling with and without replacement. ([#72](https://github.com/daqana/dqrng/pull/72) fixing [#18](https://github.com/daqana/dqrng/issues/18),  [#45](https://github.com/daqana/dqrng/issues/45) and [#52](https://github.com/daqana/dqrng/issues/52))
+* New methods `dqrchisq`, `dqrbeta`, `dqrt`, and `dqrf` for generating random variates following a chi-squared, beta, Student t, and Fisher f distribution ([#128](https://github.com/daqana/dqrng/pull/128)).
 
 # dqrng 0.4.1
 

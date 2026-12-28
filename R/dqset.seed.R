@@ -2,10 +2,11 @@
 #'
 #' @description The \code{dqrng} package provides several fast random number
 #'   generators together with fast functions for generating random numbers
-#'   according to a uniform, normal and exponential distribution. These
-#'   functions are modeled after the \code{base} functions
-#'   \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-#'   \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}. However, note that the functions
+#'   according to several standard distributions. The functions \code{dqset.seed}
+#'   and \code{dqRNGkind} are modeled after the \code{base} functions
+#'   \code{\link{set.seed}} and \code{\link{RNGkind}}. The functions \code{dqr<dist>}
+#'   are modeled after the functions \code{r<dist>} from the \code{stats} package.
+#'   However, note that the functions
 #'   provided here do not accept vector arguments for the number of observations
 #'   as well as the parameters describing the distribution functions. Please see
 #'   \code{\link{register_methods}} if you need this functionality.
@@ -32,6 +33,9 @@
 #' @param sdlog  standard deviation of the distribution on the log scale
 #' @param shape  shape of the gamma distribution
 #' @param scale  another way of specifying the rate for the gamma distribution
+#' @param df  degrees of freedom of the chi-squared and the student t distribution
+#' @param shape1,shape2  non-negative shape parameters of the beta distribution
+#' @param df1,df2  degrees of freedom of the fisher f distribution
 #' @param state  character vector representation of the RNG's internal state
 #'
 #' @return \code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, \code{dqrexp}, and \code{dqrgamma} return a numeric vector
@@ -68,7 +72,9 @@
 #' one can retrieve the state of the RNG right after this initialization.
 #'
 #' @seealso \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-#'          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}} , and \code{\link{rgamma}}
+#'          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
+#'          \code{\link{rchisq}}, \code{\link{rbeta}}, \code{\link{rt}}, \code{\link{rf}},
+#'          and \code{\link{Distributions}}
 #'
 #' @examples
 #' library(dqrng)

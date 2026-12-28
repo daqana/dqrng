@@ -161,6 +161,42 @@ Rcpp::NumericVector dqrgamma(size_t n, double shape, double scale = 1.0) {
   return out;
 }
 
+//' @rdname dqrng-functions
+//' @export
+// [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrchisq(size_t n, double df) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::chi_squared_distribution>(out, df);
+  return out;
+}
+
+//' @rdname dqrng-functions
+//' @export
+// [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrbeta(size_t n, double shape1, double shape2) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::beta_distribution>(out, shape1, shape2);
+  return out;
+}
+
+//' @rdname dqrng-functions
+//' @export
+// [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrt(size_t n, double df) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::student_t_distribution>(out, df);
+  return out;
+}
+
+//' @rdname dqrng-functions
+//' @export
+// [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrf(size_t n, double df1, double df2) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::fisher_f_distribution>(out, df1, df2);
+  return out;
+}
+
 //' @keywords internal
 // [[Rcpp::export(rng = false)]]
 Rcpp::XPtr<dqrng::random_64bit_generator> get_rng() {
