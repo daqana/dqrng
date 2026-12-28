@@ -16,10 +16,6 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with dqrng.  If not, see <http://www.gnu.org/licenses/>.
 
-#include "dqrng_distributions/beta.h"
-#include "dqrng_distributions/chi_squared.h"
-#include "dqrng_distributions/fisher_f.h"
-#include "dqrng_distributions/student_t.h"
 #include <Rcpp.h>
 #include <dqrng_generator.h>
 #include <dqrng_distribution.h>
