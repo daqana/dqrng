@@ -75,6 +75,12 @@ dqrt <- function(n, df) {
     .Call(`_dqrng_dqrt`, n, df)
 }
 
+#' @rdname dqrng-functions
+#' @export
+dqrf <- function(n, df1, df2) {
+    .Call(`_dqrng_dqrf`, n, df1, df2)
+}
+
 #' @keywords internal
 get_rng <- function() {
     .Call(`_dqrng_get_rng`)

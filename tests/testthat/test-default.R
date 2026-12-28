@@ -156,6 +156,22 @@ test_that("student t produces expected results", {
   expect_equal(var(r1), df / (df - 2), tolerance = 0.05)
 })
 
+test_that("setting seed produces identical fisher f distributed numbers", {
+  dqset.seed(seed)
+  r1 <- dqrf(10, 4, 8)
+  dqset.seed(seed)
+  r2 <- dqrf(10, 4, 8)
+  expect_equal(r1, r2)
+})
+
+test_that("fisher f produces expected results", {
+  # https://mathworld.wolfram.com/F-Distribution.html
+  n <- 4
+  m <- 8
+  r1 <- dqrf(1e6, n, m)
+  expect_equal(mean(r1), m / (m - 2), tolerance = 0.005)
+  expect_equal(var(r1), 2 * m^2 * (m + n - 2) / (n * (m - 2)^2 * (m - 4)), tolerance = 0.05)
+})
 
 test_that("gamma produces warning or error when both shape and rate are specified", {
   expect_warning(dqrgamma(10, 2, rate = 2, scale = 0.5), "specify 'rate' or 'scale' but not both")

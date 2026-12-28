@@ -11,6 +11,7 @@
 \alias{dqrchisq}
 \alias{dqrbeta}
 \alias{dqrt}
+\alias{dqrf}
 \alias{dqrrademacher}
 \alias{dqset.seed}
 \alias{dqrng_get_saved_state}
@@ -36,6 +37,8 @@ dqrchisq(n, df)
 dqrbeta(n, shape1, shape2)
 
 dqrt(n, df)
+
+dqrf(n, df1, df2)
 
 dqrrademacher(n)
 
@@ -71,6 +74,8 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 \item{df}{degrees of freedom of the chi-squared and the student t distribution}
 
 \item{shape1, shape2}{non-negative shape parameters of the beta distribution}
+
+\item{df1, df2}{degrees of freedom of the fisher f distribution}
 
 \item{seed}{integer scalar to seed the random number generator, or an integer vector of length 2 representing a 64-bit seed. Maybe \code{NULL}, see details.}
 
@@ -167,5 +172,5 @@ dqrunif(5)
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
-         \code{\link{rchisq}}, \code{\link{rbeta}}, \code{\link{rt}}
+         \code{\link{rchisq}}, \code{\link{rbeta}}, \code{\link{rt}}, and \code{\link{rf}}
 }
