@@ -2,10 +2,11 @@
 #'
 #' @description The \code{dqrng} package provides several fast random number
 #'   generators together with fast functions for generating random numbers
-#'   according to a uniform, normal and exponential distribution. These
-#'   functions are modeled after the \code{base} functions
-#'   \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
-#'   \code{\link{rnorm}}, \code{\link{rlnorm}}, and \code{\link{rexp}}. However, note that the functions
+#'   according to several standard distributions. The functions \code{dqset.seed}
+#'   and \code{dqRNGkind} are modeled after the \code{base} functions
+#'   \code{\link{set.seed}} and \code{\link{RNGkind}}. The functions \code{dqr<dist>}
+#'   are modeled after the functions \code{r<dist>} from the \code{stats} package.
+#'   However, note that the functions
 #'   provided here do not accept vector arguments for the number of observations
 #'   as well as the parameters describing the distribution functions. Please see
 #'   \code{\link{register_methods}} if you need this functionality.
@@ -72,7 +73,8 @@
 #'
 #' @seealso \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
 #'          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
-#'          \code{\link{rchisq}}, \code{\link{rbeta}}, \code{\link{rt}}, and \code{\link{rf}}
+#'          \code{\link{rchisq}}, \code{\link{rbeta}}, \code{\link{rt}}, \code{\link{rf}},
+#'          and \code{\link{Distributions}}
 #'
 #' @examples
 #' library(dqrng)
