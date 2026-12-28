@@ -69,6 +69,12 @@ dqrbeta <- function(n, shape1, shape2) {
     .Call(`_dqrng_dqrbeta`, n, shape1, shape2)
 }
 
+#' @rdname dqrng-functions
+#' @export
+dqrt <- function(n, df) {
+    .Call(`_dqrng_dqrt`, n, df)
+}
+
 #' @keywords internal
 get_rng <- function() {
     .Call(`_dqrng_get_rng`)

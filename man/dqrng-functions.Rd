@@ -10,6 +10,7 @@
 \alias{dqrexp}
 \alias{dqrchisq}
 \alias{dqrbeta}
+\alias{dqrt}
 \alias{dqrrademacher}
 \alias{dqset.seed}
 \alias{dqrng_get_saved_state}
@@ -33,6 +34,8 @@ dqrexp(n, rate = 1)
 dqrchisq(n, df)
 
 dqrbeta(n, shape1, shape2)
+
+dqrt(n, df)
 
 dqrrademacher(n)
 
@@ -65,7 +68,7 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 
 \item{rate}{rate of the exponential or gamma distribution}
 
-\item{df}{degrees of freedom of the chi-squared distribution}
+\item{df}{degrees of freedom of the chi-squared and the student t distribution}
 
 \item{shape1, shape2}{non-negative shape parameters of the beta distribution}
 
@@ -164,5 +167,5 @@ dqrunif(5)
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
-         \code{\link{rchisq}}, \code{\link{rbeta}}
+         \code{\link{rchisq}}, \code{\link{rbeta}}, \code{\link{rt}}
 }

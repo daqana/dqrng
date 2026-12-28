@@ -19,7 +19,6 @@
 #define DQRNG_DISTRIBUTION_BETA_H 1
 #include <cstdint>
 #include <stdexcept>
-#include <limits>
 #include <type_traits>
 #include "gamma.h"
 
@@ -80,7 +79,7 @@ public:
   param_type param() const {return param_;}
   void param(const param_type& param) {param_ = param;}
   result_type min() const {return 0.0;}
-  result_type max() const {return std::numeric_limits<double>::infinity();}
+  result_type max() const {return 1.0;}
 };
 } // namespace dqrng
 #endif // DQRNG_DISTRIBUTION_BETA_H

@@ -18,6 +18,7 @@
 
 #include "dqrng_distributions/beta.h"
 #include "dqrng_distributions/chi_squared.h"
+#include "dqrng_distributions/student_t.h"
 #include <Rcpp.h>
 #include <dqrng_generator.h>
 #include <dqrng_distribution.h>
@@ -178,6 +179,15 @@ Rcpp::NumericVector dqrchisq(size_t n, double df) {
 Rcpp::NumericVector dqrbeta(size_t n, double shape1, double shape2) {
   auto out = Rcpp::NumericVector(Rcpp::no_init(n));
   rng->generate<dqrng::beta_distribution>(out, shape1, shape2);
+  return out;
+}
+
+//' @rdname dqrng-functions
+//' @export
+// [[Rcpp::export(rng = false)]]
+Rcpp::NumericVector dqrt(size_t n, double df) {
+  auto out = Rcpp::NumericVector(Rcpp::no_init(n));
+  rng->generate<dqrng::student_t_distribution>(out, df);
   return out;
 }
 

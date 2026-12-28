@@ -26,5 +26,6 @@
 #include <dqrng_distributions/gamma.h>
 #include <dqrng_distributions/chi_squared.h>
 #include <dqrng_distributions/beta.h>
+#include <dqrng_distributions/student_t.h>
 
 #endif // DQRNG_DISTRIBUTION_H
