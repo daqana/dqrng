@@ -37,12 +37,12 @@ Source:
 [`DESCRIPTION`](https://github.com/daqana/dqrng/blob/main/DESCRIPTION)
 
 Stubner R (2026). *dqrng: Fast Pseudo Random Number Generators*. R
-package version 0.4.1.9, <https://daqana.github.io/dqrng/>.
+package version 0.4.1.10, <https://daqana.github.io/dqrng/>.
 
     @Manual{,
       title = {dqrng: Fast Pseudo Random Number Generators},
       author = {Ralf Stubner},
       year = {2026},
-      note = {R package version 0.4.1.9},
+      note = {R package version 0.4.1.10},
       url = {https://daqana.github.io/dqrng/},
     }

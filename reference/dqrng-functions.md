@@ -2,17 +2,14 @@
 
 The `dqrng` package provides several fast random number generators
 together with fast functions for generating random numbers according to
-a uniform, normal and exponential distribution. These functions are
-modeled after the `base` functions
-[`set.seed`](https://rdrr.io/r/base/Random.html),
-[`RNGkind`](https://rdrr.io/r/base/Random.html),
-[`runif`](https://rdrr.io/r/stats/Uniform.html),
-[`rnorm`](https://rdrr.io/r/stats/Normal.html),
-[`rlnorm`](https://rdrr.io/r/stats/Lognormal.html), and
-[`rexp`](https://rdrr.io/r/stats/Exponential.html). However, note that
-the functions provided here do not accept vector arguments for the
-number of observations as well as the parameters describing the
-distribution functions. Please see
+several standard distributions. The functions `dqset.seed` and
+`dqRNGkind` are modeled after the `base` functions
+[`set.seed`](https://rdrr.io/r/base/Random.html) and
+[`RNGkind`](https://rdrr.io/r/base/Random.html). The functions
+`dqr<dist>` are modeled after the functions `r<dist>` from the `stats`
+package. However, note that the functions provided here do not accept
+vector arguments for the number of observations as well as the
+parameters describing the distribution functions. Please see
 [`register_methods`](https://daqana.github.io/dqrng/reference/user-supplied-rng.md)
 if you need this functionality.
 
@@ -41,6 +38,14 @@ dqrnorm(n, mean = 0, sd = 1)
 dqrlnorm(n, meanlog = 0, sdlog = 1)
 
 dqrexp(n, rate = 1)
+
+dqrchisq(n, df)
+
+dqrbeta(n, shape1, shape2)
+
+dqrt(n, df)
+
+dqrf(n, df1, df2)
 
 dqrrademacher(n)
 
@@ -97,6 +102,18 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 - rate:
 
   rate of the exponential or gamma distribution
+
+- df:
+
+  degrees of freedom of the chi-squared and the student t distribution
+
+- shape1, shape2:
+
+  non-negative shape parameters of the beta distribution
+
+- df1, df2:
+
+  degrees of freedom of the fisher f distribution
 
 - seed:
 
@@ -176,8 +193,13 @@ after this initialization.
 [`runif`](https://rdrr.io/r/stats/Uniform.html),
 [`rnorm`](https://rdrr.io/r/stats/Normal.html),
 [`rlnorm`](https://rdrr.io/r/stats/Lognormal.html),
-[`rexp`](https://rdrr.io/r/stats/Exponential.html) , and
-[`rgamma`](https://rdrr.io/r/stats/GammaDist.html)
+[`rexp`](https://rdrr.io/r/stats/Exponential.html),
+[`rgamma`](https://rdrr.io/r/stats/GammaDist.html),
+[`rchisq`](https://rdrr.io/r/stats/Chisquare.html),
+[`rbeta`](https://rdrr.io/r/stats/Beta.html),
+[`rt`](https://rdrr.io/r/stats/TDist.html),
+[`rf`](https://rdrr.io/r/stats/Fdist.html), and
+[`Distributions`](https://rdrr.io/r/stats/Distributions.html)
 
 ## Examples
 

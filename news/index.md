@@ -76,6 +76,9 @@
   [\#120](https://github.com/daqana/dqrng/issues/120)).
 - New method `dqrgamma` for generating random variates following a gamma
   distribution ([\#122](https://github.com/daqana/dqrng/pull/122)).
+- New methods `dqrchisq`, `dqrbeta`, `dqrt`, and `dqrf` for generating
+  random variates following a chi-squared, beta, Student t, and Fisher f
+  distribution ([\#128](https://github.com/daqana/dqrng/pull/128)).
 
 ## dqrng 0.4.1
 
