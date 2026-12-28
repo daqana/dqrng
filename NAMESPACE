@@ -2,6 +2,7 @@
 
 export(dqRNGkind)
 export(dqclusterSetRNGStream)
+export(dqrbeta)
 export(dqrchisq)
 export(dqrexp)
 export(dqrgamma)

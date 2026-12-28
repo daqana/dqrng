@@ -32,8 +32,9 @@
 #' @param sdlog  standard deviation of the distribution on the log scale
 #' @param shape  shape of the gamma distribution
 #' @param scale  another way of specifying the rate for the gamma distribution
+#' @param df  degrees of freedom of the chi-squared distribution
+#' @param shape1,shape2  non-negative shape parameters of the beta distribution
 #' @param state  character vector representation of the RNG's internal state
-#' @param df  degrees of freedom of the chi-squarred distribution
 #'
 #' @return \code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, \code{dqrexp}, and \code{dqrgamma} return a numeric vector
 #'  of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
@@ -70,7 +71,7 @@
 #'
 #' @seealso \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
 #'          \code{\link{rnorm}}, \code{\link{rlnorm}}, \code{\link{rexp}}, \code{\link{rgamma}},
-#'          \code{\link{rchisq}}
+#'          \code{\link{rchisq}}, \code{\link{rbeta}}
 #'
 #' @examples
 #' library(dqrng)

@@ -125,6 +125,22 @@ test_that("chi-squared produces expected results", {
   expect_equal(var(r1), 2 * df, tolerance = 0.05)
 })
 
+test_that("setting seed produces identical beta distributed numbers", {
+  dqset.seed(seed)
+  r1 <- dqrbeta(10, 4, 8)
+  dqset.seed(seed)
+  r2 <- dqrbeta(10, 4, 8)
+  expect_equal(r1, r2)
+})
+
+test_that("beta produces expected results", {
+  shape1 <- 4
+  shape2 <- 8
+  r1 <- dqrbeta(1e6, shape1, shape2)
+  expect_equal(mean(r1), shape1 / (shape1 + shape2), tolerance = 0.005)
+  expect_equal(var(r1), shape1 * shape2 / ((shape1 + shape2)^2 * (shape1 + shape2 + 1)), tolerance = 0.05)
+})
+
 
 test_that("gamma produces warning or error when both shape and rate are specified", {
   expect_warning(dqrgamma(10, 2, rate = 2, scale = 0.5), "specify 'rate' or 'scale' but not both")
