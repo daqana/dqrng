@@ -16,12 +16,12 @@ the reformulation of McFarland (2016
 ) is used for normal, log-normal, and exponential random draws. The gama
 distribution uses the algorithm by Marsaglia and Tsang (2000
 [doi:10.1145/358407.358414](https://doi.org/10.1145/358407.358414) ) The
-fast sampling methods support unweighted sampling both with and without
-replacement. These functions are exported to R and as a C++ interface
-and are enabled for use with the default 64 bit generator from the PCG
-family, Xoroshiro128+/++/\*\*, Xoshiro256+/++/\*\* and MWC192X as well
-as the 64 bit version of the 20 rounds Threefry engine (Salmon et al.,
-2011
+fast sampling methods support weighted and unweighted sampling both with
+and without replacement. These functions are exported to R and as a C++
+interface and are enabled for use with the default 64 bit generator from
+the PCG family, Xoroshiro128+/++/\*\*, Xoshiro256+/++/\*\* and MWC192X
+as well as the 64 bit version of the 20 rounds Threefry engine (Salmon
+et al., 2011
 [doi:10.1145/2063384.2063405](https://doi.org/10.1145/2063384.2063405) )
 as provided by the package 'sitmo'.
 
@@ -70,3 +70,6 @@ Other contributors:
   holder\]
 
 - Pekka Pulkkinen (Float64full) \[copyright holder\]
+
+- Valerio Gherardi ([ORCID](https://orcid.org/0000-0002-8215-3013))
+  \[copyright holder\]

@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dqrng</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@
                         <h4 data-toc-skip class="author">Ralf
 Stubner</h4>
             
-            <h4 data-toc-skip class="date">2026-12-15</h4>
+            <h4 data-toc-skip class="date">2026-12-27</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/daqana/dqrng/blob/main/vignettes/dqrng.Rmd" class="external-link"><code>vignettes/dqrng.Rmd</code></a></small>
       <div class="d-none name"><code>dqrng.Rmd</code></div>
@@ -70,10 +70,11 @@ Stubner</h4>
 
     
     
+<!-- dqrng.Rmd is generated from orig/_dgrng.Rmd. Please edit that file -->
 <p>The dqrng package provides fast random number generators (RNG) with
 good statistical properties for usage with R. It combines these RNGs
 with fast distribution functions to sample from uniform, normal,
-lognormal, or exponential distributions. Both the RNGs and the
+log-normal, or exponential distributions. Both the RNGs and the
 distribution functions are distributed as C++ header-only library.</p>
 <div class="section level2">
 <h2 id="supported-random-number-generators">Supported Random Number Generators<a class="anchor" aria-label="anchor" href="#supported-random-number-generators"></a>
@@ -82,19 +83,20 @@ distribution functions are distributed as C++ header-only library.</p>
 <ul>
 <li>
 <strong>pcg64</strong> The default 64 bit variant from the PCG
-family developed by Melissa O’Neill. See <a href="https://www.pcg-random.org/" class="external-link uri">https://www.pcg-random.org/</a> for more details.</li>
+family developed by Melissa O’Neill. See <span class="citation">O’Neill
+(2014)</span> and <a href="https://www.pcg-random.org/" class="external-link uri">https://www.pcg-random.org/</a> for more details.</li>
 <li>
 <strong>Xoroshiro128++</strong> and <strong>Xoshiro256++</strong>
-RNGs developed by David Blackman and Sebastiano Vigna. See <a href="https://prng.di.unimi.it/" class="external-link uri">https://prng.di.unimi.it/</a> for more details. The older
+RNGs developed by David Blackman and Sebastiano Vigna. See <span class="citation">Blackman and Vigna (2021)</span> and <a href="https://prng.di.unimi.it/" class="external-link uri">https://prng.di.unimi.it/</a> for more details. The older
 generators Xoroshiro128+ and Xoshiro256+ should be used only for
 backwards compatibility.</li>
 <li>
 <strong>MWC192X</strong> A scrambled multiply-with-carry generator
-developed by Sebastiano Vigna (2026). See <a href="https://prng.di.unimi.it/" class="external-link uri">https://prng.di.unimi.it/</a> for more details.</li>
+developed by <span class="citation">Vigna (2026)</span>. See <a href="https://prng.di.unimi.it/" class="external-link uri">https://prng.di.unimi.it/</a> for more details.</li>
 <li>
 <strong>Threefry</strong> The 64 bit version of the 20 rounds
-Threefry engine (Salmon et al., 2011) as provided by the package
-‘sitmo’.</li>
+Threefry engine <span class="citation">(Salmon et al. 2011)</span> as
+provided by the package ‘sitmo’.</li>
 </ul>
 <p>Of these RNGs Xoroshiro128++ is used as default since it is fast,
 small and has good statistical properties.</p>
@@ -141,60 +143,60 @@ can switch the RNG might look like this:</p>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"pi ~= "</span>, <span class="fu">piR</span><span class="op">(</span><span class="va">N</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; pi ~=  3.140899</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   1.339   0.170   1.508</span></span></code></pre></div>
+<span><span class="co">#&gt;   1.798   0.220   2.027</span></span></code></pre></div>
 <p>Using dqrng is about three times faster:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">42</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"pi ~= "</span>, <span class="fu">piR</span><span class="op">(</span><span class="va">N</span>, rng <span class="op">=</span> <span class="fu">dqrng</span><span class="fu">::</span><span class="va"><a href="../reference/dqrng-functions.html">dqrunif</a></span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; pi ~=  3.141429</span></span>
+<span><span class="co">#&gt; pi ~=  3.141349</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.603   0.161   0.790</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.566   0.157   0.723</span></span></code></pre></div>
 <p>Since the calculations add a constant off-set, the speed-up for the
 RNGs alone has to be even greater:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.373   0.054   0.426</span></span>
+<span><span class="co">#&gt;   0.343   0.044   0.388</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.052   0.048   0.099</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.076   0.048   0.125</span></span></code></pre></div>
 <p>Similar for the exponential distribution:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.523   0.061   0.585</span></span>
+<span><span class="co">#&gt;   0.504   0.050   0.556</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrexp</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.058   0.042   0.101</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.069   0.028   0.097</span></span></code></pre></div>
 <p>And for the (log)normal distribution:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.763   0.053   0.817</span></span>
+<span><span class="co">#&gt;   0.710   0.046   0.756</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrnorm</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.058   0.046   0.103</span></span>
+<span><span class="co">#&gt;   0.061   0.042   0.103</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   1.006   0.051   1.056</span></span>
+<span><span class="co">#&gt;   0.921   0.044   0.967</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrlnorm</a></span><span class="op">(</span><span class="va">N</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.165   0.036   0.201</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.159   0.040   0.200</span></span></code></pre></div>
 <p>As well as for sampling with and without replacement:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">)</span>   <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">N</span>, <span class="va">N</span><span class="op">/</span><span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;    0.67    0.00    0.67</span></span>
+<span><span class="co">#&gt;   0.729   0.015   0.783</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">)</span> <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">N</span>, <span class="va">N</span><span class="op">/</span><span class="fl">100</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.072   0.000   0.072</span></span>
+<span><span class="co">#&gt;   0.061   0.011   0.073</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">)</span>   <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">N</span>, <span class="va">N</span><span class="op">/</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   3.244   1.604   4.942</span></span>
+<span><span class="co">#&gt;   2.770   2.161   4.931</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">100</span><span class="op">)</span> <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">N</span>, <span class="va">N</span><span class="op">/</span><span class="fl">100</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.426   0.000   0.427</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.284   0.018   0.302</span></span></code></pre></div>
 <p>It is also possible to register the supplied generators as
 user-supplied RNGs. This way <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code> and
 <code><a href="../reference/dqrng-functions.html">dqset.seed()</a></code> influence both <code>(dq)runif</code> and
@@ -204,25 +206,25 @@ and <code>dqrexp</code> still give different results:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/user-supplied-rng.html">register_methods</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>;   <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.9495984 0.1481275 0.9879830 0.9037571 0.6526855</span></span>
+<span><span class="co">#&gt; [1] 0.3143534 0.7835753 0.1443660 0.1109871 0.6433407</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>;   <span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.9495984 0.1481275 0.9879830 0.9037571 0.6526855</span></span>
+<span><span class="co">#&gt; [1] 0.3143534 0.7835753 0.1443660 0.1109871 0.6433407</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.20305155  0.40314056 -0.03886119 -0.26321993 -1.06612807</span></span>
+<span><span class="co">#&gt; [1]  0.6654198 -0.8923028  0.4976067  0.3005745 -1.3271454</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.20305155  0.40314056 -0.03886119 -0.26321993 -1.06612807</span></span>
+<span><span class="co">#&gt; [1]  0.6654198 -0.8923028  0.4976067  0.3005745 -1.3271454</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Lognormal.html" class="external-link">rlnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.8162362 1.4965172 0.9618842 0.7685728 0.3443392</span></span>
+<span><span class="co">#&gt; [1] 1.9453071 0.4097112 1.6447801 1.3506345 0.2652333</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrlnorm</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.8162362 1.4965172 0.9618842 0.7685728 0.3443392</span></span>
+<span><span class="co">#&gt; [1] 1.9453071 0.4097112 1.6447801 1.3506345 0.2652333</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>;   <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">rt</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.19546209 -0.04367282  0.15811721  0.19180189  0.74262854</span></span>
+<span><span class="co">#&gt; [1]  0.88822324  0.46105715 -0.71982183  0.01101503  2.58380468</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqset.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>; <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/TDist.html" class="external-link">rt</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] -0.19546209 -0.04367282  0.15811721  0.19180189  0.74262854</span></span>
+<span><span class="co">#&gt; [1]  0.88822324  0.46105715 -0.71982183  0.01101503  2.58380468</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>;   <span class="fu">stats</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.010267415 0.002531207 0.037844201 0.263555844 0.212631434</span></span>
+<span><span class="co">#&gt; [1] 0.0950560698 0.0567150561 0.1541222748 0.2512966671 0.0002175758</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">4711</span><span class="op">)</span>;   <span class="fu">dqrng</span><span class="fu">::</span><span class="fu"><a href="../reference/dqrng-functions.html">dqrexp</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.23898145 0.04031779 0.17779823 0.11080481 0.05091730</span></span>
+<span><span class="co">#&gt; [1] 0.05629027 0.15690836 0.05865178 0.02995967 0.06641618</span></span>
 <span><span class="fu"><a href="../reference/user-supplied-rng.html">restore_methods</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>You can automatically register these methods when loading this
 package by setting the option <code>dqrng.register_methods</code> to
@@ -234,14 +236,13 @@ restored. The function pair <code><a href="../reference/dqrng-functions.html">dq
 <code><a href="../reference/dqrng-functions.html">dqrng_set_state()</a></code> can be used for this task:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="op">(</span><span class="va">state</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dqrng-functions.html">dqrng_get_state</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "mwc192x"              "5639280075473633075"  "12036229845900085848"</span></span>
-<span><span class="co">#&gt; [4] "1691540285220788982"</span></span>
+<span><span class="co">#&gt; [1] "default"             "7442421893577288217" "2933090096537006399"</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.68922100 0.09725731 0.06542955 0.26350838 0.22791305</span></span>
+<span><span class="co">#&gt; [1] 0.850198175 0.184318214 0.003138956 0.071103977 0.430195275</span></span>
 <span><span class="co"># many other operations, that could even change the used RNG type</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqrng_set_state</a></span><span class="op">(</span><span class="va">state</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="fl">5</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 0.68922100 0.09725731 0.06542955 0.26350838 0.22791305</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 0.850198175 0.184318214 0.003138956 0.071103977 0.430195275</span></span></code></pre></div>
 <p>Note that the state is represented by a character vector, since the
 unsigned 64 and 128 bit integers used by the supported RNGs cannot be
 represented in R otherwise. Generally this state should be treated as an
@@ -293,9 +294,9 @@ we can use:</p>
 <span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cat.html" class="external-link">cat</a></span><span class="op">(</span><span class="st">"pi ~= "</span>, <span class="fu">piCpp</span><span class="op">(</span><span class="fl">1e7</span><span class="op">)</span>, <span class="st">"\n"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; pi ~=  3.141429</span></span>
+<span><span class="co">#&gt; pi ~=  3.141349</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.597   0.108   0.705</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.605   0.113   0.718</span></span></code></pre></div>
 <p>Note that in C++ you have to use <code>dqrng::dqset_seed()</code>,
 whereas the analogue function in the R interface is called
 <code><a href="../reference/dqrng-functions.html">dqrng::dqset.seed()</a></code>. For sampling with and without
@@ -314,7 +315,7 @@ replacement <code>dqrng::dqsample_int()</code> and
 <span id="cb11-10"><a href="#cb11-10" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">sampleCpp</span><span class="op">(</span><span class="fl">1000</span><span class="op">)</span></span>
-<span><span class="co">#&gt; 436 754 736 492 649 534 175 743 270 364</span></span></code></pre></div>
+<span><span class="co">#&gt; 908 934 330 647 950 802 204 248 342 103</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="using-the-header-only-library">Using the header only library<a class="anchor" aria-label="anchor" href="#using-the-header-only-library"></a>
@@ -372,11 +373,11 @@ used together with <code>dqrng::normal_distribution</code>:</p>
 <span id="cb13-40"><a href="#cb13-40" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">splitmix_rnorm</span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] -0.71716518  1.02676002  1.03668729  0.95973357  0.04410489 -0.79508892  0.77545194</span></span>
-<span><span class="co">#&gt;  [8] -0.51307647  0.62463554 -0.92950052</span></span>
+<span><span class="co">#&gt;  [1] -0.71716518  1.02676002  1.03668729  0.95973357  0.04410489 -0.79508892  0.77545194 -0.51307647</span></span>
+<span><span class="co">#&gt;  [9]  0.62463554 -0.92950052</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">splitmix_rnorm</span><span class="op">(</span><span class="fl">1e7</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.076   0.043   0.120</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.065   0.046   0.112</span></span></code></pre></div>
 <p>Since SplitMix is a very fast RNG, the speed of this function is
 comparable to <code>dqrnorm</code>. Generally speaking you can use any
 C++11 compliant RNG with 64 bit output size. For example, here the 64
@@ -402,7 +403,7 @@ bit Threefry engine with 13 rounds from package sitmo is used:</p>
 <span><span class="co">#&gt;  [9] -0.3958559 -0.8024005</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">threefry_rnorm</span><span class="op">(</span><span class="fl">1e7</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.190   0.043   0.233</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.177   0.038   0.215</span></span></code></pre></div>
 <p>Note that for the (recommended) Threefry engine with 20 rounds some
 additional integration is provided in the <code>dqrng_threefry.h</code>
 header file.</p>
@@ -425,11 +426,11 @@ using the standard library from C++11:</p>
 <span id="cb17-13"><a href="#cb17-13" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">std_rnorm</span><span class="op">(</span><span class="fl">10</span><span class="op">)</span></span>
-<span><span class="co">#&gt;  [1] -0.26880424  0.64805041 -0.68335332 -0.26321337 -0.94099335 -0.02346213 -0.75671470</span></span>
-<span><span class="co">#&gt;  [8] -1.04353248  1.06100816  0.26056680</span></span>
+<span><span class="co">#&gt;  [1] -0.26880424  0.64805041 -0.68335332 -0.26321337 -0.94099335 -0.02346213 -0.75671470 -1.04353248</span></span>
+<span><span class="co">#&gt;  [9]  1.06100816  0.26056680</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">std_rnorm</span><span class="op">(</span><span class="fl">1e7</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.270   0.043   0.313</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.233   0.040   0.274</span></span></code></pre></div>
 <p>Typically this is not as fast as <code>dqrnorm</code>, but the
 technique is useful to support distributions not (yet) included in
 dqrng. Note however, that the algorithms used for the distributions from
@@ -457,14 +458,15 @@ normal distribution function:</p>
 <span><span class="co">#&gt;  [9] -0.3259150  0.1027345</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu">boost_pcg_rnorm</span><span class="op">(</span><span class="fl">1e7</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.115   0.048   0.163</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.096   0.042   0.139</span></span></code></pre></div>
 <p>This is quite fast since
 <code>boost::random::normal_distribution</code> uses the fast Ziggurat
-algorithm. For some applications it is necessary to draw random numbers
-from multiple distributions with varying parameters. The following
-function uses a binomial distribution (from <code>boost.random</code>)
-as well as the normal distribution from <code>dqrng</code>. The
-parameters of the distributions are adjusted for every draw using
+algorithm <span class="citation">(Marsaglia and Tsang 2000)</span>. For
+some applications it is necessary to draw random numbers from multiple
+distributions with varying parameters. The following function uses a
+binomial distribution (from <code>boost.random</code>) as well as the
+normal distribution from <code>dqrng</code>. The parameters of the
+distributions are adjusted for every draw using
 <code>&lt;distribution&gt;::param_type</code>:</p>
 <div class="sourceCode" id="cb21"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Rcpp.h&gt;</span></span>
 <span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a><span class="co">// [[Rcpp::depends(dqrng, BH)]]</span></span>
@@ -541,6 +543,41 @@ functions:</p>
 <span><span class="co">#&gt; [3,]         0 -1.1484083 5.1180677</span></span>
 <span><span class="co">#&gt; [4,]         0 -1.1584171 2.0178426</span></span>
 <span><span class="co">#&gt; [5,]         1  0.9545029 5.9704623</span></span></code></pre></div>
+</div>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-blackmanScrambledLinearPseudorandom2021" class="csl-entry">
+Blackman, David, and Sebastiano Vigna. 2021. <span>“Scrambled
+<span>Linear Pseudorandom Number Generators</span>.”</span> <em>ACM
+Transactions on Mathematical Software</em> 47 (4): 1–32. <a href="https://doi.org/10.1145/3460772" class="external-link">https://doi.org/10.1145/3460772</a>.
+</div>
+<div id="ref-marsagliaZigguratMethodGenerating2000" class="csl-entry">
+Marsaglia, George, and Wai Wan Tsang. 2000. <span>“The <span>Ziggurat
+Method</span> for <span>Generating Random Variables</span>.”</span>
+<em>Journal of Statistical Software</em> 5 (8). <a href="https://doi.org/10.18637/jss.v005.i08" class="external-link">https://doi.org/10.18637/jss.v005.i08</a>.
+</div>
+<div id="ref-oneillPCGFamilySimple2014" class="csl-entry">
+O’Neill, Melissa. 2014. <em><span>PCG</span>: <span>A Family</span> of
+<span>Simple Fast Space-Efficient Statistically Good Algorithms</span>
+for <span>Random Number Generation</span></em>. HMC-CS-2014-0905. <a href="https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf" class="external-link">https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf</a>.
+</div>
+<div id="ref-salmonParallelRandomNumbers2011" class="csl-entry">
+Salmon, John K., Mark A. Moraes, Ron O. Dror, and David E. Shaw. 2011.
+<span>“Parallel <span>Random Numbers</span>: <span>As Easy As</span> 1,
+2, 3.”</span> <em>Proceedings of 2011 <span>International
+Conference</span> for <span>High Performance Computing</span>,
+<span>Networking</span>, <span>Storage</span> and
+<span>Analysis</span></em> (New York, NY, USA), <span>SC</span> ’11,
+November, 16:1–12. <a href="https://doi.org/10.1145/2063384.2063405" class="external-link">https://doi.org/10.1145/2063384.2063405</a>.
+</div>
+<div id="ref-vignaScrambledMultiplywithCarryPseudorandom2026" class="csl-entry">
+Vigna, Sebastiano. 2026. <em>Scrambled
+<span>Multiply</span>-with-<span>Carry Pseudorandom Number
+Generators</span></em>. arXiv:2610.27313. arXiv. <a href="https://doi.org/10.48550/arXiv.2610.27313" class="external-link">https://doi.org/10.48550/arXiv.2610.27313</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

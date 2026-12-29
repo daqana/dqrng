@@ -31,18 +31,21 @@
 - **Pekka Pulkkinen**. Copyright holder.  
   Float64full
 
+- **Valerio Gherardi**. Copyright holder.
+  [](https://orcid.org/0000-0002-8215-3013)
+
 ## Citation
 
 Source:
 [`DESCRIPTION`](https://github.com/daqana/dqrng/blob/main/DESCRIPTION)
 
 Stubner R (2026). *dqrng: Fast Pseudo Random Number Generators*. R
-package version 0.4.1.10, <https://daqana.github.io/dqrng/>.
+package version 0.4.1.11, <https://daqana.github.io/dqrng/>.
 
     @Manual{,
       title = {dqrng: Fast Pseudo Random Number Generators},
       author = {Ralf Stubner},
       year = {2026},
-      note = {R package version 0.4.1.10},
+      note = {R package version 0.4.1.11},
       url = {https://daqana.github.io/dqrng/},
     }

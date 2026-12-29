@@ -187,13 +187,13 @@ symnum(x = cor(res), cutpoints = c(0.001, 0.003, 0.999),
        abbr.colnames = FALSE, corr = TRUE)
 #>                     
 #> [1,] 1              
-#> [2,] ? 1            
+#> [2,]   1            
 #> [3,]     1          
-#> [4,]   ?   1        
+#> [4,]       1        
 #> [5,]       ? 1      
-#> [6,]   ? ?     1    
-#> [7,]             1  
-#> [8,]       ?       1
+#> [6,] ?       ? 1    
+#> [7,] ?           1  
+#> [8,]     ? ?   ?   1
 #> attr(,"legend")
 #> [1] 0 ' ' 0.001 '?' 0.003 '!' 0.999 '1' 1
 ```
@@ -271,8 +271,8 @@ bm[,1:4]
 #> # A tibble: 2 × 4
 #>   expression                            min   median `itr/sec`
 #>   <bch:expr>                       <bch:tm> <bch:tm>     <dbl>
-#> 1 parallel_random_sum(1e+07, 8, 4)    267ms    268ms      3.74
-#> 2 random_sum(1e+07, 8)                565ms    565ms      1.77
+#> 1 parallel_random_sum(1e+07, 8, 4)    233ms    236ms      4.18
+#> 2 random_sum(1e+07, 8)                540ms    540ms      1.85
 ```
 
 Note that the thread local RNG uses `std::unique_ptr` instead of
@@ -421,10 +421,10 @@ bench::mark(stats::runif(n),
 #> # A tibble: 4 × 6
 #>   expression                       min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr>                  <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 stats::runif(n)               33.7ms  35.36ms      27.2    7.63MB     2.10
-#> 2 dqrng::dqrunif(n)              4.5ms   9.08ms     119.     7.63MB     4.27
-#> 3 runif_para(n, threads = 2L)   2.64ms   5.31ms     187.     7.63MB     9.46
-#> 4 runif_para(n, threads = 1L)   5.01ms   9.23ms     114.     7.63MB     4.31
+#> 1 stats::runif(n)              33.33ms   39.7ms      25.2    7.63MB     2.10
+#> 2 dqrng::dqrunif(n)             9.62ms   11.4ms      81.2    7.63MB     9.28
+#> 3 runif_para(n, threads = 2L)   4.45ms    5.3ms     176.     7.63MB    18.1 
+#> 4 runif_para(n, threads = 1L)   8.28ms   10.4ms      93.8    7.63MB    12.3
 bench::mark(stats::rnorm(n),
             dqrng::dqrnorm(n),
             rnorm_para(n, threads = 2L),
@@ -433,10 +433,10 @@ bench::mark(stats::rnorm(n),
 #> # A tibble: 4 × 6
 #>   expression                       min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr>                  <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 stats::rnorm(n)              70.17ms  73.85ms      13.5    7.63MB     0   
-#> 2 dqrng::dqrnorm(n)             4.27ms   6.11ms     164.     7.63MB     8.72
-#> 3 rnorm_para(n, threads = 2L)   2.68ms   4.98ms     205.     7.63MB     8.81
-#> 4 rnorm_para(n, threads = 1L)   4.99ms   6.34ms     157.     7.63MB     6.45
+#> 1 stats::rnorm(n)              68.41ms  74.66ms      13.3    7.63MB     2.22
+#> 2 dqrng::dqrnorm(n)             4.17ms   7.96ms     136.     7.63MB    14.4 
+#> 3 rnorm_para(n, threads = 2L)   4.49ms   5.81ms     167.     7.63MB    20.9 
+#> 4 rnorm_para(n, threads = 1L)   8.21ms  10.32ms      97.9    7.63MB     9.33
 bench::mark(stats::rexp(n),
             dqrng::dqrexp(n),
             rexp_para(n, threads = 2L),
@@ -445,10 +445,10 @@ bench::mark(stats::rexp(n),
 #> # A tibble: 4 × 6
 #>   expression                      min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr>                 <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 stats::rexp(n)              51.55ms  53.26ms      18.7    7.63MB     0   
-#> 2 dqrng::dqrexp(n)             4.14ms   5.59ms     179.     7.63MB     8.74
-#> 3 rexp_para(n, threads = 2L)   3.16ms   5.87ms     175.     7.63MB     6.47
-#> 4 rexp_para(n, threads = 1L)   6.07ms   7.67ms     126.     7.63MB     6.49
+#> 1 stats::rexp(n)              48.59ms     49ms      20.2    7.63MB     2.24
+#> 2 dqrng::dqrexp(n)             4.14ms   6.14ms     146.     7.63MB    17.1 
+#> 3 rexp_para(n, threads = 2L)   5.26ms   6.65ms     145.     7.63MB    18.4 
+#> 4 rexp_para(n, threads = 1L)    9.8ms  11.68ms      85.6    7.63MB     9.26
 ```
 
 Here the actual implementation of the template function:
@@ -547,11 +547,10 @@ runif_para(30)
 #> [17] 0.14920422 0.27723804 0.59308120 0.07853078 0.63040483 0.21707435 0.25876379 0.81296194
 #> [25] 0.53645030 0.29976254 0.37159454 0.38683266 0.03737063 0.03359113
 runif_para(30) # Different values, as expected
-#>  [1] 0.646831542 0.378089116 0.493795112 0.214934597 0.501976654 0.128367803 0.012745952
-#>  [8] 0.669304282 0.421289455 0.580001266 0.985460064 0.093296834 0.595594108 0.067344204
-#> [15] 0.738176741 0.059677902 0.191877203 0.425571240 0.535212161 0.777199535 0.462971481
-#> [22] 0.222718199 0.418285869 0.620787219 0.566432541 0.094250313 0.861051406 0.009309542
-#> [29] 0.350106622 0.759479294
+#>  [1] 0.646831542 0.378089116 0.493795112 0.214934597 0.501976654 0.128367803 0.012745952 0.669304282
+#>  [9] 0.421289455 0.580001266 0.985460064 0.093296834 0.595594108 0.067344204 0.738176741 0.059677902
+#> [17] 0.191877203 0.425571240 0.535212161 0.777199535 0.462971481 0.222718199 0.418285869 0.620787219
+#> [25] 0.566432541 0.094250313 0.861051406 0.009309542 0.350106622 0.759479294
 ```
 
 Pitfall: should you use `parallel_generate()` in concurrent threads or
@@ -567,12 +566,10 @@ overlap like this:
 
 # Seed used in the first thread
 dqset.seed(546, 1); (v1 <- rnorm_para(8, streams = 4))
-#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870
-#> [8] -0.88079283
+#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870 -0.88079283
 # Seed used in the second thread
 dqset.seed(546, 2); (v2 <- rnorm_para(8, streams = 4))
-#> [1]  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870 -0.88079283  1.40041447
-#> [8]  0.26961801
+#> [1]  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870 -0.88079283  1.40041447  0.26961801
 ```
 
 Note how values 1-6 of v2 are identical to values 3-8 of v1 because of
@@ -588,12 +585,10 @@ any more:
 
 # Seed used in the first thread
 dqset.seed(546, 1); (v1 <- rnorm_para(8, streams = 4))
-#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870
-#> [8] -0.88079283
+#> [1]  0.09489878 -0.07061554  1.05301689 -0.08166721 -0.49830640 -1.46674595 -0.27593870 -0.88079283
 # Seed used in the second thread
 dqset.seed(546, 5); (v2 <- rnorm_para(8, streams = 4))
-#> [1]  1.40041447  0.26961801 -0.72690546 -1.52798602 -0.05317573 -0.38756318  1.61645953
-#> [8]  0.68748132
+#> [1]  1.40041447  0.26961801 -0.72690546 -1.52798602 -0.05317573 -0.38756318  1.61645953  0.68748132
 ```
 
 As an alternative, when can also use a generator with support for
@@ -607,8 +602,7 @@ dqset.seed(546, 1); (v1 <- rnorm_para(8, use_substream = TRUE, streams = 4))
 #> [1] -0.2819264  0.8860270 -0.4054610 -0.1912802  1.6875880  0.7256085  0.8589592 -0.3075975
 # Seed used in the second thread
 dqset.seed(546, 2); (v2 <- rnorm_para(8, use_substream = TRUE, streams = 4))
-#> [1]  0.92057053  1.11869229 -0.58498807 -0.02014048 -2.26198514  0.65587865  0.94747013
-#> [8] -1.24540426
+#> [1]  0.92057053  1.11869229 -0.58498807 -0.02014048 -2.26198514  0.65587865  0.94747013 -1.24540426
 ```
 
 Here the results stay independent, even though the two RNG states are

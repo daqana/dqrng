@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">dqrng</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.10</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.1.11</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -62,7 +62,7 @@
                         <h4 data-toc-skip class="author">Ralf
 Stubner</h4>
             
-            <h4 data-toc-skip class="date">2026-12-15</h4>
+            <h4 data-toc-skip class="date">2026-12-29</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/daqana/dqrng/blob/main/vignettes/sample.Rmd" class="external-link"><code>vignettes/sample.Rmd</code></a></small>
       <div class="d-none name"><code>sample.Rmd</code></div>
@@ -70,6 +70,7 @@ Stubner</h4>
 
     
     
+<!-- sample.Rmd is generated from orig/_sample.Rmd. Please edit that file -->
 <p>Random sampling from a fixed set is used in many areas of statistical
 computing. The performance of this operation can be critical, especially
 when the sampled set is large. The fast RNGs provided in this package
@@ -82,19 +83,19 @@ algorithms.</p>
 range</a> one gets good performance for sampling with replacement:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
-<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
-<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
-<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">*</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">*</span><span class="va">m</span>, <span class="va">n</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
+<span><span class="va">size</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">*</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">*</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
 <span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
-<col width="54%">
-<col width="10%">
-<col width="10%">
+<col width="56%">
+<col width="9%">
+<col width="9%">
 <col width="12%">
 <col width="12%">
 </colgroup>
@@ -107,31 +108,31 @@ range</a> one gets good performance for sampling with replacement:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">sample.int(m, n, replace = TRUE)</td>
-<td align="right">307.6µs</td>
-<td align="right">353.6µs</td>
-<td align="right">2490.769</td>
+<td align="left">sample.int(n, size, replace = TRUE)</td>
+<td align="right">356.9µs</td>
+<td align="right">696.7µs</td>
+<td align="right">1398.542</td>
 <td align="right">39.1KB</td>
 </tr>
 <tr class="even">
-<td align="left">sample.int(10000 * m, n, replace = TRUE)</td>
-<td align="right">682.1µs</td>
-<td align="right">798.7µs</td>
-<td align="right">1094.989</td>
+<td align="left">sample.int(10000 * n, size, replace = TRUE)</td>
+<td align="right">681.2µs</td>
+<td align="right">821.1µs</td>
+<td align="right">1079.798</td>
 <td align="right">78.2KB</td>
 </tr>
 <tr class="odd">
-<td align="left">dqsample.int(m, n, replace = TRUE)</td>
-<td align="right">54.7µs</td>
-<td align="right">68.2µs</td>
-<td align="right">12087.214</td>
-<td align="right">39.1KB</td>
+<td align="left">dqsample.int(n, size, replace = TRUE)</td>
+<td align="right">50.4µs</td>
+<td align="right">55µs</td>
+<td align="right">15290.122</td>
+<td align="right">43.8KB</td>
 </tr>
 <tr class="even">
-<td align="left">dqsample.int(10000 * m, n, replace = TRUE)</td>
-<td align="right">60.6µs</td>
-<td align="right">66.7µs</td>
-<td align="right">11776.800</td>
+<td align="left">dqsample.int(10000 * n, size, replace = TRUE)</td>
+<td align="right">57.5µs</td>
+<td align="right">63.1µs</td>
+<td align="right">13315.079</td>
 <td align="right">82.9KB</td>
 </tr>
 </tbody>
@@ -145,10 +146,10 @@ appropriate part of the full list and returns that. The algorithm used
 in R is similar but dqrng has the edge with respect to performance:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
-<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
-<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">6e5</span></span>
-<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
+<span><span class="va">size</span> <span class="op">&lt;-</span> <span class="fl">6e5</span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
 <span>                  check <span class="op">=</span> <span class="cn">FALSE</span>, min_iterations <span class="op">=</span> <span class="fl">50</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
@@ -161,17 +162,17 @@ in R is similar but dqrng has the edge with respect to performance:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">sample.int(m, n)</td>
-<td align="right">66.4ms</td>
-<td align="right">73.6ms</td>
-<td align="right">11.95449</td>
+<td align="left">sample.int(n, size)</td>
+<td align="right">55.2ms</td>
+<td align="right">67.7ms</td>
+<td align="right">14.54421</td>
 <td align="right">6.1MB</td>
 </tr>
 <tr class="even">
-<td align="left">dqsample.int(m, n)</td>
-<td align="right">16.6ms</td>
-<td align="right">18.8ms</td>
-<td align="right">48.44048</td>
+<td align="left">dqsample.int(n, size)</td>
+<td align="right">15.1ms</td>
+<td align="right">19.1ms</td>
+<td align="right">50.51600</td>
 <td align="right">6.1MB</td>
 </tr>
 </tbody>
@@ -184,20 +185,20 @@ which is based on a <a href="https://lemire.me/blog/2012/11/13/fast-sets-of-inte
 is even faster, though:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
-<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
-<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
-<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, useHash <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
+<span><span class="va">size</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, useHash <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
 <span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
-<col width="47%">
+<col width="48%">
 <col width="12%">
-<col width="11%">
-<col width="14%">
-<col width="14%">
+<col width="12%">
+<col width="13%">
+<col width="13%">
 </colgroup>
 <thead><tr class="header">
 <th align="left">expression</th>
@@ -208,24 +209,24 @@ is even faster, though:</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">sample.int(m, n)</td>
-<td align="right">1.13ms</td>
-<td align="right">1.5ms</td>
-<td align="right">492.6761</td>
+<td align="left">sample.int(n, size)</td>
+<td align="right">1.14ms</td>
+<td align="right">1.52ms</td>
+<td align="right">548.7606</td>
 <td align="right">3.85MB</td>
 </tr>
 <tr class="even">
-<td align="left">sample.int(m, n, useHash = TRUE)</td>
-<td align="right">477.79µs</td>
-<td align="right">619.8µs</td>
-<td align="right">1279.5575</td>
+<td align="left">sample.int(n, size, useHash = TRUE)</td>
+<td align="right">473.92µs</td>
+<td align="right">537.92µs</td>
+<td align="right">1628.9109</td>
 <td align="right">167.16KB</td>
 </tr>
 <tr class="odd">
-<td align="left">dqsample.int(m, n)</td>
-<td align="right">162.65µs</td>
-<td align="right">185µs</td>
-<td align="right">4279.1224</td>
+<td align="left">dqsample.int(n, size)</td>
+<td align="right">163.62µs</td>
+<td align="right">273.84µs</td>
+<td align="right">3927.7015</td>
 <td align="right">39.11KB</td>
 </tr>
 </tbody>
@@ -235,19 +236,144 @@ hashset based rejection sampling. Both hashset based methods have
 similar performance and are much faster than R’s default method.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
-<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
-<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e2</span></span>
-<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span>, useHash <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
+<span><span class="va">size</span> <span class="op">&lt;-</span> <span class="fl">1e2</span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, useHash <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
 <span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <colgroup>
-<col width="46%">
+<col width="48%">
 <col width="12%">
+<col width="10%">
+<col width="14%">
+<col width="13%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">expression</th>
+<th align="right">min</th>
+<th align="right">median</th>
+<th align="right">itr/sec</th>
+<th align="right">mem_alloc</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">sample.int(n, size)</td>
+<td align="right">485.12µs</td>
+<td align="right">597.9µs</td>
+<td align="right">1360.929</td>
+<td align="right">3.81MB</td>
+</tr>
+<tr class="even">
+<td align="left">sample.int(n, size, useHash = TRUE)</td>
+<td align="right">12.18µs</td>
+<td align="right">14.8µs</td>
+<td align="right">55662.641</td>
+<td align="right">1.48KB</td>
+</tr>
+<tr class="odd">
+<td align="left">dqsample.int(n, size)</td>
+<td align="right">5.29µs</td>
+<td align="right">5.9µs</td>
+<td align="right">135467.264</td>
+<td align="right">448B</td>
+</tr>
+</tbody>
+</table>
+<p>For larger sampling ranges R uses the hashset by default, though
+<code>dqsample.int</code> is still faster:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e10</span></span>
+<span><span class="va">size</span> <span class="op">&lt;-</span> <span class="fl">1e5</span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span>,</span>
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">expression</th>
+<th align="right">min</th>
+<th align="right">median</th>
+<th align="right">itr/sec</th>
+<th align="right">mem_alloc</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">sample.int(n, size)</td>
+<td align="right">11.26ms</td>
+<td align="right">14.61ms</td>
+<td align="right">68.5061</td>
+<td align="right">1.76MB</td>
+</tr>
+<tr class="even">
+<td align="left">dqsample.int(n, size)</td>
+<td align="right">1.83ms</td>
+<td align="right">3.06ms</td>
+<td align="right">262.4329</td>
+<td align="right">781.3KB</td>
+</tr>
+</tbody>
+</table>
+<p>The case of of weighted sampling is more complicated. In addition to
+with or without replacement, one also has to consider the distribution
+of weights: Is it fairly even as produced by <code><a href="../reference/dqrng-functions.html">dqrunif()</a></code>? Or
+is the weight concentrated in one or only a few possibilities? Here only
+a few examples for weighted sampling both with replacement:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e6</span></span>
+<span><span class="va">size</span> <span class="op">&lt;-</span> <span class="fl">1e4</span></span>
+<span><span class="va">prob</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="va">prob</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="va">prob</span><span class="op">)</span>,</span>
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="58%">
+<col width="9%">
+<col width="9%">
 <col width="11%">
-<col width="15%">
+<col width="11%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">expression</th>
+<th align="right">min</th>
+<th align="right">median</th>
+<th align="right">itr/sec</th>
+<th align="right">mem_alloc</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">sample.int(n, size, replace = TRUE, prob = prob)</td>
+<td align="right">24.58ms</td>
+<td align="right">29.77ms</td>
+<td align="right">32.46962</td>
+<td align="right">11.5MB</td>
+</tr>
+<tr class="even">
+<td align="left">dqsample.int(n, size, replace = TRUE, prob = prob)</td>
+<td align="right">5.79ms</td>
+<td align="right">6.84ms</td>
+<td align="right">143.10204</td>
+<td align="right">39.1KB</td>
+</tr>
+</tbody>
+</table>
+<p>And without replacement:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, prob <span class="op">=</span> <span class="va">prob</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, prob <span class="op">=</span> <span class="va">prob</span><span class="op">)</span>,</span>
+<span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="49%">
+<col width="9%">
+<col width="9%">
+<col width="16%">
 <col width="14%">
 </colgroup>
 <thead><tr class="header">
@@ -259,39 +385,43 @@ similar performance and are much faster than R’s default method.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">sample.int(m, n)</td>
-<td align="right">485.82µs</td>
-<td align="right">773.8µs</td>
-<td align="right">1094.621</td>
-<td align="right">3.81MB</td>
+<td align="left">sample.int(n, size, prob = prob)</td>
+<td align="right">21.2s</td>
+<td align="right">21.2s</td>
+<td align="right">0.0471656</td>
+<td align="right">11.5MB</td>
 </tr>
 <tr class="even">
-<td align="left">sample.int(m, n, useHash = TRUE)</td>
-<td align="right">12.49µs</td>
-<td align="right">14.8µs</td>
-<td align="right">49762.092</td>
-<td align="right">1.48KB</td>
-</tr>
-<tr class="odd">
-<td align="left">dqsample.int(m, n)</td>
-<td align="right">4.44µs</td>
-<td align="right">5.1µs</td>
-<td align="right">149144.624</td>
-<td align="right">448B</td>
+<td align="left">dqsample.int(n, size, prob = prob)</td>
+<td align="right">5.89ms</td>
+<td align="right">6.48ms</td>
+<td align="right">149.8353384</td>
+<td align="right">39.1KB</td>
 </tr>
 </tbody>
 </table>
-<p>For larger sampling ranges R uses the hashset by default, though
-<code>dqsample.int</code> is still faster:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://daqana.github.io/dqrng/">dqrng</a></span><span class="op">)</span></span>
-<span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e10</span></span>
-<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">1e5</span></span>
-<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
-<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
+<p>Especially for weighted sampling without replacement the performance
+advantage compared with R’s default methods can be particularly
+large.</p>
+<p>There are also specialized functions for the case <code>n = 2</code>
+with both weighted and un-weighted sampling:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">2</span></span>
+<span><span class="va">prob</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/dqrng-functions.html">dqrunif</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
+<span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="va">prob</span><span class="op">)</span>,</span>
+<span>                  <span class="fu"><a href="../reference/dqsample.html">dqsample.int</a></span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span>, replace <span class="op">=</span> <span class="cn">TRUE</span>, prob <span class="op">=</span> <span class="va">prob</span><span class="op">)</span>,</span>
 <span>                  check <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">bm</span><span class="op">[</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">5</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
-<table class="table">
+<table style="width:100%;" class="table">
+<colgroup>
+<col width="58%">
+<col width="9%">
+<col width="9%">
+<col width="11%">
+<col width="11%">
+</colgroup>
 <thead><tr class="header">
 <th align="left">expression</th>
 <th align="right">min</th>
@@ -301,18 +431,32 @@ similar performance and are much faster than R’s default method.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">sample.int(m, n)</td>
-<td align="right">15.3ms</td>
-<td align="right">16.69ms</td>
-<td align="right">57.93778</td>
-<td align="right">1.76MB</td>
+<td align="left">sample.int(n, size, replace = TRUE)</td>
+<td align="right">219.7µs</td>
+<td align="right">232.3µs</td>
+<td align="right">3955.523</td>
+<td align="right">39.1KB</td>
 </tr>
 <tr class="even">
-<td align="left">dqsample.int(m, n)</td>
-<td align="right">1.74ms</td>
-<td align="right">3.43ms</td>
-<td align="right">235.78768</td>
-<td align="right">781.3KB</td>
+<td align="left">dqsample.int(n, size, replace = TRUE)</td>
+<td align="right">20.7µs</td>
+<td align="right">21.6µs</td>
+<td align="right">41920.514</td>
+<td align="right">39.1KB</td>
+</tr>
+<tr class="odd">
+<td align="left">sample.int(n, size, replace = TRUE, prob = prob)</td>
+<td align="right">134.3µs</td>
+<td align="right">139.9µs</td>
+<td align="right">6545.584</td>
+<td align="right">39.1KB</td>
+</tr>
+<tr class="even">
+<td align="left">dqsample.int(n, size, replace = TRUE, prob = prob)</td>
+<td align="right">43.6µs</td>
+<td align="right">49µs</td>
+<td align="right">17086.822</td>
+<td align="right">39.1KB</td>
 </tr>
 </tbody>
 </table>
@@ -324,26 +468,26 @@ similar performance and are much faster than R’s default method.</p>
 algorithms are presented in R-like pseudo code, even though the real
 implementation is in C++. For sampling rates above 50%, a partial <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" class="external-link">Fisher-Yates
 shuffle</a> is used:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">no_replace_shuffle</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
-<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span>
-<span>    <span class="fu">swap</span><span class="op">(</span><span class="va">tmp</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="va">tmp</span><span class="op">[</span><span class="va">i</span> <span class="op">+</span> <span class="fu">random_int</span><span class="op">(</span><span class="va">m</span><span class="op">-</span><span class="va">i</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
-<span>  <span class="va">tmp</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="va">n</span><span class="op">]</span></span>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">no_replace_shuffle</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">tmp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">size</span><span class="op">)</span><span class="op">)</span></span>
+<span>    <span class="fu">swap</span><span class="op">(</span><span class="va">tmp</span><span class="op">[</span><span class="va">i</span><span class="op">]</span>, <span class="va">tmp</span><span class="op">[</span><span class="va">i</span> <span class="op">+</span> <span class="fu">random_int</span><span class="op">(</span><span class="va">n</span><span class="op">-</span><span class="va">i</span><span class="op">)</span><span class="op">]</span><span class="op">)</span></span>
+<span>  <span class="va">tmp</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="va">size</span><span class="op">]</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p>where <code>random_int(m-i)</code> returns a random integer in
-<code>[0, m-i]</code>. Since the full population is kept in memory, this
+<p>where <code>random_int(n-i)</code> returns a random integer in
+<code>[0, n-i]</code>. Since the full population is kept in memory, this
 method is only suitable for high selection rates. One could expect that
 <a href="https://en.wikipedia.org/wiki/Reservoir_sampling" class="external-link">reservoir
 sampling</a> should work well for lower selection rates. However, in my
 tests set based algorithms were faster:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">no_replace_set</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">vector</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"..."</span>, length <span class="op">=</span> <span class="va">n</span><span class="op">)</span> <span class="co"># integer or numeric</span></span>
-<span>  <span class="va">elems</span> <span class="op">&lt;-</span> <span class="fu">new</span><span class="op">(</span><span class="va">set</span>, <span class="va">m</span>, <span class="va">n</span><span class="op">)</span> <span class="co"># set object for storing n objects out of m possible values</span></span>
-<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">no_replace_set</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">n</span>, <span class="va">size</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/vector.html" class="external-link">vector</a></span><span class="op">(</span>mode <span class="op">=</span> <span class="st">"..."</span>, length <span class="op">=</span> <span class="va">size</span><span class="op">)</span> <span class="co"># integer or numeric</span></span>
+<span>  <span class="va">elems</span> <span class="op">&lt;-</span> <span class="fu">new</span><span class="op">(</span><span class="va">set</span>, <span class="va">n</span>, <span class="va">size</span><span class="op">)</span> <span class="co"># set object for storing size objects out of n possible values</span></span>
+<span>  <span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="va">size</span><span class="op">)</span><span class="op">)</span></span>
 <span>    <span class="kw">while</span> <span class="op">(</span><span class="cn">TRUE</span><span class="op">)</span> <span class="op">{</span></span>
-<span>      <span class="va">v</span> <span class="op">=</span> <span class="fu">random_int</span><span class="op">(</span><span class="va">m</span><span class="op">)</span></span>
+<span>      <span class="va">v</span> <span class="op">=</span> <span class="fu">random_int</span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
 <span>      <span class="kw">if</span> <span class="op">(</span><span class="fu">elems.insert</span><span class="op">(</span><span class="va">v</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>        <span class="va">result</span><span class="op">[</span><span class="va">i</span><span class="op">]</span> <span class="op">=</span> <span class="va">v</span></span>
 <span>        <span class="kw">break</span></span>
@@ -356,17 +500,185 @@ insert was successful, i.e. <code>v</code> was not in <code>elems</code>
 before, and <code>FALSE</code> otherwise. There are different strategies
 for implementing such a set. For intermediate sampling rates (currently
 between 0.1% and 50%) dqrng uses a bitset, i.e. a vector of
-<code>m</code> bits each representing one of the possible values. For
+<code>n</code> bits each representing one of the possible values. For
 lower sampling rates the memory usage of this algorithm is to expensive,
 which is why a hashset<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;For the specialists: Open addressing with a power-of-two
-size between 1.5 and 3 times &lt;code&gt;n&lt;/code&gt;, identity hash function for
-the stored integers and quadratic probing.&lt;/p&gt;"><sup>1</sup></a> is used, since there the used memory scales
-with <code>n</code> and not with <code>m</code>. One could expect that
-<a href="https://stackoverflow.com/a/2394292/8416610" class="external-link">Robert Floyd’s
-sampling algorithm</a> would be superior, but this was not the case in
-my tests, probably because it requires a final shuffling of the result
-to get a random <em>permutation</em> instead of a random
-<em>combination</em>.</p>
+size between 1.5 and 3 times &lt;code&gt;size&lt;/code&gt;, identity hash function
+for the stored integers and quadratic probing.&lt;/p&gt;"><sup>1</sup></a> is used, since there the used memory scales
+with <code>size</code> and not with <code>n</code>. One could expect
+that <a href="https://stackoverflow.com/a/2394292/8416610" class="external-link">Robert
+Floyd’s sampling algorithm</a> <span class="citation">(Bentley and Floyd
+1987)</span> would be superior, but this was not the case in my tests,
+probably because it requires a final shuffling of the result to get a
+random <em>permutation</em> instead of a random <em>combination</em>.<a class="footnote-ref" tabindex="0" data-bs-toggle="popover" data-bs-content="&lt;p&gt;That is true for algorithm F2. There is also algorithm
+P, which would produce a random permutation, but that requires some
+specialized data structure.&lt;/p&gt;"><sup>2</sup></a></p>
+<p>So far only un-weighted sampling was considered. However, the some of
+the algorithms can be used for weighted sampling, when
+<code>random_int(n)</code>, which uniformly selects one of
+<code>n</code> elements, is replaced with a function that selects one of
+<code>n</code> elements based on their weights. One such algorithm is
+stochastic acceptance <span class="citation">(Lipowski and Lipowska
+2012)</span>, which is particularly well suited in combination with fast
+RNGs:</p>
+<blockquote>
+<ol style="list-style-type: decimal">
+<li>Select randomly one of the individuals (say,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>).
+The selection is done with uniform probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math>,
+which does not depend on the individual’s fitness
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>.</li>
+<li>With probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mi mathvariant="normal">max</mi></msub></mrow><annotation encoding="application/x-tex">w_i/w_\max</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi mathvariant="normal">max</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>⁡</mo></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>w</mi><mi>i</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">w_\max = \max\{w_i\}_{i=1}^n</annotation></semantics></math>
+is the maximal fitness in the population, the selection is accepted.
+Otherwise, the procedure is repeated from step 1 (i.e., in the case of
+rejection, another selection attempt is made).</li>
+</ol>
+</blockquote>
+<p>For sampling with replacement the above algorithm can be directly
+applied. For sampling without replacement together with the set based
+rejection sampling, one might consider updating
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">w_\max</annotation></semantics></math>
+whenever the element with the maximum weight has been selected. However,
+this is not necessary since one can stick to the original
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi mathvariant="normal">max</mi></msub><annotation encoding="application/x-tex">w_\max</annotation></semantics></math>
+at the cost of a slightly reduced acceptance rate.</p>
+<p>The stochastic acceptance method works well when the weights are more
+or less uniform. However, the performance degrades quickly when the
+weight is concentrated on one or only a few items. In this case, the
+alias method is used, which has been originally suggested by Walker
+<span class="citation">(1974, 1977)</span> in the efficient formulation
+of <span class="citation">Vose (1991)</span>, which is also used by R in
+certain cases. <span class="citation">Keith Schwarz (2011)</span> gives
+a detailed introduction into this method. At a high level one takes the
+given weight distribution and reallocates weight above the average
+weight to other entries, keeping track of these via an alias table. The
+next steps are than almost the same as previously:</p>
+<blockquote>
+<ol style="list-style-type: decimal">
+<li>Select randomly one of the individuals (say,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>).
+The selection is done with uniform probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">1/n</annotation></semantics></math>,
+which does not depend on the individual’s fitness
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>i</mi></msub><annotation encoding="application/x-tex">w_i</annotation></semantics></math>.</li>
+<li>With probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>i</mi></msub><mi>/</mi><msub><mi>w</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w_i/w_\mathrm{mean}</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false" form="prefix">{</mo><msub><mi>w</mi><mi>i</mi></msub><msubsup><mo stretchy="false" form="postfix">}</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup></mrow><annotation encoding="application/x-tex">w_\mathrm{mean} = \mathrm{mean}\{w_i\}_{i=1}^n</annotation></semantics></math>
+is the average fitness in the population, the selection is accepted.
+Otherwise, the individual from the alias table is accepted.</li>
+</ol>
+</blockquote>
+<p>This algorithm could also be combined with set-based rejection
+sampling in the case of sampling without replacement. In my tests I have
+not really seen a huge difference between the two methods when combined
+with set-based rejection sampling, though. This does make intuitive
+sense, since once the weight distribution becomes uneven, the likely
+elements will get selected quickly. Any further hits on these elements,
+which are still very likely, will be blocked by the set of already
+selected values. So while stochastic acceptance plus set-based rejection
+should work for even weight distribution and low selection ratios, we
+will need something else for uneven weight distribution and high
+selection ratios.</p>
+<p>An obvious choice is the streaming Algorithm A from <span class="citation">Efraimidis and Spirakis (2006)</span> in the
+exponential formulation of Müller <span class="citation">(2026,
+2016)</span>, which is sometimes referred to as Gumbel-Max-Trick <span class="citation">(Yellott 1977; Vieira 2014)</span>. A very simple
+implementation of this method can be given in R directly:</p>
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">sample_exponential_rank</span> <span class="op">&lt;-</span> <span class="kw">function</span> <span class="op">(</span><span class="va">size</span>, <span class="va">prob</span><span class="op">)</span> <span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/order.html" class="external-link">order</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">rexp</a></span><span class="op">(</span><span class="va">prob</span><span class="op">)</span><span class="op">/</span><span class="va">prob</span><span class="op">)</span>, <span class="va">size</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Even in this simple form this is already faster than R’s method,
+especially for large populations. In addition, it is more robust in
+certain edge cases, e.g., R’s method should not select the zero weight
+element <code>5</code> here:</p>
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">sample_exponential_rank</span><span class="op">(</span><span class="fl">4</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1e-18</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 3 1 2 4</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="fl">5</span>, <span class="fl">4</span>, prob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1</span>, <span class="fl">1e-18</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1 2 3 5</span></span></code></pre></div>
+<p>When should one switch between the different methods? One measure for
+the “evenness” of the weight distribution is the max-to-mean ratio
+<code>max(prob) / mean(prob)</code>, which ranges between <code>1</code>
+for a constant distribution and <code>n</code> when all weight is
+concentrated in one element. This corresponds to the number of tries one
+expects stochastic acceptance to use before selecting an element. An
+equivalent measure is the sum-to-max ratio
+<code>sum(prob) / max(prob)</code>, which ranges between <code>n</code>
+for a constant distribution and <code>1</code> when all weight is
+concentrated in one element. For weighted sampling with replacement,
+alias sampling is used if
+<code>sum(prob) / max(prob) &lt; size * n / (n + size)</code>, otherwise
+sampling with stochastic acceptance. For weighted sampling without
+replacement, exponential rank is used if
+<code>sum(prob) / max(prob) &lt; size</code>, otherwise set-based
+rejection sampling with stochastic acceptance.</p>
+</div>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="refernces">Refernces<a class="anchor" aria-label="anchor" href="#refernces"></a>
+</h2>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-bentleyProgrammingPearlsSample1987" class="csl-entry">
+Bentley, Jon, and Bob Floyd. 1987. <span>“Programming Pearls: A Sample
+of Brilliance.”</span> <em>Communications of the ACM</em> 30 (9):
+754–57. <a href="https://doi.org/10.1145/30401.315746" class="external-link">https://doi.org/10.1145/30401.315746</a>.
+</div>
+<div id="ref-efraimidisWeightedRandomSampling2006" class="csl-entry">
+Efraimidis, Pavlos S., and Paul G. Spirakis. 2006. <span>“Weighted
+Random Sampling with a Reservoir.”</span> <em>Information Processing
+Letters</em> 97 (5): 181–85. <a href="https://doi.org/10.1016/j.ipl.2005.11.003" class="external-link">https://doi.org/10.1016/j.ipl.2005.11.003</a>.
+</div>
+<div id="ref-keithschwarzDartsDiceCoins2011" class="csl-entry">
+Keith Schwarz. 2011. <em>Darts, <span>Dice</span>, and
+<span>Coins</span></em>. <a href="https://www.keithschwarz.com/darts-dice-coins/" class="external-link">https://www.keithschwarz.com/darts-dice-coins/</a>.
+</div>
+<div id="ref-lipowskiRoulettewheelSelectionStochastic2012" class="csl-entry">
+Lipowski, Adam, and Dorota Lipowska. 2012. <span>“Roulette-Wheel
+Selection via Stochastic Acceptance.”</span> <em>Physica A: Statistical
+Mechanics and Its Applications</em> 391 (6): 2193–96. <a href="https://doi.org/10.1016/j.physa.2011.12.004" class="external-link">https://doi.org/10.1016/j.physa.2011.12.004</a>.
+</div>
+<div id="ref-mullerAcceleratingWeightedRandom2016" class="csl-entry">
+Müller, Kirill. 2016. <em>Accelerating Weighted Random Sampling Without
+Replacement</em>. <a href="https://ethz.ch/content/dam/ethz/special-interest/baug/ivt/ivt-dam/vpl/reports/1101-1200/ab1141.pdf" class="external-link">https://ethz.ch/content/dam/ethz/special-interest/baug/ivt/ivt-dam/vpl/reports/1101-1200/ab1141.pdf</a>.
+</div>
+<div id="ref-R-wrswoR" class="csl-entry">
+Müller, Kirill. 2026. <em>wrswoR: Weighted Random Sampling Without
+Replacement</em>. <a href="https://krlmlr.github.io/wrswoR/" class="external-link">https://krlmlr.github.io/wrswoR/</a>.
+</div>
+<div id="ref-vieiraGumbelMaxTrickWeighted2014" class="csl-entry">
+Vieira, Tim. 2014. <span>“Gumbel-<span>Max Trick</span> and
+<span>Weighted Reservoir Sampling</span>.”</span> In <em>Graduate
+Descent</em>. <a href="https://timvieira.github.io/blog/gumbel-max-trick-and-weighted-reservoir-sampling/" class="external-link">https://timvieira.github.io/blog/gumbel-max-trick-and-weighted-reservoir-sampling/</a>.
+</div>
+<div id="ref-voseLinearAlgorithmGenerating1991" class="csl-entry">
+Vose, M. D. 1991. <span>“A Linear Algorithm for Generating Random
+Numbers with a Given Distribution.”</span> <em>IEEE Transactions on
+Software Engineering</em> 17 (9): 972–75. <a href="https://doi.org/10.1109/32.92917" class="external-link">https://doi.org/10.1109/32.92917</a>.
+</div>
+<div id="ref-walkerNewFastMethod1974" class="csl-entry">
+Walker, Alastair J. 1974. <span>“New Fast Method for Generating Discrete
+Random Numbers with Arbitrary Frequency Distributions.”</span>
+<em>Electronics Letters</em> 10 (8): 127. <a href="https://doi.org/10.1049/el:19740097" class="external-link">https://doi.org/10.1049/el:19740097</a>.
+</div>
+<div id="ref-walkerEfficientMethodGenerating1977" class="csl-entry">
+Walker, Alastair J. 1977. <span>“An <span>Efficient Method</span> for
+<span>Generating Discrete Random Variables</span> with <span>General
+Distributions</span>.”</span> <em>ACM Transactions on Mathematical
+Software</em> 3 (3): 253–56. <a href="https://doi.org/10.1145/355744.355749" class="external-link">https://doi.org/10.1145/355744.355749</a>.
+</div>
+<div id="ref-yellottRelationshipLucesChoice1977" class="csl-entry">
+Yellott, John I. 1977. <span>“The Relationship Between
+<span>Luce</span>’s <span>Choice Axiom</span>, <span>Thurstone</span>’s
+<span>Theory</span> of <span>Comparative Judgment</span>, and the Double
+Exponential Distribution.”</span> <em>Journal of Mathematical
+Psychology</em> 15 (2): 109–44. <a href="https://doi.org/10.1016/0022-2496(77)90026-8" class="external-link">https://doi.org/10.1016/0022-2496(77)90026-8</a>.
+</div>
+</div>
 </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
