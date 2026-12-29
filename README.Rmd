@@ -35,11 +35,11 @@ install.packages("dqrng")
 ```
 
 Intermediate releases can also be obtained via
-[r-universe](https://rstub.r-universe.dev/dqrng):
+[r-universe](https://daqana.r-universe.dev/dqrng):
 
 ```r
 install.packages('dqrng', repos = c(
-  rstub = 'https://rstub.r-universe.dev',
+  rstub = 'https://daqana.r-universe.dev',
   CRAN = 'https://cloud.r-project.org'))
 ```
 

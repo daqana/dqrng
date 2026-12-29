@@ -30,11 +30,11 @@ install.packages("dqrng")
 ```
 
 Intermediate releases can also be obtained via
-[r-universe](https://rstub.r-universe.dev/dqrng):
+[r-universe](https://daqana.r-universe.dev/dqrng):
 
 ``` r
 install.packages('dqrng', repos = c(
-  rstub = 'https://rstub.r-universe.dev',
+  rstub = 'https://daqana.r-universe.dev',
   CRAN = 'https://cloud.r-project.org'))
 ```
 
@@ -61,8 +61,8 @@ bm[, 1:4]
 #> # A tibble: 2 × 4
 #>   expression      min   median `itr/sec`
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl>
-#> 1 rnorm(N)    597.8µs  775.5µs     1190.
-#> 2 dqrnorm(N)   41.5µs   69.7µs    13239.
+#> 1 rnorm(N)    596.3µs  692.6µs     1277.
+#> 2 dqrnorm(N)   41.3µs   46.4µs    17933.
 ```
 
 This is also true for the provided sampling functions with replacement:
@@ -79,10 +79,10 @@ bm[, 1:4]
 #> # A tibble: 4 × 4
 #>   expression                                     min   median `itr/sec`
 #>   <bch:expr>                                <bch:tm> <bch:tm>     <dbl>
-#> 1 sample.int(m, n, replace = TRUE)            5.56ms   6.52ms      150.
-#> 2 sample.int(1000 * m, n, replace = TRUE)     7.32ms   8.29ms      116.
-#> 3 dqsample.int(m, n, replace = TRUE)        523.69µs 708.96µs     1311.
-#> 4 dqsample.int(1000 * m, n, replace = TRUE) 572.72µs 839.27µs     1125.
+#> 1 sample.int(m, n, replace = TRUE)            5.38ms   6.08ms      163.
+#> 2 sample.int(1000 * m, n, replace = TRUE)     6.97ms   8.11ms      125.
+#> 3 dqsample.int(m, n, replace = TRUE)        528.04µs 623.49µs     1468.
+#> 4 dqsample.int(1000 * m, n, replace = TRUE) 572.55µs 681.93µs     1252.
 ```
 
 And without replacement:
@@ -100,11 +100,11 @@ bm[, 1:4]
 #> # A tibble: 5 × 4
 #>   expression                            min   median `itr/sec`
 #>   <bch:expr>                       <bch:tm> <bch:tm>     <dbl>
-#> 1 sample.int(m, n)                  52.14ms  56.87ms      14.9
-#> 2 sample.int(1000 * m, n)           18.07ms  20.18ms      47.4
-#> 3 sample.int(m, n, useHash = TRUE)  14.26ms  18.72ms      51.9
-#> 4 dqsample.int(m, n)                 1.75ms    3.1ms     245. 
-#> 5 dqsample.int(1000 * m, n)          1.85ms   4.07ms     209.
+#> 1 sample.int(m, n)                  46.44ms  49.54ms      17.8
+#> 2 sample.int(1000 * m, n)           10.97ms  14.53ms      69.4
+#> 3 sample.int(m, n, useHash = TRUE)   8.36ms  13.62ms      70.5
+#> 4 dqsample.int(m, n)                 1.65ms   1.82ms     355. 
+#> 5 dqsample.int(1000 * m, n)          1.73ms   2.25ms     309.
 ```
 
 Note that sampling from `10^10` elements triggers “long-vector support”
