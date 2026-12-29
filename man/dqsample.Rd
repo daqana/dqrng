@@ -23,6 +23,22 @@ dqsample.int(n, size = n, replace = FALSE, prob = NULL)
 \description{
 Unbiased Random Samples and Permutations
 }
+\details{
+Used algorithms for weighted sampling:
+\describe{
+  \item{Alias sampling}{Used for weighted sampling with replacement
+    \bibcitep{walkerNewFastMethod1974,walkerEfficientMethodGenerating1977,voseLinearAlgorithmGenerating1991}}
+  \item{Stochastic acceptance}{Used for weighted sampling with replacement
+    and together with set-base rejection sampling for weighted sampling without replacement
+    \bibcitep{lipowskiRoulettewheelSelectionStochastic2012,keithschwarzDartsDiceCoins2011}}
+  \item{Exponential rank, a.k.a Gumbel-Max trick}{Used for weighted sampling without replacement
+    \bibcitep{efraimidisWeightedRandomSampling2006,mullerAcceleratingWeightedRandom2016,
+              yellottRelationshipLucesChoice1977,vieiraGumbelMaxTrickWeighted2014}}
+}
+}
+\references{
+\bibshow{*}
+}
 \seealso{
 \code{vignette("sample", package = "dqrng")}, \code{\link{sample}} and \code{\link{sample.int}}
 }

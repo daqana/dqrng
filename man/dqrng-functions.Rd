@@ -86,8 +86,8 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 \item{scale}{another way of specifying the rate for the gamma distribution}
 }
 \value{
-\code{dqrunif}, \code{dqrnorm}, \code{dqrlnorm}, \code{dqrexp}, and \code{dqrgamma} return a numeric vector
- of length \code{n}. \code{dqrrademacher} returns an integer vector of length \code{n}.
+\code{dqrrademacher} returns an integer vector of length \code{n}.
+ The other functions \code{dq<dist>} return a numeric vector of length \code{n}.
  \code{dqrng_get_state} returns a character vector representation of the RNG's internal state.
 }
 \description{
@@ -114,22 +114,34 @@ The \code{dqrng} package provides several fast random number
 Supported RNG kinds:
 \describe{
   \item{pcg64}{The default 64 bit variant from the PCG family developed by
-   Melissa O'Neill. See \url{https://www.pcg-random.org/} for more details.}
-  \item{Xoroshiro128++ and Xoshiro256++}{RNGs developed by David Blackman and
-   Sebastiano Vigna. See \url{https://prng.di.unimi.it/} for more details.
+   \bibcitet{oneillPCGFamilySimple2014}. See \url{https://www.pcg-random.org/} for more details.}
+  \item{Xoroshiro128++ and Xoshiro256++}{RNGs developed by
+   \bibcitet{blackmanScrambledLinearPseudorandom2021}.
+   See \url{https://prng.di.unimi.it/} for more details.
    The older generators Xoroshiro128+ and Xoshiro256+ should be used only for
    backwards compatibility.}
   \item{MWC192X}{A scrambled multiply-with-carry generator developed by
-   Sebastiano Vigna. Jumping ahead takes time logarithmic in the distance.
+   \bibcitet{vignaScrambledMultiplywithCarryPseudorandom2026}. Jumping ahead takes time logarithmic in the distance.
    See \url{https://prng.di.unimi.it/} for more details.}
-  \item{Threefry}{The 64 bit version of the 20 rounds Threefry engine as
+  \item{Threefry}{The 64 bit version of the 20 rounds Threefry engine \bibcitep{salmonParallelRandomNumbers2011} as
    provided by \code{\link[sitmo]{sitmo-package}}}
 }
 
 Xoroshiro128++ is the default since it is fast, small and has good statistical
 properties.
 
-The functions \code{dqrnorm}, \code{dqrlnorm}, and \code{dqrexp} use the Ziggurat algorithm.
+Supported distribution functions:
+\describe{
+  \item{Uniform}{Uses \bibcitet{pulkkinenApproximatingStandardUniform2020}
+   to generate any floating point number in \code{[0,1)} with appropriate probability.}
+  \item{Normal, log-normal, and exponential}{Uses the Ziggurat algorithm
+   \bibcitep{marsagliaZigguratMethodGenerating2000} in the formulation of
+   \bibcitet{mcfarlandModifiedZigguratAlgorithm2016}.}
+  \item{Gamma}{Uses the algorithm by \bibcitet{marsagliaSimpleMethodGenerating2000}.}
+  \item{Chi-squared, beta, Student t, and Fisher f}{Use gamma and normal distribution.}
+  \item{Rademacher}{Uses an efficient algorithm where every 64bit integer returned by the RNG
+   is used to define 64 values in the output.}
+}
 
 See \code{\link{generateSeedVectors}} for rapid generation of integer-vector
 seeds that provide 64 bits of entropy. These allow full exploration of
@@ -169,6 +181,9 @@ dqrunif(5)
 dqrng_set_state(state)
 dqrunif(5)
 
+}
+\references{
+\bibshow{*}
 }
 \seealso{
 \code{\link{set.seed}}, \code{\link{RNGkind}}, \code{\link{runif}},
