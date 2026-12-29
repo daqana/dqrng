@@ -1,7 +1,7 @@
 Package: dqrng
 Type: Package
 Title: Fast Pseudo Random Number Generators
-Version: 0.4.1.10
+Version: 0.4.1.11
 Authors@R: c(
     person("Ralf", "Stubner", email = "ralf.stubner@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "0009-0009-1908-106X")),
     person("daqana GmbH", role = "cph"),
@@ -13,7 +13,8 @@ Authors@R: c(
     person("Henrik", "Sloot", role = "ctb"),
     person("Philippe", "Grosjean", role = c("ctb"), comment = c(ORCID = "0000-0002-2694-9471")),
     person("Apache Software Foundation", role = "cph", comment = "Ziggurat implementation"),
-    person("Pekka Pulkkinen", role = "cph", comment = "Float64full")
+    person("Pekka Pulkkinen", role = "cph", comment = "Float64full"),
+    person("Valerio Gherardi", role = "cph", comment = c(ORCID = "0000-0002-8215-3013"))
   )
 Description: Several fast random number generators are provided as C++ header only libraries:
   The PCG family by O'Neill (2014 <https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf>) as well as
@@ -24,9 +25,9 @@ Description: Several fast random number generators are provided as C++ header on
   (2000 <doi:10.18637/jss.v005.i08>) in the reformulation of McFarland (2016
   <doi:10.1080/00949655.2015.1060234>) is used for normal, log-normal, and exponential random
   draws. The gama distribution uses the algorithm by Marsaglia and Tsang (2000
-  <doi:10.1145/358407.358414>) The fast sampling methods support unweighted sampling both with
-  and without replacement. These functions are exported to R and as a C++ interface and are
-  enabled for use with the default 64 bit generator from the PCG family, Xoroshiro128+/++/**,
+  <doi:10.1145/358407.358414>) The fast sampling methods support weighted and unweighted sampling
+  both with and without replacement. These functions are exported to R and as a C++ interface and
+  are enabled for use with the default 64 bit generator from the PCG family, Xoroshiro128+/++/**,
   Xoshiro256+/++/** and MWC192X as well as the 64 bit version of the 20 rounds Threefry engine
   (Salmon et al., 2011 <doi:10.1145/2063384.2063405>) as provided by the package 'sitmo'.
 License: AGPL-3
@@ -34,12 +35,10 @@ Depends: R (>= 3.5.0)
 Imports: Rcpp (>= 0.12.16)
 LinkingTo: Rcpp, sitmo (>= 2.0.0)
 Suggests:
-    BH,
     testthat,
     knitr,
     rmarkdown,
     mvtnorm (>= 1.2-3),
-    bench,
     sitmo
 VignetteBuilder: knitr
 URL: https://daqana.github.io/dqrng/, https://github.com/daqana/dqrng
