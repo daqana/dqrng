@@ -38,11 +38,11 @@ numeric matrix of multivariate normal or t-distributed variables
 sigma <- matrix(c(4,2,2,3), ncol=2)
 x <- dqrmvnorm(n=500, mean=c(1,2), sigma=sigma)
 colMeans(x)
-#> [1] 1.053926 2.040234
+#> [1] 0.9298812 1.9450435
 var(x)
 #>          [,1]     [,2]
-#> [1,] 3.852041 2.095607
-#> [2,] 2.095607 3.313770
+#> [1,] 3.928951 1.893145
+#> [2,] 1.893145 2.965274
 plot(x)
 
 ## X ~ t_3(0, diag(2))
