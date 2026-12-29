@@ -1,7 +1,7 @@
 ---
 title: "Fast sampling methods"
 author: "Ralf Stubner"
-date: "2026-12-27"
+date: "2026-12-29"
 output: rmarkdown::html_vignette
 bibliography: [../inst/REFERENCES.bib, packages.bib]
 vignette: >
@@ -37,10 +37,10 @@ knitr::kable(bm[, 1:5])
 
 |expression                                    |     min|  median|   itr/sec| mem_alloc|
 |:---------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE)           |   307µs| 406.7µs|  1983.789|    39.1KB|
-|sample.int(10000 * n, size, replace = TRUE)   | 677.3µs| 834.4µs|  1115.969|    78.2KB|
-|dqsample.int(n, size, replace = TRUE)         |  49.2µs|  51.6µs| 16012.401|    39.1KB|
-|dqsample.int(10000 * n, size, replace = TRUE) |  57.4µs|  60.4µs| 13705.779|    78.2KB|
+|sample.int(n, size, replace = TRUE)           | 356.9µs| 696.7µs|  1398.542|    39.1KB|
+|sample.int(10000 * n, size, replace = TRUE)   | 681.2µs| 821.1µs|  1079.798|    78.2KB|
+|dqsample.int(n, size, replace = TRUE)         |  50.4µs|    55µs| 15290.122|    43.8KB|
+|dqsample.int(10000 * n, size, replace = TRUE) |  57.5µs|  63.1µs| 13315.079|    82.9KB|
 
 
 
@@ -63,8 +63,8 @@ knitr::kable(bm[, 1:5])
 
 |expression            |    min| median|  itr/sec| mem_alloc|
 |:---------------------|------:|------:|--------:|---------:|
-|sample.int(n, size)   | 55.9ms|   63ms| 15.84276|     6.1MB|
-|dqsample.int(n, size) | 13.8ms| 16.6ms| 58.63540|     6.1MB|
+|sample.int(n, size)   | 55.2ms| 67.7ms| 14.54421|     6.1MB|
+|dqsample.int(n, size) | 15.1ms| 19.1ms| 50.51600|     6.1MB|
 
 
 
@@ -84,11 +84,11 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                          |     min|   median|   itr/sec| mem_alloc|
-|:-----------------------------------|-------:|--------:|---------:|---------:|
-|sample.int(n, size)                 |   1.1ms|   1.65ms|  523.3639|    3.85MB|
-|sample.int(n, size, useHash = TRUE) | 479.2µs| 733.66µs| 1205.6887|  167.16KB|
-|dqsample.int(n, size)               | 160.5µs| 187.22µs| 4610.0628|   39.11KB|
+|expression                          |      min|   median|   itr/sec| mem_alloc|
+|:-----------------------------------|--------:|--------:|---------:|---------:|
+|sample.int(n, size)                 |   1.14ms|   1.52ms|  548.7606|    3.85MB|
+|sample.int(n, size, useHash = TRUE) | 473.92µs| 537.92µs| 1628.9109|  167.16KB|
+|dqsample.int(n, size)               | 163.62µs| 273.84µs| 3927.7015|   39.11KB|
 
 
 
@@ -108,11 +108,11 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression                          |      min|  median|     itr/sec| mem_alloc|
-|:-----------------------------------|--------:|-------:|-----------:|---------:|
-|sample.int(n, size)                 | 494.68µs|  1.03ms|    668.3638|    3.81MB|
-|sample.int(n, size, useHash = TRUE) |  12.16µs| 14.71µs|  57585.4533|    1.48KB|
-|dqsample.int(n, size)               |   5.01µs|  5.68µs| 143972.7679|      448B|
+|expression                          |      min|  median|    itr/sec| mem_alloc|
+|:-----------------------------------|--------:|-------:|----------:|---------:|
+|sample.int(n, size)                 | 485.12µs| 597.9µs|   1360.929|    3.81MB|
+|sample.int(n, size, useHash = TRUE) |  12.18µs|  14.8µs|  55662.641|    1.48KB|
+|dqsample.int(n, size)               |   5.29µs|   5.9µs| 135467.264|      448B|
 
 
 
@@ -131,10 +131,10 @@ knitr::kable(bm[, 1:5])
 
 
 
-|expression            |     min|  median|   itr/sec| mem_alloc|
-|:---------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size)   | 11.55ms| 15.56ms|  63.99049|    1.76MB|
-|dqsample.int(n, size) |  1.68ms|  2.65ms| 286.37121|   781.3KB|
+|expression            |     min|  median|  itr/sec| mem_alloc|
+|:---------------------|-------:|-------:|--------:|---------:|
+|sample.int(n, size)   | 11.26ms| 14.61ms|  68.5061|    1.76MB|
+|dqsample.int(n, size) |  1.83ms|  3.06ms| 262.4329|   781.3KB|
 
 
 
@@ -155,8 +155,8 @@ knitr::kable(bm[, 1:5])
 
 |expression                                         |     min|  median|   itr/sec| mem_alloc|
 |:--------------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 26.07ms| 32.16ms|  32.55126|    11.5MB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) |  5.73ms|  6.56ms| 148.73090|    39.1KB|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 24.58ms| 29.77ms|  32.46962|    11.5MB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) |  5.79ms|  6.84ms| 143.10204|    39.1KB|
 
 
 
@@ -174,8 +174,8 @@ knitr::kable(bm[, 1:5])
 
 |expression                         |    min| median|     itr/sec| mem_alloc|
 |:----------------------------------|------:|------:|-----------:|---------:|
-|sample.int(n, size, prob = prob)   | 21.56s| 21.56s|   0.0463918|    11.5MB|
-|dqsample.int(n, size, prob = prob) | 6.03ms| 7.19ms| 134.6852017|    39.1KB|
+|sample.int(n, size, prob = prob)   |  21.2s|  21.2s|   0.0471656|    11.5MB|
+|dqsample.int(n, size, prob = prob) | 5.89ms| 6.48ms| 149.8353384|    39.1KB|
 
 
 
@@ -199,10 +199,10 @@ knitr::kable(bm[, 1:5])
 
 |expression                                         |     min|  median|   itr/sec| mem_alloc|
 |:--------------------------------------------------|-------:|-------:|---------:|---------:|
-|sample.int(n, size, replace = TRUE)                | 219.7µs| 250.7µs|  3503.351|    39.1KB|
-|dqsample.int(n, size, replace = TRUE)              |  20.6µs|  24.7µs| 28724.543|    39.1KB|
-|sample.int(n, size, replace = TRUE, prob = prob)   | 118.8µs| 133.1µs|  6672.065|    39.1KB|
-|dqsample.int(n, size, replace = TRUE, prob = prob) |  38.9µs|  42.1µs| 19765.299|    39.1KB|
+|sample.int(n, size, replace = TRUE)                | 219.7µs| 232.3µs|  3955.523|    39.1KB|
+|dqsample.int(n, size, replace = TRUE)              |  20.7µs|  21.6µs| 41920.514|    39.1KB|
+|sample.int(n, size, replace = TRUE, prob = prob)   | 134.3µs| 139.9µs|  6545.584|    39.1KB|
+|dqsample.int(n, size, replace = TRUE, prob = prob) |  43.6µs|    49µs| 17086.822|    39.1KB|
 
 
 
@@ -268,7 +268,23 @@ sample_exponential_rank <- function (size, prob) {
 }
 ```
 
+Even in this simple form this is already faster than R's method, especially for large populations.
+In addition, it is more robust in certain edge cases, e.g., R's method should not select the zero weight element `5` here:
 
 
+``` r
+sample_exponential_rank(4, c(1, 1, 1, 1e-18, 0))
+#> [1] 3 1 2 4
+
+sample.int(5, 4, prob = c(1, 1, 1, 1e-18, 0))
+#> [1] 1 2 3 5
+```
+
+When should one switch between the different methods?
+One measure for the "evenness" of the weight distribution is the max-to-mean ratio `max(prob) / mean(prob)`, which ranges between `1` for a constant distribution and `n` when all weight is concentrated in one element.
+This corresponds to the number of tries one expects stochastic acceptance to use before selecting an element.
+An equivalent measure is the sum-to-max ratio `sum(prob) / max(prob)`, which ranges between `n` for a constant distribution and `1` when all weight is concentrated in one element.
+For weighted sampling with replacement, alias sampling is used if `sum(prob) / max(prob) < size * n / (n + size)`, otherwise sampling with stochastic acceptance.
+For weighted sampling without replacement, exponential rank is used if `sum(prob) / max(prob) < size`, otherwise set-based rejection sampling with stochastic acceptance.
 
 ## Refernces

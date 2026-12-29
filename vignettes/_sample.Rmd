@@ -187,7 +187,20 @@ sample_exponential_rank <- function (size, prob) {
 }
 ```
 
+Even in this simple form this is already faster than R's method, especially for large populations.
+In addition, it is more robust in certain edge cases, e.g., R's method should not select the zero weight element `5` here:
 
+```{r}
+sample_exponential_rank(4, c(1, 1, 1, 1e-18, 0))
 
+sample.int(5, 4, prob = c(1, 1, 1, 1e-18, 0))
+```
+
+When should one switch between the different methods?
+One measure for the "evenness" of the weight distribution is the max-to-mean ratio `max(prob) / mean(prob)`, which ranges between `1` for a constant distribution and `n` when all weight is concentrated in one element.
+This corresponds to the number of tries one expects stochastic acceptance to use before selecting an element.
+An equivalent measure is the sum-to-max ratio `sum(prob) / max(prob)`, which ranges between `n` for a constant distribution and `1` when all weight is concentrated in one element.
+For weighted sampling with replacement, alias sampling is used if `sum(prob) / max(prob) < size * n / (n + size)`, otherwise sampling with stochastic acceptance.
+For weighted sampling without replacement, exponential rank is used if `sum(prob) / max(prob) < size`, otherwise set-based rejection sampling with stochastic acceptance.
 
 ## Refernces
