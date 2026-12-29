@@ -82,16 +82,19 @@ use of dqrng at the C++ level:</p>
 <li>use an R package with <code>LinkingTo: dqrng</code>
 </li>
 </ul>
-<p>The following functions are also available if you include
+<p>The following functions are available if you include
 <code>dqrng.h</code>. Note that the scalar function
 <code><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">dqrng::runif</a></code>, <code><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">dqrng::rnorm</a></code>, and
-<code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">dqrng::rexp</a></code> have been deprecated and will be removed in a
-future release. Please use the more flexible and faster
-<code>dqrng::random_64bit_accessor</code> together with
-<code>variate&lt;Dist&gt;()</code> instead.</p>
+<code><a href="https://rdrr.io/r/stats/Exponential.html" class="external-link">dqrng::rexp</a></code> have been removed. Please use the more flexible
+and faster <code>dqrng::random_64bit_accessor</code> together with
+<code>variate&lt;Dist&gt;()</code> instead. See also the
+<code>dqrng_extra/scalar.h</code> header.</p>
 <div class="section level2">
-<h2 id="setting-seed-and-rng-type">Setting seed and RNG type<a class="anchor" aria-label="anchor" href="#setting-seed-and-rng-type"></a>
+<h2 id="interaction-with-the-global-rng">Interaction with the global RNG<a class="anchor" aria-label="anchor" href="#interaction-with-the-global-rng"></a>
 </h2>
+<div class="section level3">
+<h3 id="setting-seed-and-rng-type">Setting seed and RNG type<a class="anchor" aria-label="anchor" href="#setting-seed-and-rng-type"></a>
+</h3>
 <div class="sourceCode" id="cb1"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="dt">void</span> dqrng<span class="op">::</span>dqset_seed<span class="op">(</span>Rcpp<span class="op">::</span>IntegerVector seed<span class="op">,</span></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>                       Rcpp<span class="op">::</span>Nullable<span class="op">&lt;</span>Rcpp<span class="op">::</span>IntegerVector<span class="op">&gt;</span> stream <span class="op">=</span> R_NilValue<span class="op">)</span></span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="dt">void</span> dqrng<span class="op">::</span>dqRNGkind<span class="op">(</span><span class="bu">std::</span>string kind<span class="op">,</span> <span class="at">const</span> <span class="bu">std::</span>string<span class="op">&amp;</span> normal_kind <span class="op">=</span> <span class="st">"ignored"</span><span class="op">)</span></span></code></pre></div>
@@ -115,129 +118,27 @@ ignored; included for compatibility with <code>RNGkind</code>
 </dd>
 </dl>
 </div>
-<div class="section level2">
-<h2 id="random-variates-with-uniform-distribution">Random variates with uniform distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-uniform-distribution"></a>
-</h2>
-<div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrunif<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> min <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> <span class="dt">double</span> max <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="advancing-the-rng-state-to-a-different-substream">Advancing the RNG state to a different (sub)stream<a class="anchor" aria-label="anchor" href="#advancing-the-rng-state-to-a-different-substream"></a>
+</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="dt">void</span> dqrng<span class="op">::</span>dqrng_advance_stream<span class="op">(</span>Rcpp<span class="op">::</span>IntegerVector stream<span class="op">,</span> <span class="dt">bool</span> use_substream<span class="op">)</span></span></code></pre></div>
 <dl>
-<dt><code>n</code></dt>
+<dt><code>stream</code></dt>
 <dd>
-number of observations
+RNG stream to use; length 1 or 2
 </dd>
-<dt><code>min</code></dt>
+<dt><code>use_substream</code></dt>
 <dd>
-lower limit of the uniform distribution
-</dd>
-<dt><code>max</code></dt>
-<dd>
-upper limit of the uniform distribution
+use substream instead of stream; not supported for PCG64 and
+Xoroshiro128+/++/**
 </dd>
 </dl>
 </div>
-<div class="section level2">
-<h2 id="random-variates-with-normal-distribution">Random variates with normal distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-normal-distribution"></a>
-</h2>
-<div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrnorm<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> mean <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> <span class="dt">double</span> sd <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
-<dl>
-<dt><code>n</code></dt>
-<dd>
-number of observations
-</dd>
-<dt><code>mean</code></dt>
-<dd>
-mean value of the normal distribution
-</dd>
-<dt><code>sd</code></dt>
-<dd>
-standard deviation of the normal distribution
-</dd>
-</dl>
-</div>
-<div class="section level2">
-<h2 id="random-variates-with-lognormal-distribution">Random variates with lognormal distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-lognormal-distribution"></a>
-</h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrlnorm<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> meanlog <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> <span class="dt">double</span> sdlog <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
-<dl>
-<dt><code>n</code></dt>
-<dd>
-number of observations
-</dd>
-<dt><code>meanlog</code></dt>
-<dd>
-mean value of the distribution on the log scale
-</dd>
-<dt><code>sdlog</code></dt>
-<dd>
-standard deviation of the distribution on the log scale
-</dd>
-</dl>
-</div>
-<div class="section level2">
-<h2 id="random-variates-with-exponential-distribution">Random variates with exponential distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-exponential-distribution"></a>
-</h2>
-<div class="sourceCode" id="cb5"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrexp<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> rate <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
-<dl>
-<dt><code>n</code></dt>
-<dd>
-number of observations
-</dd>
-<dt><code>rate</code></dt>
-<dd>
-rate of the exponential distribution
-</dd>
-</dl>
-</div>
-<div class="section level2">
-<h2 id="random-variates-with-rademacher-distribution">Random variates with Rademacher distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-rademacher-distribution"></a>
-</h2>
-<div class="sourceCode" id="cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>Rcpp<span class="op">::</span>IntegerVector dqrng<span class="op">::</span>dqrrademacher<span class="op">(</span><span class="dt">size_t</span> n<span class="op">)</span></span></code></pre></div>
-<dl>
-<dt><code>n</code></dt>
-<dd>
-number of observations
-</dd>
-</dl>
-</div>
-<div class="section level2">
-<h2 id="random-sampling">Random sampling<a class="anchor" aria-label="anchor" href="#random-sampling"></a>
-</h2>
-<div class="sourceCode" id="cb7"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>Rcpp<span class="op">::</span>IntegerVector dqrng<span class="op">::</span>dqsample_int<span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> size<span class="op">,</span> <span class="dt">bool</span> replace <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
-<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>                                        Rcpp<span class="op">::</span>Nullable<span class="op">&lt;</span>Rcpp<span class="op">::</span>NumericVector<span class="op">&gt;</span> probs <span class="op">=</span> R_NilValue<span class="op">,</span></span>
-<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>                                        <span class="dt">int</span> offset <span class="op">=</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqsample_num<span class="op">(</span><span class="dt">double</span> n<span class="op">,</span> <span class="dt">double</span> size<span class="op">,</span> <span class="dt">bool</span> replace <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
-<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>                                        Rcpp<span class="op">::</span>Nullable<span class="op">&lt;</span>Rcpp<span class="op">::</span>NumericVector<span class="op">&gt;</span> probs <span class="op">=</span> R_NilValue<span class="op">,</span></span>
-<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>                                        <span class="dt">int</span> offset <span class="op">=</span> <span class="dv">0</span><span class="op">)</span></span></code></pre></div>
-<dl>
-<dt><code>n</code></dt>
-<dd>
-a positive number, the number of items to choose from
-</dd>
-<dt><code>size</code></dt>
-<dd>
-a non-negative number giving the number of items to choose
-</dd>
-<dt><code>replace</code></dt>
-<dd>
-should sampling be with replacement?
-</dd>
-<dt><code>prob</code></dt>
-<dd>
-a vector of probability weights for obtaining the elements of the vector
-being sampled (currently ignored)
-</dd>
-<dt><code>offset</code></dt>
-<dd>
-sample from range <code>[offset, offset + m)</code>
-</dd>
-</dl>
-<p>The two functions are used for “normal” and “long-vector” support in
-R.</p>
-</div>
-<div class="section level2">
-<h2 id="getting-and-setting-the-rng-state">Getting and setting the RNG state<a class="anchor" aria-label="anchor" href="#getting-and-setting-the-rng-state"></a>
-</h2>
-<div class="sourceCode" id="cb8"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> dqrng<span class="op">::</span>dqrng_get_state<span class="op">()</span></span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="dt">void</span> dqrng<span class="op">::</span>dqrng_set_state<span class="op">(</span><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> state<span class="op">)</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="getting-and-setting-the-rng-state">Getting and setting the RNG state<a class="anchor" aria-label="anchor" href="#getting-and-setting-the-rng-state"></a>
+</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> dqrng<span class="op">::</span>dqrng_get_state<span class="op">()</span></span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a><span class="dt">void</span> dqrng<span class="op">::</span>dqrng_set_state<span class="op">(</span><span class="bu">std::</span>vector<span class="op">&lt;</span><span class="bu">std::</span>string<span class="op">&gt;</span> state<span class="op">)</span></span></code></pre></div>
 <dl>
 <dt><code>state</code></dt>
 <dd>
@@ -246,10 +147,10 @@ a <code>std::vector&lt;std::string&gt;</code> as produced by
 </dd>
 </dl>
 </div>
-<div class="section level2">
-<h2 id="accessing-the-global-rng">Accessing the global RNG<a class="anchor" aria-label="anchor" href="#accessing-the-global-rng"></a>
-</h2>
-<div class="sourceCode" id="cb9"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>Rcpp<span class="op">::</span>XPtr<span class="op">&lt;</span>dqrng<span class="op">::</span>random_64bit_generator<span class="op">&gt;</span> dqrng<span class="op">::</span>get_rng<span class="op">()</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="accessing-the-global-rng">Accessing the global RNG<a class="anchor" aria-label="anchor" href="#accessing-the-global-rng"></a>
+</h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>Rcpp<span class="op">::</span>XPtr<span class="op">&lt;</span>dqrng<span class="op">::</span>random_64bit_generator<span class="op">&gt;</span> dqrng<span class="op">::</span>get_rng<span class="op">()</span></span></code></pre></div>
 <p>Direct usage of this method is <strong>discouraged</strong>. The
 preferred way of accessing the global RNG is to instantiate
 <code>dqrng::random_64bit_accessor</code> within your function. Note
@@ -264,20 +165,20 @@ and can therefore be used together with any C++11 distribution function.
 In addition, the following functions are supported, since they are
 inherited from the abstract parent class
 <code>random_64bit_generator</code>:</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="co">// clone RNG and select a different stream</span></span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>random_64bit_generator<span class="op">&gt;</span> clone<span class="op">(</span><span class="dt">uint64_t</span> stream<span class="op">)</span></span>
-<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">// uniform doubles in [0,1) and double-int-pairs</span></span>
-<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="dt">double</span> uniform01<span class="op">()</span></span>
-<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="bu">std::</span>pair<span class="op">&lt;</span><span class="dt">double</span><span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> generate_double_8bit_pair<span class="op">()</span></span>
-<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">// uniform integers in a range</span></span>
-<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="dt">uint32_t</span> <span class="kw">operator</span><span class="op">()</span> <span class="op">(</span><span class="dt">uint32_t</span> range<span class="op">)</span></span>
-<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="dt">uint64_t</span> <span class="kw">operator</span><span class="op">()</span> <span class="op">(</span><span class="dt">uint64_t</span> range<span class="op">)</span></span>
-<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>ResultType variate<span class="op">&lt;</span>ResultType<span class="op">,</span> DistTmpl<span class="op">&gt;(</span>param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
-<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>generate<span class="op">&lt;</span>DistTmpl<span class="op">&gt;(</span>container<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
-<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>generate<span class="op">&lt;</span>DistTmpl<span class="op">&gt;(</span>start<span class="op">,</span> end<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
-<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>Dist<span class="op">::</span><span class="dt">result_type</span> variate<span class="op">&lt;</span>Dist<span class="op">&gt;(</span>param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
-<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>generate<span class="op">&lt;</span>Dist<span class="op">&gt;(</span>container<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
-<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>generate<span class="op">&lt;</span>Dist<span class="op">&gt;(</span>start<span class="op">,</span> end<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="co">// clone RNG and select a different stream</span></span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="bu">std::</span>unique_ptr<span class="op">&lt;</span>random_64bit_generator<span class="op">&gt;</span> clone<span class="op">(</span><span class="dt">uint64_t</span> stream<span class="op">)</span></span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">// uniform doubles in [0,1) and double-int-pairs</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="dt">double</span> uniform01<span class="op">()</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="bu">std::</span>pair<span class="op">&lt;</span><span class="dt">double</span><span class="op">,</span> <span class="dt">int</span><span class="op">&gt;</span> generate_double_8bit_pair<span class="op">()</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">// uniform integers in a range</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="dt">uint32_t</span> <span class="kw">operator</span><span class="op">()</span> <span class="op">(</span><span class="dt">uint32_t</span> range<span class="op">)</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a><span class="dt">uint64_t</span> <span class="kw">operator</span><span class="op">()</span> <span class="op">(</span><span class="dt">uint64_t</span> range<span class="op">)</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>ResultType variate<span class="op">&lt;</span>ResultType<span class="op">,</span> DistTmpl<span class="op">&gt;(</span>param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>generate<span class="op">&lt;</span>DistTmpl<span class="op">&gt;(</span>container<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>generate<span class="op">&lt;</span>DistTmpl<span class="op">&gt;(</span>start<span class="op">,</span> end<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>Dist<span class="op">::</span><span class="dt">result_type</span> variate<span class="op">&lt;</span>Dist<span class="op">&gt;(</span>param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>generate<span class="op">&lt;</span>Dist<span class="op">&gt;(</span>container<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>generate<span class="op">&lt;</span>Dist<span class="op">&gt;(</span>start<span class="op">,</span> end<span class="op">,</span> param1<span class="op">,</span> <span class="op">...</span> paramN<span class="op">)</span></span></code></pre></div>
 <dl>
 <dt><code>stream</code></dt>
 <dd>
@@ -319,21 +220,207 @@ variates from the distribution function.
 </dd>
 </dl>
 </div>
+</div>
 <div class="section level2">
-<h2 id="advancing-the-rng-state-to-a-different-substream">Advancing the RNG state to a different (sub)stream<a class="anchor" aria-label="anchor" href="#advancing-the-rng-state-to-a-different-substream"></a>
+<h2 id="distribution-functions">Distribution functions<a class="anchor" aria-label="anchor" href="#distribution-functions"></a>
 </h2>
-<div class="sourceCode" id="cb11"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="dt">void</span> dqrng<span class="op">::</span>dqrng_advance_stream<span class="op">(</span>Rcpp<span class="op">::</span>IntegerVector stream<span class="op">,</span> <span class="dt">bool</span> use_substream<span class="op">)</span></span></code></pre></div>
+<div class="section level3">
+<h3 id="random-variates-with-uniform-distribution">Random variates with uniform distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-uniform-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrunif<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> min <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> <span class="dt">double</span> max <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
 <dl>
-<dt><code>stream</code></dt>
+<dt><code>n</code></dt>
 <dd>
-RNG stream to use; length 1 or 2
+number of observations
 </dd>
-<dt><code>use_substream</code></dt>
+<dt><code>min</code></dt>
 <dd>
-use substream instead of stream; not supported for PCG64 and
-Xoroshiro128+/++/**
+lower limit of the uniform distribution
+</dd>
+<dt><code>max</code></dt>
+<dd>
+upper limit of the uniform distribution
 </dd>
 </dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-normal-distribution">Random variates with normal distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-normal-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb7"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrnorm<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> mean <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> <span class="dt">double</span> sd <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+<dt><code>mean</code></dt>
+<dd>
+mean value of the normal distribution
+</dd>
+<dt><code>sd</code></dt>
+<dd>
+standard deviation of the normal distribution
+</dd>
+</dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-log-normal-distribution">Random variates with log-normal distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-log-normal-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrlnorm<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> meanlog <span class="op">=</span> <span class="fl">0.0</span><span class="op">,</span> <span class="dt">double</span> sdlog <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+<dt><code>meanlog</code></dt>
+<dd>
+mean value of the distribution on the log scale
+</dd>
+<dt><code>sdlog</code></dt>
+<dd>
+standard deviation of the distribution on the log scale
+</dd>
+</dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-exponential-distribution">Random variates with exponential distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-exponential-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqrexp<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> rate <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+<dt><code>rate</code></dt>
+<dd>
+rate of the exponential distribution
+</dd>
+</dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-rademacher-distribution">Random variates with Rademacher distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-rademacher-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>Rcpp<span class="op">::</span>IntegerVector dqrng<span class="op">::</span>dqrrademacher<span class="op">(</span><span class="dt">size_t</span> n<span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+</dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-gamma-distribution">Random variates with gamma distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-gamma-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrgamma<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> shape<span class="op">,</span> <span class="dt">double</span> scale <span class="op">=</span> <span class="fl">1.0</span><span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+<dt><code>shape</code></dt>
+<dd>
+shape of the gamma distribution
+</dd>
+<dt><code>scale</code></dt>
+<dd>
+scale of the gamma distribution (inverse rate)
+</dd>
+</dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-chi-squared-distribution">Random variates with chi-squared distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-chi-squared-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb12"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrchisq<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> df<span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+<dt><code>df</code></dt>
+<dd>
+degrees of freedom of the chi-squared distribution
+</dd>
+</dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-beta-distribution">Random variates with beta distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-beta-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb13"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrbeta<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> shape1<span class="op">,</span> <span class="dt">double</span> shape2<span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+</dl>
+<p><code>shape1</code>, <code>shape2</code> :non-negative shape
+parameters of the beta distribution</p>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-student-t-distribution">Random variates with Student t distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-student-t-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb14"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrt<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> df<span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+<dt><code>df</code></dt>
+<dd>
+degrees of freedom of the Student t distribution
+</dd>
+</dl>
+</div>
+<div class="section level3">
+<h3 id="random-variates-with-fisher-f-distribution">Random variates with Fisher f distribution<a class="anchor" aria-label="anchor" href="#random-variates-with-fisher-f-distribution"></a>
+</h3>
+<div class="sourceCode" id="cb15"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrf<span class="op">(</span><span class="dt">size_t</span> n<span class="op">,</span> <span class="dt">double</span> df1<span class="op">,</span> <span class="dt">double</span> df2<span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+number of observations
+</dd>
+<dt>
+<code>df1</code>, <code>df2</code>
+</dt>
+<dd>
+degrees of freedom of the Fisher f distribution
+</dd>
+</dl>
+</div>
+</div>
+<div class="section level2">
+<h2 id="random-sampling">Random sampling<a class="anchor" aria-label="anchor" href="#random-sampling"></a>
+</h2>
+<div class="sourceCode" id="cb16"><pre class="sourceCode cpp"><code class="sourceCode cpp"><span id="cb16-1"><a href="#cb16-1" tabindex="-1"></a>Rcpp<span class="op">::</span>IntegerVector dqrng<span class="op">::</span>dqsample_int<span class="op">(</span><span class="dt">int</span> n<span class="op">,</span> <span class="dt">int</span> size<span class="op">,</span> <span class="dt">bool</span> replace <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1"></a>                                        Rcpp<span class="op">::</span>Nullable<span class="op">&lt;</span>Rcpp<span class="op">::</span>NumericVector<span class="op">&gt;</span> probs <span class="op">=</span> R_NilValue<span class="op">,</span></span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1"></a>                                        <span class="dt">int</span> offset <span class="op">=</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1"></a>Rcpp<span class="op">::</span>NumericVector dqrng<span class="op">::</span>dqsample_num<span class="op">(</span><span class="dt">double</span> n<span class="op">,</span> <span class="dt">double</span> size<span class="op">,</span> <span class="dt">bool</span> replace <span class="op">=</span> <span class="kw">false</span><span class="op">,</span></span>
+<span id="cb16-5"><a href="#cb16-5" tabindex="-1"></a>                                        Rcpp<span class="op">::</span>Nullable<span class="op">&lt;</span>Rcpp<span class="op">::</span>NumericVector<span class="op">&gt;</span> probs <span class="op">=</span> R_NilValue<span class="op">,</span></span>
+<span id="cb16-6"><a href="#cb16-6" tabindex="-1"></a>                                        <span class="dt">int</span> offset <span class="op">=</span> <span class="dv">0</span><span class="op">)</span></span></code></pre></div>
+<dl>
+<dt><code>n</code></dt>
+<dd>
+a positive number, the number of items to choose from
+</dd>
+<dt><code>size</code></dt>
+<dd>
+a non-negative number giving the number of items to choose
+</dd>
+<dt><code>replace</code></dt>
+<dd>
+should sampling be with replacement?
+</dd>
+<dt><code>prob</code></dt>
+<dd>
+a vector of probability weights for obtaining the elements of the vector
+being sampled
+</dd>
+<dt><code>offset</code></dt>
+<dd>
+sample from range <code>[offset, offset + m)</code>
+</dd>
+</dl>
+<p>The two functions are used for “normal” and “long-vector” support in
+R.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

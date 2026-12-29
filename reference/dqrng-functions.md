@@ -136,10 +136,10 @@ dqrgamma(n, shape, rate = 1, scale = 1/rate)
 
 ## Value
 
-`dqrunif`, `dqrnorm`, `dqrlnorm`, `dqrexp`, and `dqrgamma` return a
-numeric vector of length `n`. `dqrrademacher` returns an integer vector
-of length `n`. `dqrng_get_state` returns a character vector
-representation of the RNG's internal state.
+`dqrrademacher` returns an integer vector of length `n`. The other
+functions `dq<dist>` return a numeric vector of length `n`.
+`dqrng_get_state` returns a character vector representation of the RNG's
+internal state.
 
 ## Details
 
@@ -147,32 +147,64 @@ Supported RNG kinds:
 
 - pcg64:
 
-  The default 64 bit variant from the PCG family developed by Melissa
-  O'Neill. See <https://www.pcg-random.org/> for more details.
+  The default 64 bit variant from the PCG family developed by [O'Neill
+  (2014)](#reference++oneillPCGFamilySimple2014) . See
+  <https://www.pcg-random.org/> for more details.
 
 - Xoroshiro128++ and Xoshiro256++:
 
-  RNGs developed by David Blackman and Sebastiano Vigna. See
+  RNGs developed by [Blackman and Vigna
+  (2021)](#reference++blackmanScrambledLinearPseudorandom2021) . See
   <https://prng.di.unimi.it/> for more details. The older generators
   Xoroshiro128+ and Xoshiro256+ should be used only for backwards
   compatibility.
 
 - MWC192X:
 
-  A scrambled multiply-with-carry generator developed by Sebastiano
-  Vigna. Jumping ahead takes time logarithmic in the distance. See
+  A scrambled multiply-with-carry generator developed by [Vigna
+  (2026)](#reference++vignaScrambledMultiplywithCarryPseudorandom2026) .
+  Jumping ahead takes time logarithmic in the distance. See
   <https://prng.di.unimi.it/> for more details.
 
 - Threefry:
 
-  The 64 bit version of the 20 rounds Threefry engine as provided by
+  The 64 bit version of the 20 rounds Threefry engine ([Salmon, Moraes,
+  Dror, and Shaw 2011](#reference++salmonParallelRandomNumbers2011)) as
+  provided by
   [`sitmo-package`](https://rdrr.io/pkg/sitmo/man/sitmo-package.html)
 
 Xoroshiro128++ is the default since it is fast, small and has good
 statistical properties.
 
-The functions `dqrnorm`, `dqrlnorm`, and `dqrexp` use the Ziggurat
-algorithm.
+Supported distribution functions:
+
+- Uniform:
+
+  Uses [Pulkkinen
+  (2020)](#reference++pulkkinenApproximatingStandardUniform2020) to
+  generate any floating point number in `[0,1)` with appropriate
+  probability.
+
+- Normal, log-normal, and exponential:
+
+  Uses the Ziggurat algorithm ([Marsaglia and Tsang
+  2000](#reference++marsagliaZigguratMethodGenerating2000)) in the
+  formulation of [McFarland
+  (2016)](#reference++mcfarlandModifiedZigguratAlgorithm2016) .
+
+- Gamma:
+
+  Uses the algorithm by [Marsaglia and Tsang
+  (2000)](#reference++marsagliaSimpleMethodGenerating2000) .
+
+- Chi-squared, beta, Student t, and Fisher f:
+
+  Use gamma and normal distribution.
+
+- Rademacher:
+
+  Uses an efficient algorithm where every 64bit integer returned by the
+  RNG is used to define 64 values in the output.
 
 See
 [`generateSeedVectors`](https://daqana.github.io/dqrng/reference/generateSeedVectors.md)
@@ -185,6 +217,52 @@ without state alteration. This happens automatically when the package is
 loaded, so that the RNG is always properly seeded. Using the function
 `dqrng_get_saved_state()` one can retrieve the state of the RNG right
 after this initialization.
+
+## References
+
+Blackman D, Vigna S (2021). “Scrambled Linear Pseudorandom Number
+Generators.” *ACM Transactions on Mathematical Software*, **47**(4),
+1–32. ISSN 0098-3500, 1557-7295.
+[doi:10.1145/3460772](https://doi.org/10.1145/3460772) . 1805.01407,
+<https://dl.acm.org/doi/10.1145/3460772>.
+
+Marsaglia G, Tsang WW (2000). “The Ziggurat Method for Generating Random
+Variables.” *Journal of Statistical Software*, **5**(8). ISSN 1548-7660.
+[doi:10.18637/jss.v005.i08](https://doi.org/10.18637/jss.v005.i08) .
+<http://www.jstatsoft.org/v05/i08/>.
+
+Marsaglia G, Tsang WW (2000). “A Simple Method for Generating Gamma
+Variables.” *ACM Transactions on Mathematical Software*, **26**(3),
+363–372. ISSN 0098-3500, 1557-7295.
+[doi:10.1145/358407.358414](https://doi.org/10.1145/358407.358414) .
+<https://dl.acm.org/doi/10.1145/358407.358414>.
+
+McFarland CD (2016). “A Modified Ziggurat Algorithm for Generating
+Exponentially and Normally Distributed Pseudorandom Numbers.” *Journal
+of Statistical Computation and Simulation*, **86**(7), 1281–1294. ISSN
+0094-9655, 1563-5163.
+[doi:10.1080/00949655.2015.1060234](https://doi.org/10.1080/00949655.2015.1060234)
+. <http://www.tandfonline.com/doi/full/10.1080/00949655.2015.1060234>.
+
+O'Neill M (2014). “PCG: A Family of Simple Fast Space-Efficient
+Statistically Good Algorithms for Random Number Generation.”
+<https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf>.
+
+Pulkkinen P (2020). “Approximating the Standard Uniform Distribution by
+Floating Point Numbers.”
+<https://github.com/pekkizen/prng/wiki/uniFloats>.
+
+Salmon JK, Moraes MA, Dror RO, Shaw DE (2011). “Parallel Random Numbers:
+As Easy As 1, 2, 3.” In *Proceedings of 2011 International Conference
+for High Performance Computing, Networking, Storage and Analysis*,
+series SC '11, 16:1–16:12. ISBN 978-1-4503-0771-0.
+[doi:10.1145/2063384.2063405](https://doi.org/10.1145/2063384.2063405) .
+<http://doi.acm.org/10.1145/2063384.2063405>.
+
+Vigna S (2026). “Scrambled Multiply-with-Carry Pseudorandom Number
+Generators.”
+[doi:10.48550/arXiv.2610.27313](https://doi.org/10.48550/arXiv.2610.27313)
+. 2610.27313, <http://arxiv.org/abs/2610.27313>.
 
 ## See also
 

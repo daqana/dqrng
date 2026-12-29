@@ -9,16 +9,18 @@ use of dqrng at the C++ level:
 - use `Rcpp::cppFunction(depends = "dqrng", ...)`
 - use an R package with `LinkingTo: dqrng`
 
-The following functions are also available if you include `dqrng.h`.
-Note that the scalar function
+The following functions are available if you include `dqrng.h`. Note
+that the scalar function
 [`dqrng::runif`](https://rdrr.io/r/stats/Uniform.html),
 [`dqrng::rnorm`](https://rdrr.io/r/stats/Normal.html), and
 [`dqrng::rexp`](https://rdrr.io/r/stats/Exponential.html) have been
-deprecated and will be removed in a future release. Please use the more
-flexible and faster `dqrng::random_64bit_accessor` together with
-`variate<Dist>()` instead.
+removed. Please use the more flexible and faster
+`dqrng::random_64bit_accessor` together with `variate<Dist>()` instead.
+See also the `dqrng_extra/scalar.h` header.
 
-## Setting seed and RNG type
+## Interaction with the global RNG
+
+### Setting seed and RNG type
 
 ``` cpp
 void dqrng::dqset_seed(Rcpp::IntegerVector seed,
@@ -38,80 +40,17 @@ void dqrng::dqRNGkind(std::string kind, const std::string& normal_kind = "ignore
 
   ignored; included for compatibility with `RNGkind`
 
-## Random variates with uniform distribution
+### Advancing the RNG state to a different (sub)stream
 
 ``` cpp
-Rcpp::NumericVector dqrng::dqrunif(size_t n, double min = 0.0, double max = 1.0)
+void dqrng::dqrng_advance_stream(Rcpp::IntegerVector stream, bool use_substream)
 ```
 
-- `n`: number of observations
-- `min`: lower limit of the uniform distribution
-- `max`: upper limit of the uniform distribution
+- `stream`: RNG stream to use; length 1 or 2
+- `use_substream`: use substream instead of stream; not supported for
+  PCG64 and Xoroshiro128+/++/\*\*
 
-## Random variates with normal distribution
-
-``` cpp
-Rcpp::NumericVector dqrng::dqrnorm(size_t n, double mean = 0.0, double sd = 1.0)
-```
-
-- `n`: number of observations
-- `mean`: mean value of the normal distribution
-- `sd`: standard deviation of the normal distribution
-
-## Random variates with lognormal distribution
-
-``` cpp
-Rcpp::NumericVector dqrng::dqrlnorm(size_t n, double meanlog = 0.0, double sdlog = 1.0)
-```
-
-- `n`: number of observations
-- `meanlog`: mean value of the distribution on the log scale
-- `sdlog`: standard deviation of the distribution on the log scale
-
-## Random variates with exponential distribution
-
-``` cpp
-Rcpp::NumericVector dqrng::dqrexp(size_t n, double rate = 1.0)
-```
-
-- `n`: number of observations
-- `rate`: rate of the exponential distribution
-
-## Random variates with Rademacher distribution
-
-``` cpp
-Rcpp::IntegerVector dqrng::dqrrademacher(size_t n)
-```
-
-- `n`: number of observations
-
-## Random sampling
-
-``` cpp
-Rcpp::IntegerVector dqrng::dqsample_int(int n, int size, bool replace = false,
-                                        Rcpp::Nullable<Rcpp::NumericVector> probs = R_NilValue,
-                                        int offset = 0)
-Rcpp::NumericVector dqrng::dqsample_num(double n, double size, bool replace = false,
-                                        Rcpp::Nullable<Rcpp::NumericVector> probs = R_NilValue,
-                                        int offset = 0)
-```
-
-- `n`: a positive number, the number of items to choose from
-
-- `size`: a non-negative number giving the number of items to choose
-
-- `replace`: should sampling be with replacement?
-
-- `prob`: a vector of probability weights for obtaining the elements of
-  the vector being sampled (currently ignored)
-
-- `offset`:
-
-  sample from range `[offset, offset + m)`
-
-The two functions are used for “normal” and “long-vector” support in R.
-
-## Getting and setting the RNG state
+### Getting and setting the RNG state
 
 ``` cpp
 std::vector<std::string> dqrng::dqrng_get_state()
@@ -123,7 +62,7 @@ void dqrng::dqrng_set_state(std::vector<std::string> state)
   a `std::vector<std::string>` as produced by
   [`dqrng_get_state()`](https://daqana.github.io/dqrng/reference/dqrng-functions.md)
 
-## Accessing the global RNG
+### Accessing the global RNG
 
 ``` cpp
 Rcpp::XPtr<dqrng::random_64bit_generator> dqrng::get_rng()
@@ -192,12 +131,125 @@ generate<Dist>(start, end, param1, ... paramN)
 - `start, end`: Forward iterators pointing to start and end of a range
   to be filled with variates from the distribution function.
 
-## Advancing the RNG state to a different (sub)stream
+## Distribution functions
+
+### Random variates with uniform distribution
 
 ``` cpp
-void dqrng::dqrng_advance_stream(Rcpp::IntegerVector stream, bool use_substream)
+Rcpp::NumericVector dqrng::dqrunif(size_t n, double min = 0.0, double max = 1.0)
 ```
 
-- `stream`: RNG stream to use; length 1 or 2
-- `use_substream`: use substream instead of stream; not supported for
-  PCG64 and Xoroshiro128+/++/\*\*
+- `n`: number of observations
+- `min`: lower limit of the uniform distribution
+- `max`: upper limit of the uniform distribution
+
+### Random variates with normal distribution
+
+``` cpp
+Rcpp::NumericVector dqrng::dqrnorm(size_t n, double mean = 0.0, double sd = 1.0)
+```
+
+- `n`: number of observations
+- `mean`: mean value of the normal distribution
+- `sd`: standard deviation of the normal distribution
+
+### Random variates with log-normal distribution
+
+``` cpp
+Rcpp::NumericVector dqrng::dqrlnorm(size_t n, double meanlog = 0.0, double sdlog = 1.0)
+```
+
+- `n`: number of observations
+- `meanlog`: mean value of the distribution on the log scale
+- `sdlog`: standard deviation of the distribution on the log scale
+
+### Random variates with exponential distribution
+
+``` cpp
+Rcpp::NumericVector dqrng::dqrexp(size_t n, double rate = 1.0)
+```
+
+- `n`: number of observations
+- `rate`: rate of the exponential distribution
+
+### Random variates with Rademacher distribution
+
+``` cpp
+Rcpp::IntegerVector dqrng::dqrrademacher(size_t n)
+```
+
+- `n`: number of observations
+
+### Random variates with gamma distribution
+
+``` cpp
+Rcpp::NumericVector dqrgamma(size_t n, double shape, double scale = 1.0)
+```
+
+- `n`: number of observations
+- `shape`: shape of the gamma distribution
+- `scale`: scale of the gamma distribution (inverse rate)
+
+### Random variates with chi-squared distribution
+
+``` cpp
+Rcpp::NumericVector dqrchisq(size_t n, double df)
+```
+
+- `n`: number of observations
+- `df`: degrees of freedom of the chi-squared distribution
+
+### Random variates with beta distribution
+
+``` cpp
+Rcpp::NumericVector dqrbeta(size_t n, double shape1, double shape2)
+```
+
+- `n`: number of observations
+
+`shape1`, `shape2` :non-negative shape parameters of the beta
+distribution
+
+### Random variates with Student t distribution
+
+``` cpp
+Rcpp::NumericVector dqrt(size_t n, double df)
+```
+
+- `n`: number of observations
+- `df`: degrees of freedom of the Student t distribution
+
+### Random variates with Fisher f distribution
+
+``` cpp
+Rcpp::NumericVector dqrf(size_t n, double df1, double df2)
+```
+
+- `n`: number of observations
+- `df1`, `df2` : degrees of freedom of the Fisher f distribution
+
+## Random sampling
+
+``` cpp
+Rcpp::IntegerVector dqrng::dqsample_int(int n, int size, bool replace = false,
+                                        Rcpp::Nullable<Rcpp::NumericVector> probs = R_NilValue,
+                                        int offset = 0)
+Rcpp::NumericVector dqrng::dqsample_num(double n, double size, bool replace = false,
+                                        Rcpp::Nullable<Rcpp::NumericVector> probs = R_NilValue,
+                                        int offset = 0)
+```
+
+- `n`: a positive number, the number of items to choose from
+
+- `size`: a non-negative number giving the number of items to choose
+
+- `replace`: should sampling be with replacement?
+
+- `prob`: a vector of probability weights for obtaining the elements of
+  the vector being sampled
+
+- `offset`:
+
+  sample from range `[offset, offset + m)`
+
+The two functions are used for “normal” and “long-vector” support in R.

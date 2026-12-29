@@ -200,42 +200,126 @@ dqrng_get_state and dqrng_set_state can be used to get and set
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p><code>dqrunif</code>, <code>dqrnorm</code>, <code>dqrlnorm</code>, <code>dqrexp</code>, and <code>dqrgamma</code> return a numeric vector
- of length <code>n</code>. <code>dqrrademacher</code> returns an integer vector of length <code>n</code>.
+    <p><code>dqrrademacher</code> returns an integer vector of length <code>n</code>.
+ The other functions <code>dq&lt;dist&gt;</code> return a numeric vector of length <code>n</code>.
  <code>dqrng_get_state</code> returns a character vector representation of the RNG's internal state.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Supported RNG kinds:</p><dl><dt>pcg64</dt>
 <dd><p>The default 64 bit variant from the PCG family developed by
-   Melissa O'Neill. See <a href="https://www.pcg-random.org/" class="external-link">https://www.pcg-random.org/</a> for more details.</p></dd>
+   <cite></cite><a href="#reference++oneillPCGFamilySimple2014" class="citation">O'Neill (2014)</a>
+. See <a href="https://www.pcg-random.org/" class="external-link">https://www.pcg-random.org/</a> for more details.</p></dd>
 
   <dt>Xoroshiro128++ and Xoshiro256++</dt>
-<dd><p>RNGs developed by David Blackman and
-   Sebastiano Vigna. See <a href="https://prng.di.unimi.it/" class="external-link">https://prng.di.unimi.it/</a> for more details.
+<dd><p>RNGs developed by
+   <cite></cite><a href="#reference++blackmanScrambledLinearPseudorandom2021" class="citation">Blackman and Vigna (2021)</a>
+.
+   See <a href="https://prng.di.unimi.it/" class="external-link">https://prng.di.unimi.it/</a> for more details.
    The older generators Xoroshiro128+ and Xoshiro256+ should be used only for
    backwards compatibility.</p></dd>
 
   <dt>MWC192X</dt>
 <dd><p>A scrambled multiply-with-carry generator developed by
-   Sebastiano Vigna. Jumping ahead takes time logarithmic in the distance.
+   <cite></cite><a href="#reference++vignaScrambledMultiplywithCarryPseudorandom2026" class="citation">Vigna (2026)</a>
+. Jumping ahead takes time logarithmic in the distance.
    See <a href="https://prng.di.unimi.it/" class="external-link">https://prng.di.unimi.it/</a> for more details.</p></dd>
 
   <dt>Threefry</dt>
-<dd><p>The 64 bit version of the 20 rounds Threefry engine as
+<dd><p>The 64 bit version of the 20 rounds Threefry engine (<a href="#reference++salmonParallelRandomNumbers2011" class="citation">Salmon, Moraes, Dror, and Shaw 2011</a>)
+ as
    provided by <code><a href="https://rdrr.io/pkg/sitmo/man/sitmo-package.html" class="external-link">sitmo-package</a></code></p></dd>
 
 
 </dl><p>Xoroshiro128++ is the default since it is fast, small and has good statistical
 properties.</p>
-<p>The functions <code>dqrnorm</code>, <code>dqrlnorm</code>, and <code>dqrexp</code> use the Ziggurat algorithm.</p>
-<p>See <code><a href="generateSeedVectors.html">generateSeedVectors</a></code> for rapid generation of integer-vector
+<p>Supported distribution functions:</p><dl><dt>Uniform</dt>
+<dd><p>Uses <cite></cite><a href="#reference++pulkkinenApproximatingStandardUniform2020" class="citation">Pulkkinen (2020)</a>
+
+   to generate any floating point number in <code>[0,1)</code> with appropriate probability.</p></dd>
+
+  <dt>Normal, log-normal, and exponential</dt>
+<dd><p>Uses the Ziggurat algorithm
+   (<a href="#reference++marsagliaZigguratMethodGenerating2000" class="citation">Marsaglia and Tsang 2000</a>)
+ in the formulation of
+   <cite></cite><a href="#reference++mcfarlandModifiedZigguratAlgorithm2016" class="citation">McFarland (2016)</a>
+.</p></dd>
+
+  <dt>Gamma</dt>
+<dd><p>Uses the algorithm by <cite></cite><a href="#reference++marsagliaSimpleMethodGenerating2000" class="citation">Marsaglia and Tsang (2000)</a>
+.</p></dd>
+
+  <dt>Chi-squared, beta, Student t, and Fisher f</dt>
+<dd><p>Use gamma and normal distribution.</p></dd>
+
+  <dt>Rademacher</dt>
+<dd><p>Uses an efficient algorithm where every 64bit integer returned by the RNG
+   is used to define 64 values in the output.</p></dd>
+
+
+</dl><p>See <code><a href="generateSeedVectors.html">generateSeedVectors</a></code> for rapid generation of integer-vector
 seeds that provide 64 bits of entropy. These allow full exploration of
 the state space of the 64-bit RNGs provided in this package.</p>
 <p>If the provided <code>seed</code> is <code>NULL</code>, a seed is generated from R's RNG
 without state alteration. This happens automatically when the package is loaded,
 so that the RNG is always properly seeded. Using the function <code>dqrng_get_saved_state()</code>
 one can retrieve the state of the RNG right after this initialization.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <p><span id="reference++blackmanScrambledLinearPseudorandom2021"></span>Blackman D, Vigna S (2021).
+“Scrambled Linear Pseudorandom Number Generators.”
+<em>ACM Transactions on Mathematical Software</em>, <b>47</b>(4), 1–32.
+ISSN 0098-3500, 1557-7295.
+<a href="https://doi.org/10.1145/3460772" class="external-link">doi:10.1145/3460772</a>
+.
+1805.01407, <a href="https://dl.acm.org/doi/10.1145/3460772" class="external-link">https://dl.acm.org/doi/10.1145/3460772</a>.
+</p><p>
+<span id="reference++marsagliaZigguratMethodGenerating2000"></span>Marsaglia G, Tsang WW (2000).
+“The Ziggurat Method for Generating Random Variables.”
+<em>Journal of Statistical Software</em>, <b>5</b>(8).
+ISSN 1548-7660.
+<a href="https://doi.org/10.18637/jss.v005.i08" class="external-link">doi:10.18637/jss.v005.i08</a>
+.
+<a href="http://www.jstatsoft.org/v05/i08/" class="external-link">http://www.jstatsoft.org/v05/i08/</a>.
+</p><p>
+<span id="reference++marsagliaSimpleMethodGenerating2000"></span>Marsaglia G, Tsang WW (2000).
+“A Simple Method for Generating Gamma Variables.”
+<em>ACM Transactions on Mathematical Software</em>, <b>26</b>(3), 363–372.
+ISSN 0098-3500, 1557-7295.
+<a href="https://doi.org/10.1145/358407.358414" class="external-link">doi:10.1145/358407.358414</a>
+.
+<a href="https://dl.acm.org/doi/10.1145/358407.358414" class="external-link">https://dl.acm.org/doi/10.1145/358407.358414</a>.
+</p><p>
+<span id="reference++mcfarlandModifiedZigguratAlgorithm2016"></span>McFarland CD (2016).
+“A Modified Ziggurat Algorithm for Generating Exponentially and Normally Distributed Pseudorandom Numbers.”
+<em>Journal of Statistical Computation and Simulation</em>, <b>86</b>(7), 1281–1294.
+ISSN 0094-9655, 1563-5163.
+<a href="https://doi.org/10.1080/00949655.2015.1060234" class="external-link">doi:10.1080/00949655.2015.1060234</a>
+.
+<a href="http://www.tandfonline.com/doi/full/10.1080/00949655.2015.1060234" class="external-link">http://www.tandfonline.com/doi/full/10.1080/00949655.2015.1060234</a>.
+</p><p>
+<span id="reference++oneillPCGFamilySimple2014"></span>O'Neill M (2014).
+“PCG: A Family of Simple Fast Space-Efficient Statistically Good Algorithms for Random Number Generation.”
+<a href="https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf" class="external-link">https://www.cs.hmc.edu/tr/hmc-cs-2014-0905.pdf</a>.
+</p><p>
+<span id="reference++pulkkinenApproximatingStandardUniform2020"></span>Pulkkinen P (2020).
+“Approximating the Standard Uniform Distribution by Floating Point Numbers.”
+<a href="https://github.com/pekkizen/prng/wiki/uniFloats" class="external-link">https://github.com/pekkizen/prng/wiki/uniFloats</a>.
+</p><p>
+<span id="reference++salmonParallelRandomNumbers2011"></span>Salmon JK, Moraes MA, Dror RO, Shaw DE (2011).
+“Parallel Random Numbers: As Easy As 1, 2, 3.”
+In <em>Proceedings of 2011 International Conference for High Performance Computing, Networking, Storage and Analysis</em>,  series SC '11, 16:1–16:12.
+ISBN 978-1-4503-0771-0.
+<a href="https://doi.org/10.1145/2063384.2063405" class="external-link">doi:10.1145/2063384.2063405</a>
+.
+<a href="http://doi.acm.org/10.1145/2063384.2063405" class="external-link">http://doi.acm.org/10.1145/2063384.2063405</a>.
+</p><p>
+<span id="reference++vignaScrambledMultiplywithCarryPseudorandom2026"></span>Vigna S (2026).
+“Scrambled Multiply-with-Carry Pseudorandom Number Generators.”
+<a href="https://doi.org/10.48550/arXiv.2610.27313" class="external-link">doi:10.48550/arXiv.2610.27313</a>
+.
+2610.27313, <a href="http://arxiv.org/abs/2610.27313" class="external-link">http://arxiv.org/abs/2610.27313</a>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

@@ -65,10 +65,10 @@
 <p>The currently released version is available from CRAN via</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"dqrng"</span><span class="op">)</span></span></code></pre></div>
-<p>Intermediate releases can also be obtained via <a href="https://rstub.r-universe.dev/dqrng" class="external-link">r-universe</a>:</p>
+<p>Intermediate releases can also be obtained via <a href="https://daqana.r-universe.dev/dqrng" class="external-link">r-universe</a>:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">'dqrng'</span>, repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>  rstub <span class="op">=</span> <span class="st">'https://rstub.r-universe.dev'</span>,</span>
+<span>  rstub <span class="op">=</span> <span class="st">'https://daqana.r-universe.dev'</span>,</span>
 <span>  CRAN <span class="op">=</span> <span class="st">'https://cloud.r-project.org'</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -90,8 +90,8 @@
 <span><span class="co">#&gt; # A tibble: 2 × 4</span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt; &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 rnorm(N)    597.8µs  775.5µs     1190.</span></span>
-<span><span class="co">#&gt; 2 dqrnorm(N)   41.5µs   69.7µs    13239.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 rnorm(N)    596.3µs  692.6µs     1277.</span></span>
+<span><span class="co">#&gt; 2 dqrnorm(N)   41.3µs   46.4µs    17933.</span></span></code></pre></div>
 <p>This is also true for the provided sampling functions with replacement:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">m</span> <span class="op">&lt;-</span> <span class="fl">1e7</span></span>
@@ -105,10 +105,10 @@
 <span><span class="co">#&gt; # A tibble: 4 × 4</span></span>
 <span><span class="co">#&gt;   expression                                     min   median `itr/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt;                                &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 sample.int(m, n, replace = TRUE)            5.56ms   6.52ms      150.</span></span>
-<span><span class="co">#&gt; 2 sample.int(1000 * m, n, replace = TRUE)     7.32ms   8.29ms      116.</span></span>
-<span><span class="co">#&gt; 3 dqsample.int(m, n, replace = TRUE)        523.69µs 708.96µs     1311.</span></span>
-<span><span class="co">#&gt; 4 dqsample.int(1000 * m, n, replace = TRUE) 572.72µs 839.27µs     1125.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 sample.int(m, n, replace = TRUE)            5.38ms   6.08ms      163.</span></span>
+<span><span class="co">#&gt; 2 sample.int(1000 * m, n, replace = TRUE)     6.97ms   8.11ms      125.</span></span>
+<span><span class="co">#&gt; 3 dqsample.int(m, n, replace = TRUE)        528.04µs 623.49µs     1468.</span></span>
+<span><span class="co">#&gt; 4 dqsample.int(1000 * m, n, replace = TRUE) 572.55µs 681.93µs     1252.</span></span></code></pre></div>
 <p>And without replacement:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">bm</span> <span class="op">&lt;-</span> <span class="fu">bench</span><span class="fu">::</span><span class="fu"><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">mark</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></span><span class="op">(</span><span class="va">m</span>, <span class="va">n</span><span class="op">)</span>,</span>
@@ -123,11 +123,11 @@
 <span><span class="co">#&gt; # A tibble: 5 × 4</span></span>
 <span><span class="co">#&gt;   expression                            min   median `itr/sec`</span></span>
 <span><span class="co">#&gt;   &lt;bch:expr&gt;                       &lt;bch:tm&gt; &lt;bch:tm&gt;     &lt;dbl&gt;</span></span>
-<span><span class="co">#&gt; 1 sample.int(m, n)                  52.14ms  56.87ms      14.9</span></span>
-<span><span class="co">#&gt; 2 sample.int(1000 * m, n)           18.07ms  20.18ms      47.4</span></span>
-<span><span class="co">#&gt; 3 sample.int(m, n, useHash = TRUE)  14.26ms  18.72ms      51.9</span></span>
-<span><span class="co">#&gt; 4 dqsample.int(m, n)                 1.75ms    3.1ms     245. </span></span>
-<span><span class="co">#&gt; 5 dqsample.int(1000 * m, n)          1.85ms   4.07ms     209.</span></span></code></pre></div>
+<span><span class="co">#&gt; 1 sample.int(m, n)                  46.44ms  49.54ms      17.8</span></span>
+<span><span class="co">#&gt; 2 sample.int(1000 * m, n)           10.97ms  14.53ms      69.4</span></span>
+<span><span class="co">#&gt; 3 sample.int(m, n, useHash = TRUE)   8.36ms  13.62ms      70.5</span></span>
+<span><span class="co">#&gt; 4 dqsample.int(m, n)                 1.65ms   1.82ms     355. </span></span>
+<span><span class="co">#&gt; 5 dqsample.int(1000 * m, n)          1.73ms   2.25ms     309.</span></span></code></pre></div>
 <p>Note that sampling from <code>10^10</code> elements triggers “long-vector support” in R.</p>
 <p>It is also possible to use weighted sampling both with replacement:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">

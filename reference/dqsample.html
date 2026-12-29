@@ -76,6 +76,85 @@
 
 </dl></div>
     <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Used algorithms for weighted sampling:</p><dl><dt>Alias sampling</dt>
+<dd><p>Used for weighted sampling with replacement
+    (<a href="#reference++walkerNewFastMethod1974" class="citation">Walker 1974</a>; <a href="#reference++walkerEfficientMethodGenerating1977" class="citation">Walker 1977</a>; <a href="#reference++voseLinearAlgorithmGenerating1991" class="citation">Vose 1991</a>)</p></dd>
+
+  <dt>Stochastic acceptance</dt>
+<dd><p>Used for weighted sampling with replacement
+    and together with set-base rejection sampling for weighted sampling without replacement
+    (<a href="#reference++lipowskiRoulettewheelSelectionStochastic2012" class="citation">Lipowski and Lipowska 2012</a>; <a href="#reference++keithschwarzDartsDiceCoins2011" class="citation">Keith Schwarz 2011</a>)</p></dd>
+
+  <dt>Exponential rank, a.k.a Gumbel-Max trick</dt>
+<dd><p>Used for weighted sampling without replacement
+    (<a href="#reference++efraimidisWeightedRandomSampling2006" class="citation">Efraimidis and Spirakis 2006</a>; <a href="#reference++mullerAcceleratingWeightedRandom2016" class="citation">Müller 2016</a>; <a href="#reference++yellottRelationshipLucesChoice1977" class="citation">Yellott 1977</a>; <a href="#reference++vieiraGumbelMaxTrickWeighted2014" class="citation">Vieira 2014</a>)</p></dd>
+
+
+</dl></div>
+    <div class="section level2">
+    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <p><span id="reference++efraimidisWeightedRandomSampling2006"></span>Efraimidis PS, Spirakis PG (2006).
+“Weighted Random Sampling with a Reservoir.”
+<em>Information Processing Letters</em>, <b>97</b>(5), 181–185.
+ISSN 00200190.
+<a href="https://doi.org/10.1016/j.ipl.2005.11.003" class="external-link">doi:10.1016/j.ipl.2005.11.003</a>
+.
+<a href="https://linkinghub.elsevier.com/retrieve/pii/S002001900500298X" class="external-link">https://linkinghub.elsevier.com/retrieve/pii/S002001900500298X</a>.
+</p><p>
+<span id="reference++keithschwarzDartsDiceCoins2011"></span>Keith Schwarz (2011).
+“Darts, Dice, and Coins.”
+<a href="https://www.keithschwarz.com/darts-dice-coins/" class="external-link">https://www.keithschwarz.com/darts-dice-coins/</a>.
+</p><p>
+<span id="reference++lipowskiRoulettewheelSelectionStochastic2012"></span>Lipowski A, Lipowska D (2012).
+“Roulette-Wheel Selection via Stochastic Acceptance.”
+<em>Physica A: Statistical Mechanics and its Applications</em>, <b>391</b>(6), 2193–2196.
+ISSN 03784371.
+<a href="https://doi.org/10.1016/j.physa.2011.12.004" class="external-link">doi:10.1016/j.physa.2011.12.004</a>
+.
+1109.3627, <a href="http://arxiv.org/abs/1109.3627" class="external-link">http://arxiv.org/abs/1109.3627</a>.
+</p><p>
+<span id="reference++mullerAcceleratingWeightedRandom2016"></span>Müller K (2016).
+“Accelerating Weighted Random Sampling without Replacement.”
+<a href="https://ethz.ch/content/dam/ethz/special-interest/baug/ivt/ivt-dam/vpl/reports/1101-1200/ab1141.pdf" class="external-link">https://ethz.ch/content/dam/ethz/special-interest/baug/ivt/ivt-dam/vpl/reports/1101-1200/ab1141.pdf</a>.
+</p><p>
+<span id="reference++vieiraGumbelMaxTrickWeighted2014"></span>Vieira T (2014).
+“Gumbel-Max Trick and Weighted Reservoir Sampling.”
+<a href="https://timvieira.github.io/blog/gumbel-max-trick-and-weighted-reservoir-sampling/" class="external-link">https://timvieira.github.io/blog/gumbel-max-trick-and-weighted-reservoir-sampling/</a>.
+</p><p>
+<span id="reference++voseLinearAlgorithmGenerating1991"></span>Vose M (1991).
+“A Linear Algorithm for Generating Random Numbers with a given Distribution.”
+<em>IEEE Transactions on Software Engineering</em>, <b>17</b>(9), 972–975.
+ISSN 00985589.
+<a href="https://doi.org/10.1109/32.92917" class="external-link">doi:10.1109/32.92917</a>
+.
+<a href="http://ieeexplore.ieee.org/document/92917/" class="external-link">http://ieeexplore.ieee.org/document/92917/</a>.
+</p><p>
+<span id="reference++walkerNewFastMethod1974"></span>Walker AJ (1974).
+“New Fast Method for Generating Discrete Random Numbers with Arbitrary Frequency Distributions.”
+<em>Electronics Letters</em>, <b>10</b>(8), 127.
+ISSN 00135194.
+<a href="https://doi.org/10.1049/el%3A19740097" class="external-link">doi:10.1049/el:19740097</a>
+.
+<a href="https://digital-library.theiet.org/content/journals/10.1049/el_19740097" class="external-link">https://digital-library.theiet.org/content/journals/10.1049/el_19740097</a>.
+</p><p>
+<span id="reference++walkerEfficientMethodGenerating1977"></span>Walker AJ (1977).
+“An Efficient Method for Generating Discrete Random Variables with General Distributions.”
+<em>ACM Transactions on Mathematical Software</em>, <b>3</b>(3), 253–256.
+ISSN 0098-3500, 1557-7295.
+<a href="https://doi.org/10.1145/355744.355749" class="external-link">doi:10.1145/355744.355749</a>
+.
+<a href="https://dl.acm.org/doi/10.1145/355744.355749" class="external-link">https://dl.acm.org/doi/10.1145/355744.355749</a>.
+</p><p>
+<span id="reference++yellottRelationshipLucesChoice1977"></span>Yellott JI (1977).
+“The Relationship between Luce's Choice Axiom, Thurstone's Theory of Comparative Judgment, and the Double Exponential Distribution.”
+<em>Journal of Mathematical Psychology</em>, <b>15</b>(2), 109–144.
+ISSN 0022-2496.
+<a href="https://doi.org/10.1016/0022-2496%2877%2990026-8" class="external-link">doi:10.1016/0022-2496(77)90026-8</a>
+.
+<a href="https://www.sciencedirect.com/science/article/pii/0022249677900268" class="external-link">https://www.sciencedirect.com/science/article/pii/0022249677900268</a>.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="../articles/sample.html">vignette("sample", package = "dqrng")</a></code>, <code><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample</a></code> and <code><a href="https://rdrr.io/r/base/sample.html" class="external-link">sample.int</a></code></p></div>
     </div>
