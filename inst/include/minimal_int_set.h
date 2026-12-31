@@ -29,8 +29,8 @@
 // Two set implementations meant to store n integers out of m possible values.
 // Common interface:
 // * ctor (m, n)
-// * bool insert(entry, check = true)
-//   returns true if insert successful and check == true
+// * bool insert(entry)
+//   returns true if insert successful and and false if entry is already in the set
 
 namespace dqrng {
 template<typename T = uint32_t>
@@ -62,17 +62,17 @@ public:
 
   ~minimal_hash_set() {delete[] entries;}
 
-  bool insert(T entry, bool check = true) {
+  bool insert(T entry) {
     if (size > 0.8 * total)
       throw std::runtime_error("Hash set is (almost) full!");
 
     std::size_t home;
     std::size_t pos = home = hash(entry);
-    for (int i = 1; empty != entries[pos]; ++i) {
-      if (check && entry == entries[pos]) {
+    for (std::size_t step = 1; empty != entries[pos]; ++step) {
+      if (entry == entries[pos]) {
         return false;
       }
-      pos = (home + probe(entry, i)) & mask;
+      pos = (home + probe(entry, step)) & mask;
     }
     entries[pos] = entry;
     ++size;
@@ -95,11 +95,11 @@ public:
 
   ~minimal_bit_set() {};
 
-  bool insert(std::size_t entry, bool check = true) {
+  bool insert(std::size_t entry) {
     std::size_t idx = entry / word_size;
     unsigned int bitpattern = 1 << (entry % word_size);
 
-    if (check && (entries[idx] & bitpattern))
+    if (entries[idx] & bitpattern)
       return false;
 
     entries[idx] |= bitpattern;
