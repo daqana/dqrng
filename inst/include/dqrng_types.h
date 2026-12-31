@@ -104,7 +104,7 @@ public:
    * DEALINGS IN THE SOFTWARE.
    */
 
-  virtual uint32_t operator() (uint32_t range) {
+  uint32_t operator() (uint32_t range) {
     uint32_t x = this->bit32();
     uint64_t m = uint64_t(x) * uint64_t(range);
     uint32_t l = uint32_t(m);
@@ -125,7 +125,7 @@ public:
   }
 
 #ifdef LONG_VECTOR_SUPPORT
-  virtual uint64_t operator() (uint64_t range) {
+  uint64_t operator() (uint64_t range) {
     using pcg_extras::pcg128_t;
     uint64_t x = this->bit64();
     pcg128_t m = pcg128_t(x) * pcg128_t(range);
@@ -268,12 +268,12 @@ public:
     return (*gen)();
   };
 
-  virtual uint32_t operator() (uint32_t range) override {
+  uint32_t operator() (uint32_t range) {
     return (*gen)(range);
   }
 
 #ifdef LONG_VECTOR_SUPPORT
-  virtual uint64_t operator() (uint64_t range) override {
+  uint64_t operator() (uint64_t range) {
     return (*gen)(range);
   }
 #endif
