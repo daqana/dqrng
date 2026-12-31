@@ -259,7 +259,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
     if (n / 2 < size) {
       return dqrng::sample::no_replacement_shuffle<VEC, INT>(rng, n, size, offset);
     } else if (n / 1000 < size) {
-      return dqrng::sample::no_replacement_set<VEC, INT, dqrng::minimal_bit_set>(rng, n, size, offset);
+      return dqrng::sample::no_replacement_set<VEC, INT, dqrng::minimal_bit_set<>>(rng, n, size, offset);
     } else {
       return dqrng::sample::no_replacement_set<VEC, INT, dqrng::minimal_hash_set<INT>>(rng, n, size, offset);
     }
@@ -335,7 +335,7 @@ inline VEC sample(dqrng::random_64bit_generator &rng, INT n, INT size, bool repl
     // no significant performance difference between hash and bit set
     // required memory: hash set size * 50-200 bits; bit set n * 1 bit
     else if (n / 200 < size) {
-      using set_t = dqrng::minimal_bit_set;
+      using set_t = dqrng::minimal_bit_set<>;
       return dqrng::sample::no_replacement_prob_set<VEC, INT, set_t>(rng, n, size, prob, properties.maximum, offset);
     } else {
       using set_t = dqrng::minimal_hash_set<INT>;

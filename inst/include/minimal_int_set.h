@@ -23,7 +23,6 @@
 #include <cmath>
 #include <cstdint>
 #include <cstddef>
-#include <vector>
 #include <stdexcept>
 
 // Two set implementations meant to store n integers out of m possible values.
@@ -80,24 +79,28 @@ public:
   }
 };
 
+template<typename T = unsigned int>
 class minimal_bit_set {
 private:
-  std::vector<unsigned int> entries;
-  unsigned int word_size = CHAR_BIT * sizeof(unsigned int);
+  T* entries;
+  T word_size = CHAR_BIT * sizeof(T);
+  T empty = 0;
 
   minimal_bit_set(std::size_t m) {
     std::size_t word_count = 1 + (m - 1) / word_size;
-    entries.resize(word_count);
+    entries = new T[word_count];
+    for (std::size_t i; i < word_count; ++i)
+      entries[i] = empty;
   };
 
 public:
   minimal_bit_set(std::size_t m, std::size_t n) : minimal_bit_set(m) {};
 
-  ~minimal_bit_set() {};
+  ~minimal_bit_set() {delete[] entries;};
 
   bool insert(std::size_t entry) {
     std::size_t idx = entry / word_size;
-    unsigned int bitpattern = 1 << (entry % word_size);
+    T bitpattern = 1 << (entry % word_size);
 
     if (entries[idx] & bitpattern)
       return false;
