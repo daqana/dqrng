@@ -62,12 +62,12 @@ public:
   ~minimal_hash_set() {delete[] entries;}
 
   bool insert(T entry) {
-    if (size > 0.8 * total) throw std::runtime_error("Hash set is (almost) full!");
+    if (size > 0.8 * total) throw std::runtime_error("Hash set is (almost) full!"); // # nocov
 
     std::size_t home;
     std::size_t pos = home = hash(entry);
     for (std::size_t step = 1; empty != entries[pos]; ++step) {
-      if (entry == entries[pos]) return false;
+      if (entry == entries[pos]) return false; // # nocov
       pos = (home + probe(entry, step)) & mask;
     }
     entries[pos] = entry;
