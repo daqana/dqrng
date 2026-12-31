@@ -5,28 +5,26 @@ concurrency:
   cancel-in-progress: true
 
 on:
-  issue_comment:
-    types: ['created', 'edited']
-
-permissions:
-  contents: read
+  pull_request:
+    paths:
+      # Directories with source code and benchmarking code
+      - "inst/**"
+      - "R/**"
+      - "src/**"
+      - "touchstone/**"
+      # Benchmarking config file
+      - ".github/workflows/touchstone-*.yaml"
+      # Package metadata
+      - DESCRIPTION
 
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    if:
-      github.event.issue.pull_request &&
-      startsWith(github.event.comment.body, '/benchmark') &&
-      (
-        github.event.comment.author_association == 'OWNER' ||
-        github.event.comment.author_association == 'MEMBER' ||
-        github.event.comment.author_association == 'COLLABORATOR'
-      )
     outputs:
       config: ${{ steps.read_touchstone_config.outputs.config }}
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
@@ -58,5 +56,3 @@ jobs:
           benchmarking_repo: ${{ matrix.config.benchmarking_repo }}
           benchmarking_ref: ${{ matrix.config.benchmarking_ref }}
           benchmarking_path: ${{ matrix.config.benchmarking_path }}
-          force_upstream: true
-          r-version: ${{ matrix.config.r }}
