@@ -39,13 +39,13 @@
 Source:
 [`DESCRIPTION`](https://github.com/daqana/dqrng/blob/main/DESCRIPTION)
 
-Stubner R (2026). *dqrng: Fast Pseudo Random Number Generators*. R
+Stubner R (2027). *dqrng: Fast Pseudo Random Number Generators*. R
 package version 0.4.1.11, <https://daqana.github.io/dqrng/>.
 
     @Manual{,
       title = {dqrng: Fast Pseudo Random Number Generators},
       author = {Ralf Stubner},
-      year = {2026},
+      year = {2027},
       note = {R package version 0.4.1.11},
       url = {https://daqana.github.io/dqrng/},
     }
