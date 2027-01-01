@@ -52,8 +52,7 @@ private:
     total = 1 << static_cast<int>(std::ceil(std::log2(1.5 * n)));
     mask = total - 1;
     entries = new T[total];
-    for (std::size_t i = 0; i < total; ++i)
-      entries[i] = empty;
+    std::fill(entries, entries + total, empty);
   };
 
 public:
@@ -86,10 +85,9 @@ private:
   T empty = 0;
 
   minimal_bit_set(std::size_t m) {
-    std::size_t word_count = 1 + (m - 1) / word_size;
-    entries = new T[word_count];
-    for (std::size_t i; i < word_count; ++i)
-      entries[i] = empty;
+    std::size_t total = 1 + (m - 1) / word_size;
+    entries = new T[total];
+    std::fill(entries, entries + total, empty);
   };
 
 public:
