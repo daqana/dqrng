@@ -23,14 +23,13 @@
 #include <cmath>
 #include <cstdint>
 #include <cstddef>
-#include <vector>
 #include <stdexcept>
 
 // Two set implementations meant to store n integers out of m possible values.
 // Common interface:
 // * ctor (m, n)
-// * bool insert(entry, check = true)
-//   returns true if insert successful and check == true
+// * bool insert(entry)
+//   returns true if insert successful and and false if entry is already in the set
 
 namespace dqrng {
 template<typename T = uint32_t>
@@ -53,8 +52,7 @@ private:
     total = 1 << static_cast<int>(std::ceil(std::log2(1.5 * n)));
     mask = total - 1;
     entries = new T[total];
-    for (std::size_t i = 0; i < total; ++i)
-      entries[i] = empty;
+    std::fill(entries, entries + total, empty);
   };
 
 public:
@@ -62,17 +60,16 @@ public:
 
   ~minimal_hash_set() {delete[] entries;}
 
-  bool insert(T entry, bool check = true) {
+  bool insert(T entry) {
     if (size > 0.8 * total)
-      throw std::runtime_error("Hash set is (almost) full!");
+      throw std::runtime_error("Hash set is (almost) full!"); // # nocov
 
     std::size_t home;
     std::size_t pos = home = hash(entry);
-    for (int i = 1; empty != entries[pos]; ++i) {
-      if (check && entry == entries[pos]) {
-        return false;
-      }
-      pos = (home + probe(entry, i)) & mask;
+    for (std::size_t step = 1; empty != entries[pos]; ++step) {
+      if (entry == entries[pos])
+        return false; // # nocov
+      pos = (home + probe(entry, step)) & mask;
     }
     entries[pos] = entry;
     ++size;
@@ -80,26 +77,29 @@ public:
   }
 };
 
+template<typename T = unsigned int>
 class minimal_bit_set {
 private:
-  std::vector<unsigned int> entries;
-  unsigned int word_size = CHAR_BIT * sizeof(unsigned int);
+  T* entries;
+  T word_size = CHAR_BIT * sizeof(T);
+  T empty = 0;
 
   minimal_bit_set(std::size_t m) {
-    std::size_t word_count = 1 + (m - 1) / word_size;
-    entries.resize(word_count);
+    std::size_t total = 1 + (m - 1) / word_size;
+    entries = new T[total];
+    std::fill(entries, entries + total, empty);
   };
 
 public:
   minimal_bit_set(std::size_t m, std::size_t n) : minimal_bit_set(m) {};
 
-  ~minimal_bit_set() {};
+  ~minimal_bit_set() {delete[] entries;};
 
-  bool insert(std::size_t entry, bool check = true) {
+  bool insert(std::size_t entry) {
     std::size_t idx = entry / word_size;
-    unsigned int bitpattern = 1 << (entry % word_size);
+    T bitpattern = 1 << (entry % word_size);
 
-    if (check && (entries[idx] & bitpattern))
+    if (entries[idx] & bitpattern)
       return false;
 
     entries[idx] |= bitpattern;
